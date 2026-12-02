@@ -47,6 +47,7 @@ const year = new Date().getFullYear();
       <ul class="mt-5 space-y-3 text-sm">
         <li><a href="/about/" class="link-underline">About</a></li>
         <li><a href="/blog/" class="link-underline">Blog</a></li>
+        <li><a href="/pricing/" class="link-underline">Pricing</a></li>
         <li><a href="/#process" class="link-underline">Process</a></li>
         <li><a href="/contact/" class="link-underline">Start a Project</a></li>
       </ul>
@@ -55,6 +56,10 @@ const year = new Date().getFullYear();
 
   <div class="container-x flex flex-col gap-3 border-t border-line py-6 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between">
     <p>© {year} {site.person} · {site.brand}. All rights reserved.</p>
-    <p>{site.contact.location}</p>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <a href="/privacy/" class="link-underline text-ink-soft hover:text-ink">Privacy Policy</a>
+      <a href="/terms/" class="link-underline text-ink-soft hover:text-ink">Terms &amp; Conditions</a>
+      <span>{site.contact.location}</span>
+    </div>
   </div>
 </footer>

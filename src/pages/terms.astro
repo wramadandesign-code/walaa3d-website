@@ -1,0 +1,125 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { site } from '@/config/site';
+const mail = site.contact.email;
+---
+
+<LegalLayout
+  title="Terms & Conditions"
+  heading="Terms & Conditions"
+  href="/terms/"
+  updated="2 December 2026"
+  description="Terms for 3D product animation, visualization and design projects with Walaa 3D Animation: quotes, payment, revisions, delivery, usage rights and confidentiality."
+  intro="These terms apply to every project with Walaa 3D Animation and to the use of this website. They are written to be clear and fair. If a written quote or agreement for your project says something different, the quote or agreement takes priority."
+>
+  <h2 id="about">1. About these terms</h2>
+  <p>
+    “I”, “me” and “Walaa 3D” refer to <strong>{site.person}</strong>, trading as {site.brand}, Cairo, Egypt (<a href={`mailto:${mail}`}>{mail}</a>).
+    “You” or “the client” means the person or company requesting or commissioning work. By approving a quote or using this website, you accept these terms.
+  </p>
+
+  <h2 id="website">2. Using this website</h2>
+  <p>
+    The videos, renders, text, logo and design on this website are protected by copyright and belong to me or are shown with permission.
+    You may view and share links to them, but you may not copy, download, re-upload or use them in your own marketing or portfolio without written permission.
+    Products shown in the portfolio belong to their respective owners.
+  </p>
+
+  <h2 id="quotes">3. Prices, estimates and quotes</h2>
+  <ul>
+    <li>Prices on the <a href="/pricing/">Pricing</a> page are <strong>starting prices in US dollars</strong>. Results from the quote calculator are estimates only.</li>
+    <li>After reviewing your brief and files, I send a <strong>fixed written quote</strong> (usually within 24–48 hours) describing the scope, deliverables, number of revision rounds and estimated timeline.</li>
+    <li>A project starts when you approve the quote in writing (email or WhatsApp is fine). Quotes are valid for 30 days.</li>
+    <li>Work outside the approved scope — for example extra shots, longer duration, new formats or a changed concept — is quoted separately before I start it.</li>
+  </ul>
+
+  <h2 id="payment">4. Payment</h2>
+  <ul>
+    <li><strong>No upfront payment or deposit.</strong> You pay once you have reviewed the work and are happy with the result.</li>
+    <li>During production and review you receive previews, which may be watermarked or lower resolution.</li>
+    <li>Payment of the agreed amount is due on final approval. Final full-resolution files are delivered once payment is received.</li>
+    <li>Payment is made by a method agreed in writing. Any bank, transfer or currency-conversion fees on your side are paid by you.</li>
+    <li>For larger or longer projects (such as full product development), we may agree on staged payments tied to milestones in the quote.</li>
+  </ul>
+
+  <h2 id="client">5. What I need from you</h2>
+  <ul>
+    <li>Accurate files and information: CAD/3D files, drawings, photos, brand guidelines, logos and references.</li>
+    <li>Timely, consolidated feedback at each review stage. Timelines assume feedback within 2–3 business days; delays on your side move the delivery date accordingly.</li>
+    <li>You confirm that you own or have permission to use everything you provide (product designs, logos, trademarks, music, voice recordings and other materials), and that using them in the project does not infringe anyone’s rights.</li>
+  </ul>
+
+  <h2 id="revisions">6. Revisions</h2>
+  <p>
+    Each package includes a set number of revision rounds, stated on the <a href="/pricing/">Pricing</a> page and in your quote.
+    A revision round is one consolidated list of changes to the current version. Additional rounds cost $100 each, unless agreed otherwise.
+    Changes that alter the agreed concept, storyboard or product design after approval are treated as new scope.
+  </p>
+
+  <h2 id="delivery">7. Timelines and delivery</h2>
+  <p>
+    Delivery times on the website and in quotes are good-faith estimates that start once I have everything needed to begin.
+    I will keep you informed of progress and tell you promptly about anything that may affect the schedule. Rush deadlines may be possible at an additional cost.
+    Final files are delivered digitally (for example via a download link) in the formats listed in the quote.
+  </p>
+
+  <h2 id="rights">8. Ownership and usage rights</h2>
+  <ul>
+    <li><strong>Once payment is received in full</strong>, you receive the rights to use the final delivered videos and images worldwide, without time limit, for any lawful purpose — including advertising, social media, websites, trade shows and presentations.</li>
+    <li>Your product designs, CAD files, logos and trademarks always remain yours.</li>
+    <li>Licensed music, stock assets and fonts are provided under their own licence terms, which I will tell you about; voice-overs are licensed for the project’s use.</li>
+    <li>Working files (project scenes, rigs, textures and render setups) are not included unless agreed in the quote.</li>
+    <li>Until payment is made, all rights in the work remain with me and previews may not be published or used commercially.</li>
+  </ul>
+
+  <h2 id="portfolio">9. Portfolio use</h2>
+  <p>
+    I may show the finished work in my portfolio and on social media <strong>after your product has been publicly launched</strong>, without naming your company
+    unless you agree, and without revealing confidential information. If you would prefer the work not to be shown at all, just tell me before the project starts and I will respect that.
+  </p>
+
+  <h2 id="confidentiality">10. Confidentiality</h2>
+  <p>
+    I treat your CAD files, product information, unreleased designs and launch plans as confidential. I use them only for your project, do not share them
+    with third parties except the tools and services needed to produce the work, and do not publish anything before your launch.
+    I am happy to sign your NDA on request.
+  </p>
+
+  <h2 id="files">11. Project files and backups</h2>
+  <p>
+    I keep a backup of final deliverables and project files for at least 12 months after delivery, so later edits, new formats or variations can be made quickly.
+    After that, files may be deleted. Please keep your own copy of the final files. You can ask me to delete your files at any time.
+  </p>
+
+  <h2 id="tools">12. Tools and AI-assisted workflows</h2>
+  <p>
+    I use professional 3D, rendering and editing software, and in some cases AI-assisted tools (for example for upscaling, backgrounds or early concepts).
+    Your confidential files are not uploaded to public AI services that use content for training. If you prefer no AI-assisted tools on your project, tell me and I will avoid them.
+  </p>
+
+  <h2 id="cancellation">13. Cancellation</h2>
+  <ul>
+    <li>You can cancel before production starts at no cost.</li>
+    <li>If you cancel after production has started, you pay a fair amount for the work completed up to that point, based on the quote. Delivered previews may not be used.</li>
+    <li>I may cancel a project if required information or feedback is not received for more than 30 days, or if the project would involve unlawful or misleading content. In that case you only pay for approved work already delivered.</li>
+  </ul>
+
+  <h2 id="liability">14. Liability</h2>
+  <p>
+    I deliver work with professional care, but visualizations are marketing materials and are not engineering, safety or regulatory documents.
+    You are responsible for checking that the final content — including product claims, specifications, text and legal notices — is accurate before you publish it.
+    To the extent permitted by law, my total liability for any project is limited to the amount paid for that project, and I am not liable for indirect losses such as lost profits or business interruption.
+  </p>
+
+  <h2 id="law">15. Governing law</h2>
+  <p>
+    These terms are governed by the laws of the Arab Republic of Egypt. If a disagreement arises, we will first try in good faith to resolve it by talking.
+    If that does not work, the competent courts of Cairo, Egypt, will have jurisdiction.
+  </p>
+
+  <h2 id="changes">16. Changes and contact</h2>
+  <p>
+    I may update these terms from time to time; the version in force when you approve a quote applies to that project. Personal data is handled under the
+    <a href="/privacy/">Privacy Policy</a>. Questions about these terms? Email <a href={`mailto:${mail}`}>{mail}</a>.
+  </p>
+</LegalLayout>

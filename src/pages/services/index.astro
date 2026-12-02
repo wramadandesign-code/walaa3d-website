@@ -51,7 +51,10 @@ const schema = services.map((s) => ({
               </li>
             ))}
           </ul>
-          <a href={`/services/${s.slug}/`} class:list={['btn mt-10', s.primary ? 'btn-gold' : 'btn-ghost']}>Explore {s.title} <Icon name="arrow" class="arrow size-4" /></a>
+          <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href={`/services/${s.slug}/`} class:list={['btn', s.primary ? 'btn-gold' : 'btn-ghost']}>Explore {s.title} <Icon name="arrow" class="arrow size-4" /></a>
+            <a href="/pricing/" class:list={['link-underline text-sm font-medium', s.primary ? 'text-canvas/80 hover:text-canvas' : 'text-ink-soft hover:text-ink']}>See pricing</a>
+          </div>
         </div>
         <div class:list={['relative min-h-80 bg-night lg:col-span-5', i % 2 === 1 && 'lg:order-1']}>
           <div class="absolute inset-0"><VideoLoop name={visuals[s.key]} label={`${s.title} example`} /></div>

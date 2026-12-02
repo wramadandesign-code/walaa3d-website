@@ -14,7 +14,7 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
       <Logo />
     </a>
 
-    <nav aria-label="Main" class="hidden items-center gap-9 md:flex">
+    <nav aria-label="Main" class="hidden items-center gap-6 md:flex lg:gap-9">
       {nav.map((item) => (
         <a href={item.href} class:list={['link-underline text-sm font-medium transition-colors hover:text-ink', isActive(item.href) ? 'text-ink' : 'text-ink-soft']} aria-current={isActive(item.href) ? 'page' : undefined}>
           {item.label}

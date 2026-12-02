@@ -58,6 +58,7 @@ npm run offline               # build + share/offline/ copy that opens from disk
 src/config/site.ts        brand, SEO defaults, contact + social (TODO placeholders), Web3Forms key, nav
 src/data/projects.ts      portfolio projects (single source of truth for /work and cards)
 src/data/services.ts      services, process steps, FAQs
+src/data/pricing.ts       /pricing/ packages, add-ons, pricing FAQs + quote-calculator rates (edit prices here only)
 src/layouts/BaseLayout    <head> SEO: title template, canonical, OG/Twitter, JSON-LD (ProfessionalService, Person, Breadcrumbs + per-page schema)
 src/components/           Header, Footer, Logo, Icon, VideoLoop, ProjectCard, SectionHeader, CtaBand, Faq, ContactForm
 src/pages/                index, work/, work/[slug], services/, services/[slug], about, contact, thank-you (noindex), 404
@@ -92,6 +93,16 @@ source-media/             original WhatsApp videos + brief (git-ignored, never d
 - Mouse effects (desktop mouse only, off with reduced motion): custom gold ring cursor + dot, gold trail canvas, magnetic `.btn`s (`data-magnetic="0"` disables), hover labels via `data-cursor="View"` (ProjectCard) / `"Read"` (PostCard). Code: end of `src/scripts/site.ts`; markup in BaseLayout; CSS end of global.css.
 - Motion: add `data-reveal` (optional `style="--reveal-delay:120ms"`) for scroll reveal. The first section of each page animates with pure CSS so above-the-fold content never waits for JS. Respect `prefers-reduced-motion` (already global).
 - Rounded, soft cards (`rounded-[1.5rem]`, `ring-1 ring-line`); the primary service card is the one dark (`bg-ink`) element.
+
+## Pricing page
+
+- `/pricing/` (`src/pages/pricing.astro`, in the main nav): package cards with service tabs (`PricingTables.astro`, CSS-only radio tabs, the "Most popular" card is the dark one) → add-ons → instant quote calculator (`QuoteCalculator.astro`, sends the estimate via WhatsApp / email, counted as GA leads by `site.ts`) → pricing FAQ → CTA. OfferCatalog + FAQPage JSON-LD.
+- All numbers live in `src/data/pricing.ts` (`pricingTabs`, `addOns`, `calcPrices`); llms.txt reads them too. Keep package prices and calculator rates consistent. Pricing promise: starting prices, fixed quote in 24–48 h, **no upfront payment or deposit**.
+
+## Legal pages
+
+- `/privacy/` and `/terms/` (`src/pages/privacy.astro`, `terms.astro`, shared `src/layouts/LegalLayout.astro`), linked in the footer bottom bar, under the contact form, in the pricing note and calculator fine print.
+- Keep them in sync with reality: if a service provider is added/removed (FormSubmit, GA4, Cloudflare, GitHub Pages, Gmail) update the privacy "sharing" list; if pricing/payment/revision rules change, update the terms. Bump "Last updated" on any change. Drafts written Dec 2026 — not lawyer-reviewed.
 
 ## Media pipeline
 

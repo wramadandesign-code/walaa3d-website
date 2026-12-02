@@ -1,0 +1,302 @@
+---
+/**
+ * Instant-quote calculator. Rates come from `calcPrices` in src/data/pricing.ts.
+ * The estimate can be sent on WhatsApp or by email (both counted as GA leads by scripts/site.ts).
+ */
+import Icon from './Icon.astro';
+import { calcPrices } from '@/data/pricing';
+import { site } from '@/config/site';
+
+const config = { ...calcPrices, whatsapp: site.contact.whatsapp, email: site.contact.email };
+
+const opt = 'calc-opt rounded-xl border border-line bg-canvas/40 px-4 py-3 text-left transition-colors hover:border-ink';
+const num = (key: string, min: number, max: number, start: number) => ({ key, min, max, start });
+---
+
+<div id="quote-calculator" class="calc grid items-start gap-5 lg:grid-cols-12" data-prices={JSON.stringify(config)}>
+  <div class="rounded-[1.5rem] bg-surface p-6 ring-1 ring-line sm:p-9 lg:col-span-7">
+    <!-- 1. Services -->
+    <div class="step">
+      <p class="step-q"><span class="step-n">01</span>What do you need?</p>
+      <p class="step-hint">Choose one or more services.</p>
+      <div class="opts" data-multi="services">
+        <button type="button" class={opt} data-val="anim"><b>3D Animation</b><small>Product video</small></button>
+        <button type="button" class={opt} data-val="viz"><b>Product Renders</b><small>Photoreal images</small></button>
+        <button type="button" class={opt} data-val="design"><b>Product Design</b><small>CAD &amp; concepts</small></button>
+      </div>
+    </div>
+
+    <!-- 2. Product -->
+    <div class="step" data-show="product">
+      <p class="step-q"><span class="step-n">02</span>About your product</p>
+      <p class="step-hint">How complex is it?</p>
+      <div class="opts" data-group="cx">
+        <button type="button" class={opt} data-val="1"><b>Simple</b><small>Bottle, speaker, few parts</small></button>
+        <button type="button" class={opt} data-val="2"><b>Medium</b><small>Appliance, device, several parts</small></button>
+        <button type="button" class={opt} data-val="3"><b>Complex</b><small>Robot, machinery, medical</small></button>
+      </div>
+      <div class="mt-4">
+        <div class="row">
+          <span class="row-l">Number of products<small>Each product is priced separately</small></span>
+          <div class="stepper" data-num="products" data-min="1" data-max="10"><button type="button" data-d="-1" aria-label="Fewer products">−</button><output>1</output><button type="button" data-d="1" aria-label="More products">+</button></div>
+        </div>
+        <div class="row" data-show="files">
+          <label class="row-l" for="calc-cad">I have a CAD / 3D file<small>STEP, STL, OBJ… No file? 3D modeling starts at $200</small></label>
+          <span class="switch"><input id="calc-cad" type="checkbox" data-chk="cad" checked /><i></i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animation -->
+    <div class="step" data-show="anim">
+      <p class="step-q"><span class="step-tag">Animation</span>Video length</p>
+      <p class="step-hint">Longer than 60 seconds? Choose 60s and mention it in your message.</p>
+      <div class="opts" data-group="length">
+        <button type="button" class={opt} data-val="15"><b>15 sec</b><small>Reveal / social</small></button>
+        <button type="button" class={opt} data-val="30"><b>30 sec</b><small>Features</small></button>
+        <button type="button" class={opt} data-val="45"><b>45 sec</b><small>Extended</small></button>
+        <button type="button" class={opt} data-val="60"><b>60 sec</b><small>Commercial</small></button>
+      </div>
+      <div class="mt-4">
+        <div class="row">
+          <label class="row-l" for="calc-vo">Professional voice-over<small>+$150</small></label>
+          <span class="switch"><input id="calc-vo" type="checkbox" data-chk="vo" /><i></i></span>
+        </div>
+        <div class="row">
+          <span class="row-l">Extra aspect ratio / social cut-down<small>$100 each</small></span>
+          <div class="stepper" data-num="cuts" data-min="0" data-max="6"><button type="button" data-d="-1" aria-label="Fewer cut-downs">−</button><output>0</output><button type="button" data-d="1" aria-label="More cut-downs">+</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Renders -->
+    <div class="step" data-show="viz">
+      <p class="step-q"><span class="step-tag">Renders</span>Images per product</p>
+      <p class="step-hint">Studio = clean background. Scene = styled lifestyle environment. 10+ images get 10% off.</p>
+      <div class="row">
+        <span class="row-l">Studio renders<small>$80 each</small></span>
+        <div class="stepper" data-num="studio" data-min="0" data-max="50"><button type="button" data-d="-1" aria-label="Fewer studio renders">−</button><output>3</output><button type="button" data-d="1" aria-label="More studio renders">+</button></div>
+      </div>
+      <div class="row">
+        <span class="row-l">Lifestyle scenes<small>$150 each</small></span>
+        <div class="stepper" data-num="scene" data-min="0" data-max="30"><button type="button" data-d="-1" aria-label="Fewer lifestyle scenes">−</button><output>0</output><button type="button" data-d="1" aria-label="More lifestyle scenes">+</button></div>
+      </div>
+      <div class="row">
+        <label class="row-l" for="calc-spin">360° turntable video<small>+$250 per product</small></label>
+        <span class="switch"><input id="calc-spin" type="checkbox" data-chk="spin" /><i></i></span>
+      </div>
+      <div class="row">
+        <span class="row-l">Colour / finish variations<small>$50 per variation</small></span>
+        <div class="stepper" data-num="vars" data-min="0" data-max="20"><button type="button" data-d="-1" aria-label="Fewer variations">−</button><output>0</output><button type="button" data-d="1" aria-label="More variations">+</button></div>
+      </div>
+    </div>
+
+    <!-- Design -->
+    <div class="step" data-show="design">
+      <p class="step-q"><span class="step-tag">Design</span>Type of design work</p>
+      <p class="step-hint">The 3D model from design work is reused for your renders and animation, so you don't pay for modeling twice.</p>
+      <div class="opts" data-group="dtype">
+        <button type="button" class={opt} data-val="cad"><b>3D / CAD model</b><small>From sketches or drawings</small></button>
+        <button type="button" class={opt} data-val="concept"><b>Concept / industrial design</b><small>3 directions + model</small></button>
+        <button type="button" class={opt} data-val="full"><b>Full development</b><small>Idea to manufacturing</small></button>
+      </div>
+    </div>
+
+    <!-- Revisions -->
+    <div class="step" data-show="revs">
+      <p class="step-q"><span class="step-n">+</span>Extra revision rounds</p>
+      <div class="row">
+        <span class="row-l">Beyond the rounds already included<small>$100 each</small></span>
+        <div class="stepper" data-num="revs" data-min="0" data-max="5"><button type="button" data-d="-1" aria-label="Fewer revisions">−</button><output>0</output><button type="button" data-d="1" aria-label="More revisions">+</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <aside class="rounded-[1.5rem] bg-ink p-7 text-canvas sm:p-9 lg:sticky lg:top-28 lg:col-span-5" aria-live="polite" aria-label="Your estimate">
+    <p class="text-xs uppercase tracking-[0.16em] text-gold">Your estimate</p>
+    <ul class="mt-5 text-sm" data-out="lines"></ul>
+    <p class="mt-6 text-sm text-canvas/60">Estimated total</p>
+    <p class="mt-1 font-display text-5xl font-medium tracking-tight" data-out="total">$0</p>
+    <p class="mt-2 text-sm text-canvas/60" data-out="time"></p>
+    <p class="mt-6 rounded-xl bg-canvas/[0.06] px-4 py-3 text-sm text-canvas/85">
+      <b class="font-semibold text-canvas">No upfront payment or deposit.</b> You pay only when you're happy with the result.
+    </p>
+    <div class="mt-6 grid gap-3">
+      <a class="btn btn-gold w-full" data-out="wa" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" class="size-4" /> Send quote on WhatsApp</a>
+      <a class="btn w-full border border-canvas/25 text-canvas hover:border-canvas hover:bg-canvas hover:text-ink" data-out="mail" href={`mailto:${site.contact.email}`}><Icon name="mail" class="size-4" /> Send by email</a>
+    </div>
+    <p class="mt-4 text-xs leading-relaxed text-canvas/50">Estimates in USD. Final price is confirmed after I review your brief and files. <a href="/terms/" class="underline underline-offset-2 hover:text-canvas">Terms</a> · <a href="/privacy/" class="underline underline-offset-2 hover:text-canvas">Privacy</a></p>
+  </aside>
+</div>
+
+<style>
+  .step { padding-bottom: 1.75rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--color-line); }
+  .step.is-last { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .step-q { display: flex; align-items: baseline; gap: 0.75rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; margin-bottom: 0.75rem; }
+  .step-n { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--color-gold-deep); font-family: var(--font-sans); font-weight: 600; }
+  .step-tag { font-family: var(--font-sans); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; background: var(--color-gold-pale); color: var(--color-gold-deep); border-radius: 999px; padding: 0.2rem 0.65rem; }
+  .step-hint { font-size: 0.875rem; color: var(--color-ink-soft); margin: -0.25rem 0 1rem; }
+  .opts { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .calc-opt b { display: block; font-size: 0.95rem; font-weight: 600; }
+  .calc-opt small { display: block; font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 0.15rem; }
+  .calc-opt[aria-pressed='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-canvas); }
+  .calc-opt[aria-pressed='true'] small { color: rgb(236 236 234 / 0.65); }
+
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; }
+  .row:not([hidden]) ~ .row { border-top: 1px dashed var(--color-line); }
+  .row-l { font-size: 0.95rem; }
+  .row-l small { display: block; font-size: 0.8rem; color: var(--color-ink-soft); }
+
+  .stepper { display: flex; align-items: center; flex-shrink: 0; border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-canvas); overflow: hidden; }
+  .stepper button { width: 2.4rem; height: 2.4rem; font-size: 1.1rem; color: var(--color-ink); transition: background-color 0.2s; }
+  .stepper button:hover { background: var(--color-gold-pale); }
+  .stepper output { min-width: 2rem; text-align: center; font-weight: 600; }
+
+  .switch { position: relative; width: 2.9rem; height: 1.65rem; flex-shrink: 0; }
+  .switch input { position: relative; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .switch i { position: absolute; inset: 0; border-radius: 999px; background: var(--color-line); transition: background-color 0.2s; }
+  .switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: calc(1.65rem - 6px); height: calc(1.65rem - 6px); border-radius: 50%; background: #fff; transition: left 0.2s var(--ease-out-expo); }
+  .switch input:checked + i { background: var(--color-gold-deep); }
+  .switch input:checked + i::after { left: calc(100% - 1.65rem + 3px); }
+  .switch input:focus-visible + i { outline: 2px solid var(--color-gold-deep); outline-offset: 3px; }
+
+  .calc [hidden] { display: none !important; }
+
+  /* summary lines are injected by the script, so they need :global */
+  .calc :global(.ln) { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid rgb(236 236 234 / 0.1); color: rgb(236 236 234 / 0.8); }
+  .calc :global(.ln > span:last-child) { white-space: nowrap; color: var(--color-canvas); }
+  .calc :global(.ln.save > span:last-child) { color: var(--color-gold); }
+  .calc :global(.ln.hd) { border-bottom: 0; padding: 1rem 0 0.15rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(236 236 234 / 0.5); }
+  .calc :global(.ln.hd:first-child) { padding-top: 0; }
+</style>
+
+<script>
+  type Line = [string, number | string | null, string];
+
+  const root = document.getElementById('quote-calculator');
+  if (root) {
+    const P = JSON.parse(root.dataset.prices || '{}');
+    const S: Record<string, any> = {
+      services: ['anim'], length: '30', dtype: 'cad', cx: '1',
+      studio: 3, scene: 0, products: 1, cuts: 0, vars: 0, revs: 0, cad: true, vo: false, spin: false,
+    };
+    const $ = (s: string) => root.querySelector(s) as HTMLElement;
+    const $$ = (s: string) => Array.from(root.querySelectorAll<HTMLElement>(s));
+    const usd = (n: number) => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+    const r50 = (n: number) => Math.round(n / 50) * 50;
+    const has = (k: string) => S.services.includes(k);
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const WEEKS: Record<string, number> = { '10–14 days': 2, '2–3 weeks': 3, '3–4 weeks': 4, '3–5 weeks': 5, 'Scoped per project': 9 };
+
+    $$('[data-group]').forEach((g) =>
+      g.addEventListener('click', (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('.calc-opt');
+        if (b) { S[g.dataset.group!] = b.dataset.val; render(); }
+      }),
+    );
+    $('[data-multi=services]').addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('.calc-opt');
+      if (!b) return;
+      const i = S.services.indexOf(b.dataset.val);
+      if (i > -1) { if (S.services.length > 1) S.services.splice(i, 1); } else S.services.push(b.dataset.val);
+      render();
+    });
+    $$('[data-num]').forEach((n) =>
+      n.addEventListener('click', (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        const k = n.dataset.num!;
+        S[k] = Math.max(+n.dataset.min!, Math.min(+n.dataset.max!, S[k] + +b.dataset.d!));
+        render();
+      }),
+    );
+    $$('[data-chk]').forEach((c) => c.addEventListener('change', () => { S[c.dataset.chk!] = (c as HTMLInputElement).checked; render(); }));
+
+    function flags() {
+      const a = has('anim'), v = has('viz'), d = has('design');
+      const designModel = d && (S.dtype === 'cad' || S.dtype === 'concept');
+      return { anim: a, viz: v, design: d, designModel, product: a || v || designModel, files: (a || v) && !d, revs: a || v } as Record<string, boolean>;
+    }
+
+    function calc() {
+      const F = flags(), L: Line[] = [], times: string[] = [];
+      let total = 0, custom = false;
+      const cx = S.cx, m = P.cxMult[cx], N = S.products, cxn = P.cxName[cx];
+      const hd = (t: string) => L.push([t, null, 'hd']);
+      const add = (label: string, amt: number, cls = '') => { if (amt) { L.push([label, amt, cls]); total += amt; } };
+
+      // Design first (its model feeds the other services)
+      if (F.design) {
+        hd('Product design');
+        if (S.dtype === 'cad') { add(`3D / CAD model ×${N} · ${cxn}`, r50(P.cad * m) * N); times.push('10–14 days'); }
+        else if (S.dtype === 'concept') { add(`Concept / industrial design · ${cxn}`, r50(P.concept * m)); times.push('2–3 weeks'); }
+        else { custom = true; L.push(['Full product development', 'Custom', '']); times.push('Scoped per project'); }
+      }
+      // Modeling for animation / renders: once, shared, only if needed
+      const needModel = (F.anim || F.viz) && !F.design && !S.cad;
+      if (F.anim) {
+        hd('3D animation');
+        const base = r50(P.anim[S.length] * m);
+        add(`${S.length}s animation · ${cxn}`, base);
+        if (N > 1) add(`${N - 1} extra product${N > 2 ? 's' : ''}`, r50(base * P.extraProduct) * (N - 1));
+        if (S.vo) add('Voice-over', P.voice);
+        if (S.cuts) add(`${S.cuts} extra cut-down${S.cuts > 1 ? 's' : ''}`, P.cut * S.cuts);
+        times.push(P.animTime[S.length]);
+      }
+      if (F.viz) {
+        hd('Product renders');
+        const imgs = (S.studio + S.scene) * N;
+        let sub = (S.studio * P.studio + S.scene * P.scene) * m * N;
+        if (imgs) {
+          sub = Math.max(P.vizMin, r50(sub));
+          add(`${imgs} render${imgs > 1 ? 's' : ''} · ${cxn}`, sub);
+          if (imgs >= P.vizDiscountAt) add(`Volume discount (${Math.round(P.vizDiscount * 100)}%)`, -r50(sub * P.vizDiscount), 'save');
+        } else L.push(['Add at least one image', '—', '']);
+        if (S.spin) add(`360° turntable ×${N}`, P.spin * N);
+        if (S.vars) add(`${S.vars} colour variation${S.vars > 1 ? 's' : ''}`, P.variation * S.vars);
+        times.push(imgs <= 6 ? '10–14 days' : '2–3 weeks');
+      }
+      if (needModel || (F.revs && S.revs)) hd('Shared');
+      if (needModel) add(`3D modeling ×${N}${F.anim && F.viz ? ' (used for both)' : ''}`, P.modeling[cx] * N);
+      if (F.revs && S.revs) add(`${S.revs} extra revision${S.revs > 1 ? 's' : ''}`, P.revision * S.revs);
+
+      const nPaid = (F.anim ? 1 : 0) + (F.viz ? 1 : 0) + (F.design && !custom ? 1 : 0);
+      if (P.bundleDiscount && nPaid >= 2) {
+        hd('Bundle');
+        add(`Multi-service discount (${Math.round(P.bundleDiscount * 100)}%)`, -r50(total * P.bundleDiscount), 'save');
+      }
+      // delivery = longest item (services run in parallel)
+      const time = times.sort((a, b) => (WEEKS[b] || 0) - (WEEKS[a] || 0))[0] || '';
+      return { lines: L, total, time, custom, multi: times.length > 1 };
+    }
+
+    function render() {
+      const F = flags();
+      $$('[data-group]').forEach((g) => g.querySelectorAll<HTMLElement>('.calc-opt').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === S[g.dataset.group!]))));
+      $$('[data-multi=services] .calc-opt').forEach((b) => b.setAttribute('aria-pressed', String(has(b.dataset.val!))));
+      $$('[data-num]').forEach((n) => { n.querySelector('output')!.textContent = String(S[n.dataset.num!]); });
+      $$('[data-show]').forEach((el) => { el.hidden = !el.dataset.show!.split(' ').some((k) => F[k]); });
+      const steps = $$('.step').filter((s) => !s.hidden);
+      steps.forEach((s, i) => s.classList.toggle('is-last', i === steps.length - 1));
+
+      const r = calc();
+      $('[data-out=lines]').innerHTML = r.lines
+        .map(([label, v, cls]) => `<li class="ln ${cls}"><span>${esc(label)}</span><span>${v === null ? '' : typeof v === 'number' ? usd(v) : esc(v)}</span></li>`)
+        .join('');
+      const tot = $('[data-out=total]');
+      tot.textContent = r.custom ? (r.total ? `${usd(r.total)} + custom` : 'Custom quote') : usd(r.total);
+      tot.classList.toggle('text-3xl', r.custom);
+      tot.classList.toggle('text-5xl', !r.custom);
+      $('[data-out=time]').textContent = `Estimated delivery: ${r.time}${r.multi ? ' (services run in parallel)' : ''}`;
+
+      const msg =
+        'Hi Walaa, I used the quote calculator on your website:\n' +
+        r.lines.map(([label, v]) => (v === null ? `\n${label.toUpperCase()}` : `• ${label}: ${typeof v === 'number' ? usd(v) : v}`)).join('\n') +
+        `\n\nEstimated total: ${tot.textContent}\nDelivery: ${r.time}\n\nHere are some details about my project:\n`;
+      ($('[data-out=wa]') as HTMLAnchorElement).href = `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(msg)}`;
+      ($('[data-out=mail]') as HTMLAnchorElement).href = `mailto:${P.email}?subject=${encodeURIComponent('Project quote request')}&body=${encodeURIComponent(msg)}`;
+    }
+    render();
+  }
+</script>

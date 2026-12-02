@@ -4,6 +4,7 @@ import { site } from '@/config/site';
 import { services, process, generalFaqs } from '@/data/services';
 import { projects } from '@/data/projects';
 import { getPosts } from '@/lib/blog';
+import { pricingTabs, addOns } from '@/data/pricing';
 
 export async function buildLlms(origin: string, full: boolean) {
   const u = (p: string) => `${origin}${p}`;
@@ -19,7 +20,8 @@ export async function buildLlms(origin: string, full: boolean) {
   out.push('- Industries: robotics, consumer electronics, smart-home devices, medical devices, home appliances, industrial equipment, wearables, hardware startups');
   out.push('- Input accepted: CAD files (STEP, IGES, SolidWorks, Rhino, OBJ, FBX) or photos/sketches/drawings; no physical sample needed');
   out.push('- Deliverables: MP4 video in 16:9, 9:16, 1:1 and 4:5 up to 4K, plus still renders');
-  out.push('- Typical timeline: about 1–3 weeks for a 15–30 second product animation; quotes are individual');
+  out.push('- Typical timeline: about 1–3 weeks for a 15–30 second product animation');
+  out.push(`- Pricing: published starting prices (USD) at ${u('/pricing/')} — product animation from $900, product renders from $250, 3D/CAD modeling from $200; fixed quote confirmed within 24–48 hours; no upfront payment or deposit`);
   out.push(`- Contact: ${site.contact.email} · phone/WhatsApp ${site.contact.phoneDisplay} · project form ${u('/contact/')}`);
   if (socials.length) out.push(`- Profiles: ${socials.join(' · ')}`);
   out.push('');
@@ -41,6 +43,7 @@ export async function buildLlms(origin: string, full: boolean) {
 
   out.push('## Studio', '');
   out.push(`- [About ${site.person}](${u('/about/')}): background in industrial design; approach and industries`);
+  out.push(`- [Pricing](${u('/pricing/')}): starting prices per package, add-ons and an instant quote calculator`);
   out.push(`- [Start a project](${u('/contact/')}): project inquiry form, email, phone and WhatsApp`);
   out.push('');
 
@@ -60,6 +63,16 @@ export async function buildLlms(origin: string, full: boolean) {
     out.push('', `Used for: ${s.useCases.join(', ')}.`, '');
     for (const f of s.faqs) out.push(`Q: ${f.q}`, `A: ${f.a}`, '');
   }
+
+  out.push('# Pricing (USD, starting prices)', '', `URL: ${u('/pricing/')}`, '');
+  for (const t of pricingTabs) {
+    out.push(`## ${t.label}`);
+    for (const p of t.packages) out.push(`- ${p.name}: ${typeof p.price === 'number' ? `from $${p.price.toLocaleString('en-US')}` : p.price} (${p.meta}) — ${p.features.join('; ')}`);
+    out.push('');
+  }
+  out.push('Add-ons:');
+  for (const a of addOns) out.push(`- ${a.label}: ${a.price}`);
+  out.push('', 'Final price depends on product complexity, length, number of shots and deadline. No upfront payment or deposit.', '');
 
   out.push('# Process', '');
   for (const st of process) out.push(`${st.n}. ${st.title} — ${st.text}`);

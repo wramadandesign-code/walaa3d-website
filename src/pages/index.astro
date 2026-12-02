@@ -7,6 +7,7 @@ import SectionHeader from '@/components/SectionHeader.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Faq from '@/components/Faq.astro';
 import Gallery3D from '@/components/Gallery3D.astro';
+import QuoteCalculator from '@/components/QuoteCalculator.astro';
 import Icon from '@/components/Icon.astro';
 import PostCard from '@/components/PostCard.astro';
 import { getPosts } from '@/lib/blog';
@@ -127,6 +128,17 @@ const schema = [
       <ProjectCard project={p3} class="md:col-span-6 lg:col-span-4 lg:col-start-9 lg:mt-24" />
       <ProjectCard project={p4} class="md:col-span-6 lg:col-span-4" />
       <ProjectCard project={p6} class="md:col-span-12 lg:col-span-7 lg:col-start-6 lg:mt-32" frameClass="aspect-[16/10]" />
+    </div>
+  </section>
+
+  <!-- INSTANT QUOTE CALCULATOR -->
+  <section id="quote" class="container-x pt-24 sm:pt-32" aria-labelledby="quote-title">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeader eyebrow="Instant quote" title="Estimate your project in under a minute" id="quote-title" intro="Choose one or more services and see the price update as you go. No upfront payment or deposit — you pay only when you're happy with the result." />
+      <a href="/pricing/" class="btn btn-ghost" data-reveal>See all packages <Icon name="arrow" class="arrow size-4" /></a>
+    </div>
+    <div class="mt-12" data-reveal>
+      <QuoteCalculator />
     </div>
   </section>
 

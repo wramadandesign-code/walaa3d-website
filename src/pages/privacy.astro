@@ -1,0 +1,109 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { site } from '@/config/site';
+const mail = site.contact.email;
+---
+
+<LegalLayout
+  title="Privacy Policy"
+  heading="Privacy Policy"
+  href="/privacy/"
+  updated="2 December 2026"
+  description="How Walaa 3D Animation collects, uses and protects personal data from website visitors, project inquiries, the quote calculator and Google Analytics."
+  intro="This policy explains what personal data this website collects, why, who it is shared with and the choices you have. In short: I only collect what I need to answer your inquiry and understand how the site is used, and I never sell your data."
+>
+  <h2 id="who">Who is responsible</h2>
+  <p>
+    This website, walaa3d.studio, is operated by <strong>{site.person}</strong>, trading as {site.brand}, based in Cairo, Egypt.
+    I am the controller of the personal data described here. For any privacy question or request, email <a href={`mailto:${mail}`}>{mail}</a>.
+  </p>
+
+  <h2 id="collect">What data I collect</h2>
+  <h3>When you send a project inquiry</h3>
+  <p>
+    The contact form asks for your name, email and product, and optionally your company, the services you need, video length, deadline,
+    budget range, a link to files or references, and a message. Only send files and details you are comfortable sharing; CAD files and
+    product information are treated as confidential (see <a href="/terms/#confidentiality">Terms</a>).
+  </p>
+  <h3>When you contact me directly</h3>
+  <p>
+    If you email, call or message me on WhatsApp, I receive your contact details and whatever you include in your message.
+  </p>
+  <h3>When you use the quote calculator</h3>
+  <p>
+    The calculator runs entirely in your browser. Nothing you select is sent to me or stored unless you choose to click
+    <em>Send quote on WhatsApp</em> or <em>Send by email</em>. That opens your own WhatsApp or email app with a pre-filled message that you can edit before sending.
+  </p>
+  <h3>When you browse the site</h3>
+  <p>
+    The site uses <strong>Google Analytics 4</strong> to understand how visitors use it: pages viewed, time on page, referring website,
+    device and browser type, and approximate location (country/city, derived from your IP address). Google Analytics sets cookies
+    (such as <code>_ga</code>) to recognise returning visitors. Clicks on the WhatsApp, phone and email links and successful form
+    submissions are counted as anonymous “lead” events. I do not use analytics data to identify you personally.
+  </p>
+  <p>
+    Like any web host, the hosting provider automatically records technical data such as IP address, browser and the time of the request
+    in server logs, for security and reliability.
+  </p>
+
+  <h2 id="use">How and why I use it</h2>
+  <ul>
+    <li><strong>To reply to your inquiry, prepare a quote and deliver your project</strong> — necessary to take steps at your request before and during a contract.</li>
+    <li><strong>To send a short automatic confirmation</strong> when you submit the form, and to follow up on your inquiry.</li>
+    <li><strong>To improve the website and measure which pages and services interest visitors</strong> — my legitimate interest in running and improving the business.</li>
+    <li><strong>To keep records required for invoicing, tax and legal obligations.</strong></li>
+  </ul>
+  <p>I do not sell or rent personal data, and I do not send marketing newsletters.</p>
+
+  <h2 id="sharing">Who your data is shared with</h2>
+  <p>I use a small number of trusted service providers to run the site and handle communication:</p>
+  <ul>
+    <li><strong>FormSubmit (formsubmit.co)</strong> — delivers contact-form submissions to my inbox.</li>
+    <li><strong>Google</strong> — Gmail (email inbox) and Google Analytics (website statistics).</li>
+    <li><strong>Cloudflare</strong> — domain DNS and email routing for {mail}.</li>
+    <li><strong>GitHub Pages</strong> — website hosting.</li>
+    <li><strong>WhatsApp (Meta)</strong> — only if you choose to message me on WhatsApp.</li>
+    <li><strong>File-sharing services you choose</strong> (e.g. Google Drive, Dropbox, WeTransfer) when you send me a link.</li>
+  </ul>
+  <p>
+    Some of these providers process data outside your country, including in the United States. They are established companies that
+    apply their own security measures and data-transfer safeguards. I may also disclose data if required by law.
+  </p>
+
+  <h2 id="cookies">Cookies</h2>
+  <p>
+    The only cookies set by this site are Google Analytics cookies, used for statistics as described above. The site works fully without them.
+    You can block or delete cookies in your browser settings, or install Google’s
+    <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Analytics opt-out browser add-on</a>.
+    Videos, fonts and images are served from this website itself, not from third-party embeds.
+  </p>
+
+  <h2 id="retention">How long data is kept</h2>
+  <ul>
+    <li><strong>Inquiries that don’t become a project:</strong> deleted within 24 months of the last contact.</li>
+    <li><strong>Client projects:</strong> correspondence and invoices are kept as long as needed for the project and for legal and tax records. Project files are handled as described in the <a href="/terms/#files">Terms</a>.</li>
+    <li><strong>Analytics data:</strong> kept for the retention period set in Google Analytics (no longer than 14 months).</li>
+  </ul>
+
+  <h2 id="rights">Your rights</h2>
+  <p>
+    Depending on where you live, you may have the right to access the personal data I hold about you, correct it, ask me to delete it,
+    restrict or object to its use, and receive a copy in a portable format. To make a request, email <a href={`mailto:${mail}`}>{mail}</a> —
+    I will reply within 30 days. You also have the right to complain to your local data-protection authority.
+  </p>
+
+  <h2 id="security">Security</h2>
+  <p>
+    The website is served over HTTPS, and I use reputable providers with strong security. Access to inquiries and project files is limited to me.
+    No method of transmission over the internet is completely secure, but I take reasonable steps to protect your data.
+  </p>
+
+  <h2 id="children">Children</h2>
+  <p>This website and my services are intended for businesses and adults. I do not knowingly collect data from children under 16.</p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>
+    I may update this policy when the website or my services change. The date at the top shows when it was last updated.
+    Questions? Email <a href={`mailto:${mail}`}>{mail}</a>.
+  </p>
+</LegalLayout>
