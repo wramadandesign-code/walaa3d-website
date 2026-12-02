@@ -112,6 +112,9 @@ export const pricingTabs: PriceTab[] = [
   },
 ];
 
+/** URL-safe id for a package, used in /contact/?package=<id> links from the pricing cards. */
+export const packageId = (name: string) => name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export const addOns: { label: string; price: string }[] = [
   { label: '3D modeling from scratch (no CAD file provided)', price: 'from $200' },
   { label: 'Extra aspect ratio / social cut-down', price: '$100' },

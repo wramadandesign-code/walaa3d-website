@@ -124,7 +124,18 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
     </p>
     <div class="mt-6 grid gap-3">
       <a class="btn btn-gold w-full" data-out="wa" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" class="size-4" /> Send quote on WhatsApp</a>
-      <a class="btn w-full border border-canvas/25 text-canvas hover:border-canvas hover:bg-canvas hover:text-ink" data-out="mail" href={`mailto:${site.contact.email}`}><Icon name="mail" class="size-4" /> Send by email</a>
+      <details class="mail-menu group">
+        <summary class="btn w-full cursor-pointer border border-canvas/25 text-canvas hover:border-canvas group-open:border-canvas" data-magnetic="0">
+          <Icon name="mail" class="size-4" /> Send by email
+        </summary>
+        <div class="mt-2 grid grid-cols-2 gap-2 text-sm">
+          <a class="mail-opt" data-out="gmail" href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a>
+          <a class="mail-opt" data-out="outlook" href="https://outlook.live.com/" target="_blank" rel="noopener">Outlook</a>
+          <a class="mail-opt" data-out="mail" href={`mailto:${site.contact.email}`}>Mail app</a>
+          <button type="button" class="mail-opt" data-out="copy">Copy quote</button>
+        </div>
+        <p class="mt-2 text-xs text-canvas/50">Send to <span class="select-all text-canvas/80">{site.contact.email}</span></p>
+      </details>
     </div>
     <p class="mt-4 text-xs leading-relaxed text-canvas/50">Estimates in USD. Final price is confirmed after I review your brief and files. <a href="/terms/" class="underline underline-offset-2 hover:text-canvas">Terms</a> · <a href="/privacy/" class="underline underline-offset-2 hover:text-canvas">Privacy</a></p>
   </aside>
@@ -162,6 +173,9 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
   .switch input:focus-visible + i { outline: 2px solid var(--color-gold-deep); outline-offset: 3px; }
 
   .calc [hidden] { display: none !important; }
+
+  .mail-opt { display: flex; align-items: center; justify-content: center; border-radius: 0.75rem; padding: 0.7rem 0.5rem; background: rgb(236 236 234 / 0.06); color: var(--color-canvas); transition: background-color 0.2s, color 0.2s; }
+  .mail-opt:hover { background: var(--color-canvas); color: var(--color-ink); }
 
   /* summary lines are injected by the script, so they need :global */
   .calc :global(.ln) { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid rgb(236 236 234 / 0.1); color: rgb(236 236 234 / 0.8); }
@@ -295,8 +309,30 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
         r.lines.map(([label, v]) => (v === null ? `\n${label.toUpperCase()}` : `• ${label}: ${typeof v === 'number' ? usd(v) : v}`)).join('\n') +
         `\n\nEstimated total: ${tot.textContent}\nDelivery: ${r.time}\n\nHere are some details about my project:\n`;
       ($('[data-out=wa]') as HTMLAnchorElement).href = `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(msg)}`;
-      ($('[data-out=mail]') as HTMLAnchorElement).href = `mailto:${P.email}?subject=${encodeURIComponent('Project quote request')}&body=${encodeURIComponent(msg)}`;
+      const to = encodeURIComponent(P.email), su = encodeURIComponent('Project quote request'), body = encodeURIComponent(msg);
+      ($('[data-out=mail]') as HTMLAnchorElement).href = `mailto:${P.email}?subject=${su}&body=${body}`;
+      ($('[data-out=gmail]') as HTMLAnchorElement).href = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`;
+      ($('[data-out=outlook]') as HTMLAnchorElement).href = `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${su}&body=${body}`;
+      lastMsg = msg;
     }
+
+    // Copy the quote text (for any other email client)
+    let lastMsg = '';
+    const copyBtn = $('[data-out=copy]');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(`To: ${P.email}\nSubject: Project quote request\n\n${lastMsg}`);
+        copyBtn.textContent = 'Copied ✓';
+      } catch {
+        copyBtn.textContent = 'Copy failed';
+      }
+      setTimeout(() => (copyBtn.textContent = 'Copy quote'), 2000);
+      track('email_copy');
+    });
+    // Gmail / Outlook web links aren't mailto:, so count them as email leads here (mailto + WhatsApp are counted in site.ts)
+    const track = (via: string) => (window as any).gtag?.('event', 'generate_lead', { method: 'email', via, link_location: 'quote_calculator' });
+    $('[data-out=gmail]').addEventListener('click', () => track('gmail'));
+    $('[data-out=outlook]').addEventListener('click', () => track('outlook'));
     render();
   }
 </script>

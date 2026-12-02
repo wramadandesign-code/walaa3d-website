@@ -28,10 +28,16 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <nav aria-label="Services" class="md:col-span-3 md:col-start-6">
+    <nav aria-label="Services and pricing" class="md:col-span-3 md:col-start-6">
       <h2 class="eyebrow">Services</h2>
       <ul class="mt-5 space-y-3 text-sm">
         {services.map((s) => <li><a href={`/services/${s.slug}/`} class="link-underline">{s.title}</a></li>)}
+      </ul>
+
+      <h2 class="eyebrow mt-10">Pricing</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        <li><a href="/pricing/" class="link-underline">Packages &amp; prices</a></li>
+        <li><a href="/quote/" class="link-underline">Instant quote calculator</a></li>
       </ul>
     </nav>
 
@@ -47,7 +53,6 @@ const year = new Date().getFullYear();
       <ul class="mt-5 space-y-3 text-sm">
         <li><a href="/about/" class="link-underline">About</a></li>
         <li><a href="/blog/" class="link-underline">Blog</a></li>
-        <li><a href="/pricing/" class="link-underline">Pricing</a></li>
         <li><a href="/#process" class="link-underline">Process</a></li>
         <li><a href="/contact/" class="link-underline">Start a Project</a></li>
       </ul>

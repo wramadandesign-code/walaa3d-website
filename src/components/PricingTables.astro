@@ -4,8 +4,13 @@
  * Data: src/data/pricing.ts
  */
 import Icon from './Icon.astro';
-import { pricingTabs, addOns } from '@/data/pricing';
+import { pricingTabs, addOns, packageId } from '@/data/pricing';
+import { whatsappUrl } from '@/config/site';
 const usd = (n: number) => '$' + n.toLocaleString('en-US');
+const waFor = (service: string, name: string, price: number | string, meta: string) =>
+  whatsappUrl(
+    `Hi Walaa, I'm interested in the ${name} package (${service}, ${typeof price === 'number' ? `from ${usd(price)}` : price} · ${meta}).\n\nHere are some details about my product:\n`,
+  );
 ---
 
 <div class="pricing">
@@ -36,8 +41,16 @@ const usd = (n: number) => '$' + n.toLocaleString('en-US');
               </li>
             ))}
           </ul>
-          <a href="/contact/" class:list={['btn mt-8 w-full', p.popular ? 'btn-gold' : 'btn-ghost']}>
+          <a href={`/contact/?package=${packageId(p.name)}`} class:list={['btn mt-8 w-full', p.popular ? 'btn-gold' : 'btn-ghost']}>
             {p.cta ?? 'Start a project'} <Icon name="arrow" class="arrow size-4" />
+          </a>
+          <a
+            href={waFor(t.label, p.name, p.price, p.meta)}
+            target="_blank"
+            rel="noopener"
+            class:list={['btn mt-3 w-full !py-3', p.popular ? 'border border-canvas/25 text-canvas hover:border-canvas hover:bg-canvas hover:text-ink' : 'border border-transparent bg-ink/[0.04] text-ink hover:bg-ink hover:text-canvas']}
+          >
+            <Icon name="whatsapp" class="size-4" /> Send quote on WhatsApp
           </a>
         </article>
       ))}

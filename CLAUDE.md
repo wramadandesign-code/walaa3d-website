@@ -16,7 +16,7 @@ The visual reference is danthree.studio (premium, editorial, video-led), recolou
 - **Process (5 steps):** Brief → Concept → Production → Review → Delivery.
 - **Selected work:** keep it to ~5–6 strong projects, not 20.
 - **CTA everywhere:** "Have a product you want to bring to life? Let's create something remarkable." → Start a Project.
-- **Contact form fields:** Name, Company, Email, Product, What do you need?, Approx. video length, Deadline, Budget range, Upload/reference link (+ message).
+- **Contact form fields:** Name, Company, Email, Product, Package (from `pricing.ts`), CAD file?, What do you need?, Approx. video length, Deadline, Budget range, Upload/reference link (+ message). Pricing cards link to `/contact/?package=<id>` (`packageId()`), which pre-selects the package, ticks its service and picks the matching budget range.
 - **Client names are NOT to be published** (no permission). Use generic product titles (e.g. "Surgical Operating Table", not the brand). Avoid posters/thumbnails where a client logo dominates the frame.
 - Language: **English only** for now. Do not invent testimonials, client logos, statistics or awards.
 
@@ -97,6 +97,7 @@ source-media/             original WhatsApp videos + brief (git-ignored, never d
 ## Pricing page
 
 - `/pricing/` (`src/pages/pricing.astro`, in the main nav): package cards with service tabs (`PricingTables.astro`, CSS-only radio tabs, the "Most popular" card is the dark one) → add-ons → instant quote calculator (`QuoteCalculator.astro`, sends the estimate via WhatsApp / email, counted as GA leads by `site.ts`) → pricing FAQ → CTA. OfferCatalog + FAQPage JSON-LD.
+- The calculator also appears on the homepage (after the intro statement) and on its own shareable page **`/quote/`** (`src/pages/quote.astro`) — the link Walaa sends to clients. Only one `QuoteCalculator` per page (it uses a fixed id).
 - All numbers live in `src/data/pricing.ts` (`pricingTabs`, `addOns`, `calcPrices`); llms.txt reads them too. Keep package prices and calculator rates consistent. Pricing promise: starting prices, fixed quote in 24–48 h, **no upfront payment or deposit**.
 
 ## Legal pages

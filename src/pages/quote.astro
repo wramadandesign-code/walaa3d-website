@@ -1,0 +1,37 @@
+---
+/**
+ * Stand-alone quote calculator — a clean page Walaa can send to clients (walaa3d.studio/quote/).
+ * Same component and rates as /pricing/ and the homepage (src/data/pricing.ts).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteCalculator from '@/components/QuoteCalculator.astro';
+import Icon from '@/components/Icon.astro';
+---
+
+<BaseLayout
+  title="Instant Quote Calculator"
+  description="Estimate the price of your 3D product animation, product renders or product design in under a minute. No upfront payment or deposit — fixed quote in 24–48 h."
+  breadcrumbs={[{ name: 'Instant quote', href: '/quote/' }]}
+>
+  <section class="container-x pb-24 pt-32 sm:pb-32 sm:pt-40" aria-labelledby="quote-title">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div class="max-w-3xl">
+        <p class="eyebrow">Instant quote</p>
+        <h1 id="quote-title" class="mt-5 font-display text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-6xl">Estimate your project in under a minute</h1>
+        <p class="prose-body mt-6 max-w-2xl">
+          Choose one or more services and see the price update as you go. When you're ready, send me the quote on WhatsApp or by email and I'll confirm a fixed price within 24–48 hours.
+          No upfront payment or deposit — you pay only when you're happy with the result.
+        </p>
+      </div>
+      <a href="/pricing/" class="btn btn-ghost">See all packages <Icon name="arrow" class="arrow size-4" /></a>
+    </div>
+
+    <div class="mt-12" data-reveal style="--reveal-delay:120ms">
+      <QuoteCalculator />
+    </div>
+
+    <p class="mt-10 text-sm text-ink-soft">
+      Prefer to describe your project in detail? <a href="/contact/" class="font-medium text-ink underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-deep">Use the project form →</a>
+    </p>
+  </section>
+</BaseLayout>
