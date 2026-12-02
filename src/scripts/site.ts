@@ -43,7 +43,7 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
 document.addEventListener('click', (e) => {
   const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
   const gtag = (window as any).gtag;
-  if (!a || !gtag) return;
+  if (!a || !gtag || a.hasAttribute('data-no-lead')) return; // e.g. "Share this quote" links Walaa sends to clients
   const href = a.getAttribute('href') || '';
   const method = href.startsWith('https://wa.me/') ? 'whatsapp' : href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'email' : '';
   if (method) gtag('event', 'generate_lead', { method, link_location: a.closest('header, footer, main, [aria-label]')?.tagName.toLowerCase() });

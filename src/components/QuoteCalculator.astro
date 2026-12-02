@@ -114,6 +114,9 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
 
   <!-- Summary -->
   <aside class="rounded-[1.5rem] bg-ink p-7 text-canvas sm:p-9 lg:sticky lg:top-28 lg:col-span-5" aria-live="polite" aria-label="Your estimate">
+    <p data-out="shared" hidden class="mb-5 rounded-xl bg-gold/15 px-4 py-3 text-sm text-canvas/90">
+      <b class="font-semibold text-gold">This estimate was prepared for you.</b> Change any option to compare prices, then send it back on WhatsApp or by email.
+    </p>
     <p class="text-xs uppercase tracking-[0.16em] text-gold">Your estimate</p>
     <ul class="mt-5 text-sm" data-out="lines"></ul>
     <p class="mt-6 text-sm text-canvas/60">Estimated total</p>
@@ -136,6 +139,19 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
         </div>
         <p class="mt-2 text-xs text-canvas/50">Send to <span class="select-all text-canvas/80">{site.contact.email}</span></p>
       </details>
+    </div>
+
+    <!-- Share: send this exact estimate to someone else (e.g. Walaa → client). The link restores every option. -->
+    <div class="mt-6 border-t border-canvas/10 pt-5">
+      <p class="text-xs uppercase tracking-[0.16em] text-canvas/60">Share this quote</p>
+      <p class="mt-1 text-xs leading-relaxed text-canvas/50">Send this exact estimate to someone — the link opens the calculator with the same options and total.</p>
+      <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
+        <a class="mail-opt gap-2" data-share="wa" data-no-lead href="https://api.whatsapp.com/send" target="_blank" rel="noopener"><Icon name="whatsapp" class="size-4" /> WhatsApp</a>
+        <a class="mail-opt" data-share="gmail" data-no-lead href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a>
+        <a class="mail-opt" data-share="outlook" data-no-lead href="https://outlook.live.com/" target="_blank" rel="noopener">Outlook</a>
+        <a class="mail-opt" data-share="mail" data-no-lead href="mailto:">Mail app</a>
+        <button type="button" class="mail-opt col-span-2" data-share="copy">Copy link</button>
+      </div>
     </div>
     <p class="mt-4 text-xs leading-relaxed text-canvas/50">Estimates in USD. Final price is confirmed after I review your brief and files. <a href="/terms/" class="underline underline-offset-2 hover:text-canvas">Terms</a> · <a href="/privacy/" class="underline underline-offset-2 hover:text-canvas">Privacy</a></p>
   </aside>
@@ -304,10 +320,24 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
       tot.classList.toggle('text-5xl', !r.custom);
       $('[data-out=time]').textContent = `Estimated delivery: ${r.time}${r.multi ? ' (services run in parallel)' : ''}`;
 
+      $$('[data-chk]').forEach((c) => { (c as HTMLInputElement).checked = !!S[c.dataset.chk!]; });
+
+      const lineText = r.lines.map(([label, v]) => (v === null ? `\n${label.toUpperCase()}` : `• ${label}: ${typeof v === 'number' ? usd(v) : v}`)).join('\n');
+      const url = shareUrl();
       const msg =
-        'Hi Walaa, I used the quote calculator on your website:\n' +
-        r.lines.map(([label, v]) => (v === null ? `\n${label.toUpperCase()}` : `• ${label}: ${typeof v === 'number' ? usd(v) : v}`)).join('\n') +
-        `\n\nEstimated total: ${tot.textContent}\nDelivery: ${r.time}\n\nHere are some details about my project:\n`;
+        'Hi Walaa, I used the quote calculator on your website:\n' + lineText +
+        `\n\nEstimated total: ${tot.textContent}\nDelivery: ${r.time}\nQuote link: ${url}\n\nHere are some details about my project:\n`;
+
+      // Share (Walaa → client): no recipient filled in, so you choose the contact / type the address
+      shareMsg =
+        "Hi, here's the estimate for your project from Walaa 3D Animation:\n" + lineText +
+        `\n\nEstimated total: ${tot.textContent}\nEstimated delivery: ${r.time}\n\nOpen the full quote (you can adjust the options): ${url}\n\nNo upfront payment or deposit — you pay only when you're happy with the result.`;
+      shareLink = url;
+      const ssu = encodeURIComponent('Your project estimate — Walaa 3D Animation'), sbody = encodeURIComponent(shareMsg);
+      ($('[data-share=wa]') as HTMLAnchorElement).href = `https://api.whatsapp.com/send?text=${sbody}`;
+      ($('[data-share=gmail]') as HTMLAnchorElement).href = `https://mail.google.com/mail/?view=cm&fs=1&su=${ssu}&body=${sbody}`;
+      ($('[data-share=outlook]') as HTMLAnchorElement).href = `https://outlook.live.com/mail/0/deeplink/compose?subject=${ssu}&body=${sbody}`;
+      ($('[data-share=mail]') as HTMLAnchorElement).href = `mailto:?subject=${ssu}&body=${sbody}`;
       ($('[data-out=wa]') as HTMLAnchorElement).href = `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(msg)}`;
       const to = encodeURIComponent(P.email), su = encodeURIComponent('Project quote request'), body = encodeURIComponent(msg);
       ($('[data-out=mail]') as HTMLAnchorElement).href = `mailto:${P.email}?subject=${su}&body=${body}`;
@@ -333,6 +363,46 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
     const track = (via: string) => (window as any).gtag?.('event', 'generate_lead', { method: 'email', via, link_location: 'quote_calculator' });
     $('[data-out=gmail]').addEventListener('click', () => track('gmail'));
     $('[data-out=outlook]').addEventListener('click', () => track('outlook'));
+
+    // ---- Shareable quote link: /quote/?q=<services>-<length>-<dtype>-<cx>-<studio>-<scene>-<products>-<cuts>-<vars>-<revs>-<cad>-<vo>-<spin>
+    let shareMsg = '', shareLink = '';
+    const SVC: Record<string, string> = { anim: 'a', viz: 'v', design: 'd' };
+    const NUMS = ['studio', 'scene', 'products', 'cuts', 'vars', 'revs'];
+    function encodeState() {
+      return [S.services.map((k: string) => SVC[k]).join(''), S.length, S.dtype, S.cx, ...NUMS.map((k) => S[k]), +S.cad, +S.vo, +S.spin].join('-');
+    }
+    function shareUrl() {
+      const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+      return new URL(`${base}quote/?q=${encodeState()}`, location.origin).href;
+    }
+    function decodeState(q: string) {
+      const p = q.split('-');
+      if (p.length !== 13) return false;
+      const services = [...p[0]].map((c) => Object.keys(SVC).find((k) => SVC[k] === c)).filter(Boolean);
+      if (!services.length || !(p[1] in P.anim) || !['cad', 'concept', 'full'].includes(p[2]) || !(p[3] in P.cxMult)) return false;
+      S.services = [...new Set(services)];
+      S.length = p[1]; S.dtype = p[2]; S.cx = p[3];
+      NUMS.forEach((k, i) => {
+        const el = root!.querySelector<HTMLElement>(`[data-num=${k}]`)!;
+        const v = parseInt(p[4 + i], 10);
+        S[k] = Math.max(+el.dataset.min!, Math.min(+el.dataset.max!, Number.isFinite(v) ? v : S[k]));
+      });
+      S.cad = p[10] === '1'; S.vo = p[11] === '1'; S.spin = p[12] === '1';
+      return true;
+    }
+    const shareCopy = $('[data-share=copy]');
+    shareCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shareLink);
+        shareCopy.textContent = 'Link copied ✓';
+      } catch {
+        prompt('Copy this link:', shareLink);
+      }
+      setTimeout(() => (shareCopy.textContent = 'Copy link'), 2000);
+    });
+
+    const q = new URLSearchParams(location.search).get('q');
+    if (q && decodeState(q)) $('[data-out=shared]').hidden = false;
     render();
   }
 </script>
