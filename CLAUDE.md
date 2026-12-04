@@ -130,7 +130,7 @@ For every video `name` the site expects:
 
 ## Open TODOs (need input from Walaa)
 
-- Social profiles (Instagram, TikTok, YouTube, LinkedIn, Behance, Pinterest) are set in `site.social`; icons via `SocialLinks.astro` (header shows them from xl ≥1280px; mobile menu + footer always).
+- Social profiles (Instagram, TikTok, YouTube, LinkedIn, Behance, Pinterest) are set in `site.social` (all used in JSON-LD sameAs / llms.txt). Since Dec 2026 only **LinkedIn + Instagram** are shown as icons (`site.socialButtons`) via `SocialLinks.astro` (header from xl ≥1280px; mobile menu + footer always).
 - Logo files (portrait is in `public/media/about/walaa-ramadan.*`, original in `source-media/founder.jpeg`).
 - HQ renders are in `source-media/HQ/` (AI-upscaled). Full videos are capped at 1920px long side, loops at 1600px.
 - Verify project descriptions, timelines ("1–3 weeks", "24–48 h quote") and budget ranges (USD) in the form.

@@ -23,8 +23,8 @@ export const site = {
     location: 'Cairo, Egypt · Working worldwide',
   },
 
-  // Shown as icons in the header + footer (SocialLinks.astro) and used as JSON-LD sameAs.
-  // Order here = display order. Leave a value empty to hide it.
+  // All profiles are listed in JSON-LD sameAs + llms.txt (helps search engines connect them).
+  // Only the ones in `socialButtons` (below) are shown as icons in the header, mobile menu and footer.
   social: {
     instagram: 'https://www.instagram.com/walaa_3d_product_animation/',
     tiktok: 'https://www.tiktok.com/@walaa3danimation',
@@ -33,6 +33,9 @@ export const site = {
     behance: 'https://www.behance.net/walaaramadan',
     pinterest: 'https://www.pinterest.com/wramadandesign/',
   },
+
+  /** Social icons shown on the site (SocialLinks.astro), in display order. */
+  socialButtons: ['linkedin', 'instagram'],
 
   /**
    * Contact form backend: FormSubmit.co (free, no account). Submissions are emailed to the target.
