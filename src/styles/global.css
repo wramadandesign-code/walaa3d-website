@@ -145,7 +145,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .article hr { @apply my-12 border-line; }
 .article code { @apply rounded bg-surface px-1.5 py-0.5 text-[0.9em] text-ink ring-1 ring-line; }
 
-/* Custom cursor + gold trail (desktop with a mouse only; see scripts/site.ts) */
+/* Custom cursor (desktop with a mouse only; see scripts/site.ts) */
 html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor label, html.has-cursor [data-cursor] { cursor: none; }
 html.has-cursor :is(input, textarea, select, video) { cursor: auto; }
 .cursor, .cursor-dot { position: fixed; top: 0; left: 0; z-index: 1500; pointer-events: none; display: none; }
@@ -163,5 +163,12 @@ html.has-cursor .cursor { display: grid; }
 .cursor.is-label { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: var(--color-gold); border-color: var(--color-gold); }
 .cursor.is-label .cursor__label { opacity: 1; }
 .cursor.is-hidden, .cursor-dot.is-hidden { opacity: 0; }
-.fluid { position: fixed; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; display: none; }
-html.has-cursor .fluid { display: block; }
+/* 3D tilt cards (see scripts/site.ts) — transform is set by JS, mouse only */
+[data-tilt] { transition: transform 0.7s var(--ease-out-expo); will-change: transform; }
+[data-tilt].is-tilting { transition: transform 0.15s ease-out; }
+[data-tilt]::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.22), transparent 55%);
+  opacity: 0; transition: opacity 0.4s;
+}
+[data-tilt].is-tilting::after { opacity: 1; }

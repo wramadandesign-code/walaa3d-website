@@ -66,7 +66,7 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 }
 
 // ---------------------------------------------------------------------------
-// Mouse effects — custom cursor, hover labels, magnetic buttons, gold trail.
+// Mouse effects — custom cursor, hover labels, magnetic buttons, 3D tilt.
 // Only for a real mouse (fine pointer + hover) and when motion is allowed.
 // Labels: add data-cursor="View" to any link/element. Buttons (.btn) are magnetic
 // by default; tune with data-magnetic="0.2" or disable with data-magnetic="0".
@@ -120,45 +120,29 @@ if (finePointer && !reduceMotion) {
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
 
-  // Soft gold trail (canvas, multiply blend so it tints the light page)
-  const canvas = document.querySelector<HTMLCanvasElement>('.fluid');
-  const ctx = canvas?.getContext('2d');
-  if (canvas && ctx) {
-    const dpr = Math.min(devicePixelRatio, 1.5);
-    const resize = () => { canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; };
-    resize();
-    addEventListener('resize', resize);
-    type P = { x: number; y: number; r: number; life: number; vx: number; vy: number; warm: boolean };
-    const parts: P[] = [];
-    let last = { ...mouse };
-    const draw = () => {
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0,0,0,0.08)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.globalCompositeOperation = 'source-over';
-      const dx = mouse.x - last.x, dy = mouse.y - last.y, dist = Math.hypot(dx, dy);
-      const n = Math.min(12, Math.floor(dist / 6));
-      for (let i = 0; i < n; i++) {
-        const t = i / n;
-        parts.push({ x: last.x + dx * t, y: last.y + dy * t, r: 18 + Math.min(dist, 80) * 0.5, life: 1, vx: dx * 0.02 + (Math.random() - 0.5), vy: dy * 0.02 + (Math.random() - 0.5), warm: Math.random() > 0.5 });
-      }
-      last = { ...mouse };
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i];
-        p.life -= 0.022; p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.r *= 1.012;
-        if (p.life <= 0) { parts.splice(i, 1); continue; }
-        const g = ctx.createRadialGradient(p.x * dpr, p.y * dpr, 0, p.x * dpr, p.y * dpr, p.r * dpr);
-        const rgb = p.warm ? '220,194,138' : '140,109,51'; // gold · gold-deep
-        g.addColorStop(0, `rgba(${rgb},${0.09 * p.life})`);
-        g.addColorStop(1, `rgba(${rgb},0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(p.x * dpr, p.y * dpr, p.r * dpr, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (parts.length > 400) parts.splice(0, parts.length - 400);
-      requestAnimationFrame(draw);
-    };
-    draw();
-  }
+  // 3D tilt: cards turn toward the mouse like a product on a turntable, with a soft light glare.
+  // Add data-tilt (max angle, default 8°) to any element; data-tilt="0" disables it.
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+    const max = parseFloat(el.dataset.tilt || '8');
+    if (!max) return;
+    let frame = 0;
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width; // 0 → 1
+        const y = (e.clientY - r.top) / r.height;
+        el.classList.add('is-tilting');
+        el.style.setProperty('--mx', `${x * 100}%`);
+        el.style.setProperty('--my', `${y * 100}%`);
+        el.style.transform = `perspective(1000px) rotateX(${(0.5 - y) * max * 2}deg) rotateY(${(x - 0.5) * max * 2}deg) scale(1.02)`;
+      });
+    });
+    el.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      el.classList.remove('is-tilting');
+      el.style.transform = '';
+    });
+  });
 }
