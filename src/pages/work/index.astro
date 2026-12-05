@@ -8,7 +8,7 @@ import Icon from '@/components/Icon.astro';
 import { projects } from '@/data/projects';
 
 // Layout order: portrait cards fill single columns, landscape cards span two.
-const order = ['01', '07', '02', '08', '03', '09', '05', '04', '06'].map((n) => projects.find((p) => p.number === n)!);
+const order = ['01', '07', '02', '08', '03', '09', '10', '05', '04', '06'].map((n) => projects.find((p) => p.number === n)!);
 
 const origin = originOf(Astro.site!);
 const schema = [
@@ -29,7 +29,7 @@ const schema = [
   schema={schema}
 >
   <section class="container-x pb-10 pt-36 sm:pt-44">
-    <SectionHeader as="h1" eyebrow="Work" title="3D product animation portfolio" intro="A selection of product commercials, reveals, exploded views and mechanism animations for robotics, consumer electronics, medical devices, home appliances, jewelry and audio." />
+    <SectionHeader as="h1" eyebrow="Work" title="3D product animation portfolio" intro="A selection of product commercials, reveals, exploded views and mechanism animations for robotics, consumer electronics, medical devices, home appliances, jewelry and wearables." />
   </section>
 
   <section class="container-x" aria-label="Projects">

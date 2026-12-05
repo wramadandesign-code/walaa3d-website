@@ -245,6 +245,29 @@ export const projects: Project[] = [
     formats: ['16:9 landscape'],
     media: [{ name: 'earbuds-exploded-view', aspect: 'landscape', width: 1920, height: 1080, duration: 'PT13S', label: 'Exploded view · concept' }],
   },
+  {
+    slug: 'smartwatch-exploded-view-animation',
+    uploadDate: '2026-12-05',
+    number: '10',
+    title: 'Smartwatch',
+    type: 'Exploded View · Concept',
+    industry: 'Consumer Electronics · Wearables',
+    service: 'animation',
+    summary:
+      'A personal concept study: an exploded-view animation that opens a round smartwatch from cover glass to heart-rate sensor, then puts it back together.',
+    seoTitle: 'Smartwatch — Exploded View Animation',
+    seoDescription:
+      'Concept 3D exploded view animation of a round smartwatch: cover glass, bezel, display, circuit board, battery, charging coil and sensor in one clean sequence.',
+    challenge:
+      'A smartwatch hides a display stack, a circuit board, a battery and a wireless-charging coil inside a case barely a centimetre thick. This self-initiated study set out to show all of it in one continuous, easy-to-follow move.',
+    approach:
+      'The film starts on a macro of the curved cover glass, then the glass and bezel lift away to reveal the circuit board. The camera swings to the side as every layer — glass, bezel, display, PCB, battery and the glowing charging coil — spreads out along a single axis, then turns to the case back with its heart-rate sensor. Everything reassembles and the watch face switches on.',
+    result:
+      'A 14-second 16:9 exploded-view film for wearables — the same approach used for launch videos, crowdfunding pages and spec-sheet explainers.',
+    deliverables: ['Exploded view', 'Internal components', 'Screen / UI reveal', 'Assembly sequence'],
+    formats: ['16:9 landscape'],
+    media: [{ name: 'smartwatch-exploded-view', aspect: 'landscape', width: 1920, height: 1080, duration: 'PT14S', label: 'Exploded view · concept' }],
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

@@ -19,6 +19,7 @@ export const gallery: Still[] = [
   { slug: 'service-robot-smile', alt: 'Service robot face display smiling', project: 'service-robot-product-animation' },
   { slug: 'jewelry-bracelet-bokeh', alt: 'Gold filigree bead bracelet with draped chains on a dark stage with gold bokeh', project: 'gold-jewelry-3d-product-animation' },
   { slug: 'smart-camera', alt: 'Minimal white smart home camera on a clean studio background' },
+  { slug: 'smartwatch-exploded', alt: 'Exploded smartwatch with cover glass, bezel, circuit board and battery separating from the case', project: 'smartwatch-exploded-view-animation' },
   { slug: 'jewelry-pearl-necklace-light', alt: 'Gold chain necklace with a single pearl in a beam of warm light', project: 'gold-jewelry-3d-product-animation' },
   { slug: 'retail-robot-showcase', alt: 'Retail assistant robot under dramatic dark studio lighting', project: 'retail-assistant-robot-commercial' },
   { slug: 'earbuds-exploded', alt: 'Exploded view of a wireless earbud with driver, coil, battery and circuit board separating', project: 'wireless-earbuds-exploded-view-animation' },
@@ -33,6 +34,7 @@ export const gallery: Still[] = [
   { slug: 'robot-interaction', alt: 'Silhouette of a person using a delivery robot in a corridor', project: 'hotel-delivery-robot-product-reveal' },
   { slug: 'jewelry-halo-ring-bokeh', alt: 'Gold halo engagement ring on a dark stage with drifting gold bokeh', project: 'gold-jewelry-3d-product-animation' },
   { slug: 'robot-wheel', alt: 'Close-up of a cleaning robot wheel', project: 'autonomous-cleaning-robot-animation' },
+  { slug: 'smartwatch-face', alt: 'Round smartwatch with a colourful watch face on a dark reflective stage', project: 'smartwatch-exploded-view-animation' },
   { slug: 'service-robot-profile', alt: 'Service robot side profile with blue light accents', project: 'service-robot-product-animation' },
   { slug: 'sensor-touch', alt: 'Finger pressing the textured pad of a smart sensor', project: 'smart-sensor-exploded-view-animation' },
   { slug: 'jewelry-halo-ring-macro', alt: 'Macro of a diamond halo ring with gold prongs', project: 'gold-jewelry-3d-product-animation' },
@@ -46,6 +48,7 @@ export const gallery: Still[] = [
   { slug: 'jewelry-bracelet-clasp', alt: 'Close-up of a polished gold S-hook clasp on a bracelet', project: 'gold-jewelry-3d-product-animation' },
   { slug: 'delivery-robot-reveal', alt: 'Hotel delivery robot revealed on a dark stage', project: 'hotel-delivery-robot-product-reveal' },
   { slug: 'light-strip-detail', alt: 'Glossy robot surface with a cyan light strip', project: 'autonomous-cleaning-robot-animation' },
+  { slug: 'smartwatch-charging-coil', alt: 'Smartwatch case back with heart-rate sensor and a glowing wireless-charging coil', project: 'smartwatch-exploded-view-animation' },
   { slug: 'jewelry-pear-ring-gold', alt: 'Gold wave ring holding a pear-cut diamond on a dark stage', project: 'gold-jewelry-3d-product-animation' },
   { slug: 'drawer-slide', alt: 'Delivery robot drawer sliding open', project: 'hotel-delivery-robot-product-reveal' },
 ];
