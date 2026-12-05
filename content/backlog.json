@@ -1,41 +1,837 @@
 {
-  "_readme": "Topic queue for the automated blog (n8n on the Oracle server publishes Mon/Wed/Fri). The workflow takes the first topic whose slug is not yet in src/content/blog/. Each topic must target a different main keyword. Allowed values: cover = cleaning-robot | cleaning-robot-vertical | service-robot | reception-robot | handheld-device | operating-table | water-heater; related = project slugs from src/data/projects.ts; category = Guides | Process | Industries | Marketing.",
+  "_readme": "Topic queue for the automated blog (a daily scheduled Claude task publishes one post per day; see automation/daily-blog.md). The writer takes the first topic whose slug is not yet in src/content/blog/. Each topic must target a different main keyword. cover = any media name in src/data/projects.ts (e.g. cleaning-robot, service-robot, reception-robot, handheld-device, operating-table, water-heater, hotel-delivery-robot, jewelry-diamond-ring, jewelry-halo-ring-sparkle, jewelry-gold-bracelet, jewelry-pearl-necklace, earbuds-exploded-view, smartwatch-exploded-view); related = project slugs from src/data/projects.ts; category = Guides | Process | Industries | Marketing | Design.",
   "topics": [
-    { "slug": "3d-product-animation-cost", "title": "How Much Does 3D Product Animation Cost? A Practical Breakdown", "keyword": "3d product animation cost", "angle": "Explain every cost driver and how to get an accurate quote. Do NOT state prices or price ranges.", "category": "Guides", "cover": "water-heater", "related": ["electric-water-heater-product-visualization", "autonomous-cleaning-robot-animation", "smart-sensor-exploded-view-animation"] },
-    { "slug": "exploded-view-animation", "title": "Exploded View Animation: When and Why to Use It", "keyword": "exploded view animation", "angle": "What an exploded view is, products it suits, how it is planned and animated, and mistakes to avoid.", "category": "Guides", "cover": "handheld-device", "related": ["smart-sensor-exploded-view-animation", "autonomous-cleaning-robot-animation", "surgical-operating-table-mechanism-animation"] },
-    { "slug": "prepare-cad-files-for-product-animation", "title": "How to Prepare CAD Files for 3D Product Animation", "keyword": "cad files for product animation", "angle": "Which CAD formats work, cleanup, tessellation, part naming, hidden internals, and what to send an animator.", "category": "Process", "cover": "handheld-device", "related": ["smart-sensor-exploded-view-animation", "surgical-operating-table-mechanism-animation", "service-robot-product-animation"] },
-    { "slug": "product-launch-video-guide", "title": "Product Launch Video: How to Plan a 3D Launch Film", "keyword": "product launch video", "angle": "Planning a launch film and its cut-downs: story beats, timeline backwards from launch day, deliverables per channel.", "category": "Marketing", "cover": "cleaning-robot", "related": ["autonomous-cleaning-robot-animation", "service-robot-product-animation", "retail-assistant-robot-commercial"] },
-    { "slug": "3d-animation-vs-live-action-product-video", "title": "3D Animation vs Live-Action Product Video: Which Should You Choose?", "keyword": "3d animation vs live action product video", "angle": "Honest comparison by goal, product type, timeline, flexibility and reuse; when to combine both.", "category": "Guides", "cover": "reception-robot", "related": ["retail-assistant-robot-commercial", "autonomous-cleaning-robot-animation", "electric-water-heater-product-visualization"] },
-    { "slug": "mechanism-animation-technical-products", "title": "Mechanism Animation: Explaining How Technical Products Move", "keyword": "mechanism animation", "angle": "How to show movements, positions and accessories of technical products clearly; shot planning and on-screen callouts.", "category": "Guides", "cover": "operating-table", "related": ["surgical-operating-table-mechanism-animation", "autonomous-cleaning-robot-animation", "smart-sensor-exploded-view-animation"] },
-    { "slug": "product-visualization-vs-product-photography", "title": "3D Product Visualization vs Product Photography", "keyword": "3d product visualization vs photography", "angle": "When CGI renders beat a photo shoot (variants, pre-production, consistency) and when photography is better.", "category": "Guides", "cover": "water-heater", "related": ["electric-water-heater-product-visualization", "retail-assistant-robot-commercial", "service-robot-product-animation"] },
-    { "slug": "3d-animation-for-robotics-companies", "title": "3D Animation for Robotics Companies: Showing What Robots Do", "keyword": "robot product animation", "angle": "How robotics startups use animation to explain autonomy, sensors, navigation and personality; examples from service and cleaning robots.", "category": "Industries", "cover": "service-robot", "related": ["service-robot-product-animation", "autonomous-cleaning-robot-animation", "retail-assistant-robot-commercial"] },
-    { "slug": "medical-device-animation", "title": "Medical Device Animation: Clear Visuals for Complex Equipment", "keyword": "medical device animation", "angle": "Using 3D animation to explain medical equipment to hospitals and distributors; accuracy, callouts, compliance-friendly messaging (no medical claims).", "category": "Industries", "cover": "operating-table", "related": ["surgical-operating-table-mechanism-animation", "smart-sensor-exploded-view-animation", "electric-water-heater-product-visualization"] },
-    { "slug": "consumer-electronics-product-animation", "title": "Product Animation for Consumer Electronics: A Brand Guide", "keyword": "consumer electronics product animation", "angle": "Materials (glass, metal, screens), UI animation, exploded internals and social cut-downs for electronics launches.", "category": "Industries", "cover": "handheld-device", "related": ["smart-sensor-exploded-view-animation", "service-robot-product-animation", "retail-assistant-robot-commercial"] },
-    { "slug": "home-appliance-3d-animation", "title": "3D Animation for Home Appliances: Selling Features, Not Just Looks", "keyword": "home appliance 3d animation", "angle": "How appliance brands show controls, finishes and hidden technology for retail screens and e-commerce.", "category": "Industries", "cover": "water-heater", "related": ["electric-water-heater-product-visualization", "smart-sensor-exploded-view-animation", "autonomous-cleaning-robot-animation"] },
-    { "slug": "product-animation-for-crowdfunding", "title": "Product Animation for Crowdfunding Campaigns (Kickstarter & Indiegogo)", "keyword": "crowdfunding product video animation", "angle": "Why pre-production products benefit from CGI, what backers need to see, campaign video structure.", "category": "Marketing", "cover": "handheld-device", "related": ["smart-sensor-exploded-view-animation", "service-robot-product-animation", "autonomous-cleaning-robot-animation"] },
-    { "slug": "product-animation-for-social-media", "title": "3D Product Animation for Social Media: Formats That Stop the Scroll", "keyword": "3d product animation for social media", "angle": "Vertical 9:16, square and 4:5 formats; hooks in the first seconds; looping; captions; repurposing a master film.", "category": "Marketing", "cover": "cleaning-robot-vertical", "related": ["autonomous-cleaning-robot-animation", "service-robot-product-animation", "retail-assistant-robot-commercial"] },
-    { "slug": "storyboard-for-product-animation", "title": "How to Storyboard a 3D Product Animation", "keyword": "product animation storyboard", "angle": "Turning features into shots: story beats, shot list, camera language, timing; a simple template brands can use.", "category": "Process", "cover": "cleaning-robot", "related": ["autonomous-cleaning-robot-animation", "retail-assistant-robot-commercial", "service-robot-product-animation"] },
-    { "slug": "how-long-does-3d-product-animation-take", "title": "How Long Does 3D Product Animation Take? Timeline Explained", "keyword": "how long does 3d product animation take", "angle": "Step-by-step timeline from brief to delivery and what speeds it up or slows it down. Typical 15–30s project about 1–3 weeks.", "category": "Process", "cover": "reception-robot", "related": ["retail-assistant-robot-commercial", "autonomous-cleaning-robot-animation", "smart-sensor-exploded-view-animation"] },
-    { "slug": "product-animation-brief-template", "title": "The 3D Product Animation Brief: A Template for Brands", "keyword": "product animation brief", "angle": "What to include in a brief (goals, audience, features, references, formats, deadline) with a fill-in template.", "category": "Process", "cover": "service-robot", "related": ["service-robot-product-animation", "autonomous-cleaning-robot-animation", "electric-water-heater-product-visualization"] },
-    { "slug": "ecommerce-3d-product-renders", "title": "3D Product Renders for E-commerce: A Complete Guide", "keyword": "3d product renders for ecommerce", "angle": "White-background images, angles, variants, 360 views and marketplace requirements, all from one 3D model.", "category": "Guides", "cover": "water-heater", "related": ["electric-water-heater-product-visualization", "retail-assistant-robot-commercial", "smart-sensor-exploded-view-animation"] },
-    { "slug": "product-explainer-video-animation", "title": "Animated Product Explainer Videos: Make Complex Products Simple", "keyword": "product explainer video animation", "angle": "Structure of a product explainer, one-feature-per-scene rule, voiceover vs on-screen text, length.", "category": "Guides", "cover": "operating-table", "related": ["surgical-operating-table-mechanism-animation", "autonomous-cleaning-robot-animation", "smart-sensor-exploded-view-animation"] },
-    { "slug": "industrial-design-and-product-animation", "title": "Why Industrial Design Knowledge Makes Better Product Animation", "keyword": "industrial design product animation", "angle": "How understanding form, materials, manufacturing and mechanisms leads to more accurate and persuasive product films.", "category": "Guides", "cover": "handheld-device", "related": ["smart-sensor-exploded-view-animation", "surgical-operating-table-mechanism-animation", "retail-assistant-robot-commercial"] },
-    { "slug": "product-animation-for-trade-shows", "title": "Product Animation for Trade Shows and Exhibitions", "keyword": "trade show product animation", "angle": "Designing loops for booth screens: silent storytelling, readability from distance, length, formats and hardware.", "category": "Marketing", "cover": "operating-table", "related": ["surgical-operating-table-mechanism-animation", "service-robot-product-animation", "retail-assistant-robot-commercial"] },
-    { "slug": "ai-in-3d-product-animation", "title": "How AI Is Changing 3D Product Animation (and What It Can't Do)", "keyword": "ai 3d product animation", "angle": "Where AI-assisted tools help (variations, backgrounds, compositing, speed) and why an accurate 3D model still matters. Balanced, no hype.", "category": "Guides", "cover": "cleaning-robot", "related": ["autonomous-cleaning-robot-animation", "service-robot-product-animation", "smart-sensor-exploded-view-animation"] },
-    { "slug": "materials-and-lighting-in-product-rendering", "title": "Materials and Lighting: The Secret to Realistic Product Renders", "keyword": "realistic product rendering", "angle": "How plastics, metals, glass, screens and light strips are matched; studio lighting setups; common realism mistakes.", "category": "Guides", "cover": "water-heater", "related": ["electric-water-heater-product-visualization", "retail-assistant-robot-commercial", "service-robot-product-animation"] },
-    { "slug": "product-animation-for-amazon-listings", "title": "Using 3D Product Videos and Renders on Amazon Listings", "keyword": "3d product video for amazon", "angle": "How CGI images and short product videos support marketplace listings; image slots, video length, consistency across variants. No platform policy claims beyond general best practice.", "category": "Marketing", "cover": "handheld-device", "related": ["smart-sensor-exploded-view-animation", "electric-water-heater-product-visualization", "retail-assistant-robot-commercial"] },
-    { "slug": "b2b-product-animation", "title": "Product Animation for B2B Sales: Explain, Don't Just Impress", "keyword": "b2b product animation", "angle": "How manufacturers use animation in sales decks, tenders, distributor training and websites.", "category": "Marketing", "cover": "operating-table", "related": ["surgical-operating-table-mechanism-animation", "autonomous-cleaning-robot-animation", "electric-water-heater-product-visualization"] },
-    { "slug": "product-reveal-animation", "title": "How to Create a Product Reveal Animation That Builds Hype", "keyword": "product reveal animation", "angle": "Lighting, pacing, macro details, sound design and the final hero shot; teaser vs reveal.", "category": "Guides", "cover": "cleaning-robot-vertical", "related": ["autonomous-cleaning-robot-animation", "service-robot-product-animation", "retail-assistant-robot-commercial"] },
-    { "slug": "3d-product-animation-for-startups", "title": "3D Product Animation for Hardware Startups: A Founder's Guide", "keyword": "3d animation for hardware startups", "angle": "Visuals before manufacturing, investor pitches, landing pages, crowdfunding; how to get the most from a limited budget.", "category": "Guides", "cover": "service-robot", "related": ["service-robot-product-animation", "smart-sensor-exploded-view-animation", "autonomous-cleaning-robot-animation"] },
-    { "slug": "ui-screen-animation-in-product-videos", "title": "Animating Screens and UI in 3D Product Videos", "keyword": "ui animation in product video", "angle": "Showing touchscreens, displays and apps inside a 3D product film; screen replacements, timing with camera moves.", "category": "Guides", "cover": "reception-robot", "related": ["retail-assistant-robot-commercial", "service-robot-product-animation", "smart-sensor-exploded-view-animation"] },
-    { "slug": "product-animation-video-length", "title": "How Long Should a Product Animation Be? Length by Channel", "keyword": "product video length", "angle": "Recommended lengths for website hero, product page, social, ads, trade shows and sales; how to cut one master into many.", "category": "Marketing", "cover": "cleaning-robot-vertical", "related": ["autonomous-cleaning-robot-animation", "retail-assistant-robot-commercial", "electric-water-heater-product-visualization"] },
-    { "slug": "x-ray-and-cutaway-animation", "title": "X-Ray and Cutaway Animation: Showing What's Inside a Product", "keyword": "cutaway animation", "angle": "Transparent passes, cutaways and sections to reveal internals; when to use instead of a full exploded view.", "category": "Guides", "cover": "cleaning-robot", "related": ["autonomous-cleaning-robot-animation", "smart-sensor-exploded-view-animation", "surgical-operating-table-mechanism-animation"] },
-    { "slug": "reuse-3d-model-for-marketing", "title": "One 3D Model, Endless Content: Reusing Your Product Model", "keyword": "reuse 3d product model", "angle": "How one model feeds animations, renders, variants, 360 views, AR and social content for years; asset management tips.", "category": "Marketing", "cover": "water-heater", "related": ["electric-water-heater-product-visualization", "autonomous-cleaning-robot-animation", "retail-assistant-robot-commercial"] },
-    { "slug": "product-animation-without-prototype", "title": "Marketing a Product Before the Prototype Exists", "keyword": "product visuals before prototype", "angle": "Using CAD-based animation and renders for pre-orders, investors and launch campaigns before manufacturing.", "category": "Marketing", "cover": "handheld-device", "related": ["smart-sensor-exploded-view-animation", "service-robot-product-animation", "autonomous-cleaning-robot-animation"] },
-    { "slug": "choosing-a-3d-product-animation-studio", "title": "How to Choose a 3D Product Animation Studio or Freelancer", "keyword": "3d product animation studio", "angle": "What to look for in a portfolio, process, revisions, file ownership, communication and questions to ask.", "category": "Guides", "cover": "reception-robot", "related": ["retail-assistant-robot-commercial", "autonomous-cleaning-robot-animation", "surgical-operating-table-mechanism-animation"] },
-    { "slug": "product-animation-revisions-feedback", "title": "Giving Feedback on a Product Animation: A Simple Guide", "keyword": "product animation feedback", "angle": "How to review previews efficiently: timecoded notes, what to judge at each stage, avoiding costly late changes.", "category": "Process", "cover": "service-robot", "related": ["service-robot-product-animation", "retail-assistant-robot-commercial", "electric-water-heater-product-visualization"] },
-    { "slug": "smart-home-device-animation", "title": "Animating Smart Home Devices: Show the Product and the Experience", "keyword": "smart home device animation", "angle": "Combining hardware beauty shots with app/UI and use-case scenes for smart-home products.", "category": "Industries", "cover": "handheld-device", "related": ["smart-sensor-exploded-view-animation", "retail-assistant-robot-commercial", "electric-water-heater-product-visualization"] },
-    { "slug": "video-formats-for-product-animation", "title": "Video Formats and Aspect Ratios for Product Animation", "keyword": "product video aspect ratio", "angle": "16:9, 9:16, 1:1, 4:5 and 21:9 — where each is used, safe areas, resolution, file formats and compression for web.", "category": "Guides", "cover": "cleaning-robot", "related": ["autonomous-cleaning-robot-animation", "service-robot-product-animation", "electric-water-heater-product-visualization"] },
-    { "slug": "industrial-equipment-animation", "title": "3D Animation for Industrial Equipment and Machinery", "keyword": "industrial machinery animation", "angle": "Explaining large or complex machines: scale, operating sequences, safety features, maintenance access.", "category": "Industries", "cover": "operating-table", "related": ["surgical-operating-table-mechanism-animation", "autonomous-cleaning-robot-animation", "electric-water-heater-product-visualization"] }
+    {
+      "slug": "3d-product-animation-cost",
+      "title": "How Much Does 3D Product Animation Cost? A Practical Breakdown",
+      "keyword": "3d product animation cost",
+      "angle": "Explain every cost driver and how to get an accurate quote. Do NOT state prices or price ranges.",
+      "category": "Guides",
+      "cover": "water-heater",
+      "related": [
+        "electric-water-heater-product-visualization",
+        "autonomous-cleaning-robot-animation",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "exploded-view-animation",
+      "title": "Exploded View Animation: When and Why to Use It",
+      "keyword": "exploded view animation",
+      "angle": "What an exploded view is, products it suits, how it is planned and animated, and mistakes to avoid.",
+      "category": "Guides",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "autonomous-cleaning-robot-animation",
+        "surgical-operating-table-mechanism-animation"
+      ]
+    },
+    {
+      "slug": "prepare-cad-files-for-product-animation",
+      "title": "How to Prepare CAD Files for 3D Product Animation",
+      "keyword": "cad files for product animation",
+      "angle": "Which CAD formats work, cleanup, tessellation, part naming, hidden internals, and what to send an animator.",
+      "category": "Process",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "surgical-operating-table-mechanism-animation",
+        "service-robot-product-animation"
+      ]
+    },
+    {
+      "slug": "product-launch-video-guide",
+      "title": "Product Launch Video: How to Plan a 3D Launch Film",
+      "keyword": "product launch video",
+      "angle": "Planning a launch film and its cut-downs: story beats, timeline backwards from launch day, deliverables per channel.",
+      "category": "Marketing",
+      "cover": "cleaning-robot",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "service-robot-product-animation",
+        "retail-assistant-robot-commercial"
+      ]
+    },
+    {
+      "slug": "3d-animation-vs-live-action-product-video",
+      "title": "3D Animation vs Live-Action Product Video: Which Should You Choose?",
+      "keyword": "3d animation vs live action product video",
+      "angle": "Honest comparison by goal, product type, timeline, flexibility and reuse; when to combine both.",
+      "category": "Guides",
+      "cover": "reception-robot",
+      "related": [
+        "retail-assistant-robot-commercial",
+        "autonomous-cleaning-robot-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "mechanism-animation-technical-products",
+      "title": "Mechanism Animation: Explaining How Technical Products Move",
+      "keyword": "mechanism animation",
+      "angle": "How to show movements, positions and accessories of technical products clearly; shot planning and on-screen callouts.",
+      "category": "Guides",
+      "cover": "operating-table",
+      "related": [
+        "surgical-operating-table-mechanism-animation",
+        "autonomous-cleaning-robot-animation",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "industrial-design-process",
+      "title": "The Industrial Design Process, Step by Step",
+      "keyword": "industrial design process",
+      "angle": "The stages from research and sketching to CAD, prototyping and handover to manufacturing; where 3D visuals help at each stage.",
+      "category": "Design",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "smartwatch-exploded-view-animation",
+        "wireless-earbuds-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "product-visualization-vs-product-photography",
+      "title": "3D Product Visualization vs Product Photography",
+      "keyword": "3d product visualization vs photography",
+      "angle": "When CGI renders beat a photo shoot (variants, pre-production, consistency) and when photography is better.",
+      "category": "Guides",
+      "cover": "water-heater",
+      "related": [
+        "electric-water-heater-product-visualization",
+        "retail-assistant-robot-commercial",
+        "service-robot-product-animation"
+      ]
+    },
+    {
+      "slug": "cmf-design-colour-material-finish",
+      "title": "CMF Design: How Colour, Material and Finish Shape a Product",
+      "keyword": "cmf design",
+      "angle": "What CMF means, how designers choose colours, materials and finishes, and how photoreal renders let teams compare options before tooling.",
+      "category": "Design",
+      "cover": "smartwatch-exploded-view",
+      "related": [
+        "smartwatch-exploded-view-animation",
+        "gold-jewelry-3d-product-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "3d-animation-for-robotics-companies",
+      "title": "3D Animation for Robotics Companies: Showing What Robots Do",
+      "keyword": "robot product animation",
+      "angle": "How robotics startups use animation to explain autonomy, sensors, navigation and personality; examples from service and cleaning robots.",
+      "category": "Industries",
+      "cover": "service-robot",
+      "related": [
+        "service-robot-product-animation",
+        "autonomous-cleaning-robot-animation",
+        "retail-assistant-robot-commercial"
+      ]
+    },
+    {
+      "slug": "design-for-manufacturing-basics",
+      "title": "Design for Manufacturing: Basics Every Product Team Should Know",
+      "keyword": "design for manufacturing",
+      "angle": "Core DFM ideas (draft angles, wall thickness, part count, tolerances) explained simply, and why they matter before a launch video is made.",
+      "category": "Design",
+      "cover": "operating-table",
+      "related": [
+        "surgical-operating-table-mechanism-animation",
+        "smart-sensor-exploded-view-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "medical-device-animation",
+      "title": "Medical Device Animation: Clear Visuals for Complex Equipment",
+      "keyword": "medical device animation",
+      "angle": "Using 3D animation to explain medical equipment to hospitals and distributors; accuracy, callouts, compliance-friendly messaging (no medical claims).",
+      "category": "Industries",
+      "cover": "operating-table",
+      "related": [
+        "surgical-operating-table-mechanism-animation",
+        "smart-sensor-exploded-view-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "designing-wearable-devices",
+      "title": "Designing Wearable Devices: Comfort, Size and Hidden Tech",
+      "keyword": "wearable device design",
+      "angle": "Design challenges of watches, earbuds and bands: ergonomics, materials, fitting electronics into tiny volumes, and showing it with exploded views.",
+      "category": "Design",
+      "cover": "smartwatch-exploded-view",
+      "related": [
+        "smartwatch-exploded-view-animation",
+        "wireless-earbuds-exploded-view-animation",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "consumer-electronics-product-animation",
+      "title": "Product Animation for Consumer Electronics: A Brand Guide",
+      "keyword": "consumer electronics product animation",
+      "angle": "Materials (glass, metal, screens), UI animation, exploded internals and social cut-downs for electronics launches.",
+      "category": "Industries",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "service-robot-product-animation",
+        "retail-assistant-robot-commercial"
+      ]
+    },
+    {
+      "slug": "jewelry-3d-rendering",
+      "title": "Jewelry 3D Rendering: Making Metal and Gemstones Look Real",
+      "keyword": "jewelry 3d rendering",
+      "angle": "How metal, diamonds and pearls are rendered convincingly: lighting, reflections, macro shots and dark luxury stages.",
+      "category": "Industries",
+      "cover": "jewelry-diamond-ring",
+      "related": [
+        "gold-jewelry-3d-product-animation",
+        "smartwatch-exploded-view-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "home-appliance-3d-animation",
+      "title": "3D Animation for Home Appliances: Selling Features, Not Just Looks",
+      "keyword": "home appliance 3d animation",
+      "angle": "How appliance brands show controls, finishes and hidden technology for retail screens and e-commerce.",
+      "category": "Industries",
+      "cover": "water-heater",
+      "related": [
+        "electric-water-heater-product-visualization",
+        "smart-sensor-exploded-view-animation",
+        "autonomous-cleaning-robot-animation"
+      ]
+    },
+    {
+      "slug": "sketch-to-cad-product-design",
+      "title": "From Sketch to CAD: Turning Product Ideas into 3D Models",
+      "keyword": "sketch to cad",
+      "angle": "How a hand sketch becomes a precise CAD model, what to prepare, and how that model later powers renders and animation.",
+      "category": "Design",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "wireless-earbuds-exploded-view-animation",
+        "service-robot-product-animation"
+      ]
+    },
+    {
+      "slug": "product-animation-for-crowdfunding",
+      "title": "Product Animation for Crowdfunding Campaigns (Kickstarter & Indiegogo)",
+      "keyword": "crowdfunding product video animation",
+      "angle": "Why pre-production products benefit from CGI, what backers need to see, campaign video structure.",
+      "category": "Marketing",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "service-robot-product-animation",
+        "autonomous-cleaning-robot-animation"
+      ]
+    },
+    {
+      "slug": "ergonomics-in-product-design",
+      "title": "Ergonomics in Product Design: Designing for Real Hands",
+      "keyword": "ergonomics in product design",
+      "angle": "Grip, reach, button placement and weight; practical ergonomic checks for handheld and wearable products.",
+      "category": "Design",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "smartwatch-exploded-view-animation",
+        "wireless-earbuds-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "product-animation-for-social-media",
+      "title": "3D Product Animation for Social Media: Formats That Stop the Scroll",
+      "keyword": "3d product animation for social media",
+      "angle": "Vertical 9:16, square and 4:5 formats; hooks in the first seconds; looping; captions; repurposing a master film.",
+      "category": "Marketing",
+      "cover": "cleaning-robot-vertical",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "service-robot-product-animation",
+        "retail-assistant-robot-commercial"
+      ]
+    },
+    {
+      "slug": "service-robot-design",
+      "title": "Designing Friendly Robots: Form, Light and Face Displays",
+      "keyword": "service robot design",
+      "angle": "Why approachable shapes, soft light lines and expressive displays matter for robots that work near people.",
+      "category": "Design",
+      "cover": "service-robot",
+      "related": [
+        "service-robot-product-animation",
+        "hotel-delivery-robot-product-reveal",
+        "retail-assistant-robot-commercial"
+      ]
+    },
+    {
+      "slug": "storyboard-for-product-animation",
+      "title": "How to Storyboard a 3D Product Animation",
+      "keyword": "product animation storyboard",
+      "angle": "Turning features into shots: story beats, shot list, camera language, timing; a simple template brands can use.",
+      "category": "Process",
+      "cover": "cleaning-robot",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "retail-assistant-robot-commercial",
+        "service-robot-product-animation"
+      ]
+    },
+    {
+      "slug": "jewelry-animation-for-ecommerce",
+      "title": "Jewelry Animation for E-commerce and Social Media",
+      "keyword": "jewelry animation",
+      "angle": "Using short 3D jewelry films for product pages, ads and launches; shot ideas like spotlight reveals, macro passes and orbits.",
+      "category": "Marketing",
+      "cover": "jewelry-halo-ring-sparkle",
+      "related": [
+        "gold-jewelry-3d-product-animation",
+        "smartwatch-exploded-view-animation",
+        "wireless-earbuds-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "how-long-does-3d-product-animation-take",
+      "title": "How Long Does 3D Product Animation Take? Timeline Explained",
+      "keyword": "how long does 3d product animation take",
+      "angle": "Step-by-step timeline from brief to delivery and what speeds it up or slows it down. Typical 15–30s project about 1–3 weeks.",
+      "category": "Process",
+      "cover": "reception-robot",
+      "related": [
+        "retail-assistant-robot-commercial",
+        "autonomous-cleaning-robot-animation",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "design-for-assembly",
+      "title": "Design for Assembly: Fewer Parts, Simpler Products",
+      "keyword": "design for assembly",
+      "angle": "DFA principles explained with exploded views: part reduction, fastening choices and assembly order.",
+      "category": "Design",
+      "cover": "earbuds-exploded-view",
+      "related": [
+        "wireless-earbuds-exploded-view-animation",
+        "smartwatch-exploded-view-animation",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "product-animation-brief-template",
+      "title": "The 3D Product Animation Brief: A Template for Brands",
+      "keyword": "product animation brief",
+      "angle": "What to include in a brief (goals, audience, features, references, formats, deadline) with a fill-in template.",
+      "category": "Process",
+      "cover": "service-robot",
+      "related": [
+        "service-robot-product-animation",
+        "autonomous-cleaning-robot-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "product-design-for-hardware-startups",
+      "title": "Product Design for Hardware Startups: From Idea to Prototype",
+      "keyword": "product design for startups",
+      "angle": "A practical roadmap for founders: concept, CAD, appearance model, engineering prototype, and when to invest in visuals.",
+      "category": "Design",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "wireless-earbuds-exploded-view-animation",
+        "smartwatch-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "ecommerce-3d-product-renders",
+      "title": "3D Product Renders for E-commerce: A Complete Guide",
+      "keyword": "3d product renders for ecommerce",
+      "angle": "White-background images, angles, variants, 360 views and marketplace requirements, all from one 3D model.",
+      "category": "Guides",
+      "cover": "water-heater",
+      "related": [
+        "electric-water-heater-product-visualization",
+        "retail-assistant-robot-commercial",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "class-a-surfaces-explained",
+      "title": "Class-A Surfaces Explained: Why Reflections Reveal Quality",
+      "keyword": "class a surfacing",
+      "angle": "What class-A surfaces are, how reflections expose surface flaws, and why clean surfaces matter for premium renders.",
+      "category": "Design",
+      "cover": "cleaning-robot",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "smartwatch-exploded-view-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "product-explainer-video-animation",
+      "title": "Animated Product Explainer Videos: Make Complex Products Simple",
+      "keyword": "product explainer video animation",
+      "angle": "Structure of a product explainer, one-feature-per-scene rule, voiceover vs on-screen text, length.",
+      "category": "Guides",
+      "cover": "operating-table",
+      "related": [
+        "surgical-operating-table-mechanism-animation",
+        "autonomous-cleaning-robot-animation",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "product-design-language",
+      "title": "Product Design Language: Building a Recognisable Product Family",
+      "keyword": "product design language",
+      "angle": "How shapes, details, colours and light create a consistent look across a product range.",
+      "category": "Design",
+      "cover": "reception-robot",
+      "related": [
+        "retail-assistant-robot-commercial",
+        "service-robot-product-animation",
+        "hotel-delivery-robot-product-reveal"
+      ]
+    },
+    {
+      "slug": "industrial-design-and-product-animation",
+      "title": "Why Industrial Design Knowledge Makes Better Product Animation",
+      "keyword": "industrial design product animation",
+      "angle": "How understanding form, materials, manufacturing and mechanisms leads to more accurate and persuasive product films.",
+      "category": "Guides",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "surgical-operating-table-mechanism-animation",
+        "retail-assistant-robot-commercial"
+      ]
+    },
+    {
+      "slug": "medical-product-design-usability",
+      "title": "Medical Product Design: Usability, Cleanability and Clarity",
+      "keyword": "medical product design",
+      "angle": "Design considerations for medical equipment (controls, cleaning, clear movements) and how animation explains them; no medical claims.",
+      "category": "Design",
+      "cover": "operating-table",
+      "related": [
+        "surgical-operating-table-mechanism-animation",
+        "smart-sensor-exploded-view-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "product-animation-for-trade-shows",
+      "title": "Product Animation for Trade Shows and Exhibitions",
+      "keyword": "trade show product animation",
+      "angle": "Designing loops for booth screens: silent storytelling, readability from distance, length, formats and hardware.",
+      "category": "Marketing",
+      "cover": "operating-table",
+      "related": [
+        "surgical-operating-table-mechanism-animation",
+        "service-robot-product-animation",
+        "retail-assistant-robot-commercial"
+      ]
+    },
+    {
+      "slug": "light-as-a-design-element",
+      "title": "Light as a Design Element: LED Lines, Glows and Status Lights",
+      "keyword": "light in product design",
+      "angle": "Using light strips, glows and indicators to communicate status and personality, and how to show them in 3D.",
+      "category": "Design",
+      "cover": "cleaning-robot",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "service-robot-product-animation",
+        "hotel-delivery-robot-product-reveal"
+      ]
+    },
+    {
+      "slug": "ai-in-3d-product-animation",
+      "title": "How AI Is Changing 3D Product Animation (and What It Can't Do)",
+      "keyword": "ai 3d product animation",
+      "angle": "Where AI-assisted tools help (variations, backgrounds, compositing, speed) and why an accurate 3D model still matters. Balanced, no hype.",
+      "category": "Guides",
+      "cover": "cleaning-robot",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "service-robot-product-animation",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "product-colour-variants-renders",
+      "title": "Product Colour Variants: Showing Every Option Without a Photoshoot",
+      "keyword": "product color variants",
+      "angle": "Rendering colour and material variants from one 3D model for e-commerce, catalogues and launch pages.",
+      "category": "Marketing",
+      "cover": "water-heater",
+      "related": [
+        "electric-water-heater-product-visualization",
+        "smartwatch-exploded-view-animation",
+        "gold-jewelry-3d-product-animation"
+      ]
+    },
+    {
+      "slug": "materials-and-lighting-in-product-rendering",
+      "title": "Materials and Lighting: The Secret to Realistic Product Renders",
+      "keyword": "realistic product rendering",
+      "angle": "How plastics, metals, glass, screens and light strips are matched; studio lighting setups; common realism mistakes.",
+      "category": "Guides",
+      "cover": "water-heater",
+      "related": [
+        "electric-water-heater-product-visualization",
+        "retail-assistant-robot-commercial",
+        "service-robot-product-animation"
+      ]
+    },
+    {
+      "slug": "industrial-design-brief",
+      "title": "How to Write an Industrial Design Brief",
+      "keyword": "industrial design brief",
+      "angle": "What to include in a design brief: users, constraints, budget range, references, manufacturing targets and deliverables.",
+      "category": "Process",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "surgical-operating-table-mechanism-animation",
+        "wireless-earbuds-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "product-animation-for-amazon-listings",
+      "title": "Using 3D Product Videos and Renders on Amazon Listings",
+      "keyword": "3d product video for amazon",
+      "angle": "How CGI images and short product videos support marketplace listings; image slots, video length, consistency across variants. No platform policy claims beyond general best practice.",
+      "category": "Marketing",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "electric-water-heater-product-visualization",
+        "retail-assistant-robot-commercial"
+      ]
+    },
+    {
+      "slug": "choosing-product-materials",
+      "title": "Choosing Materials for Consumer Products: Plastics, Metals and More",
+      "keyword": "product materials selection",
+      "angle": "Common materials (ABS, PC, aluminium, stainless steel, silicone, glass), their look and feel, and how they render.",
+      "category": "Design",
+      "cover": "smartwatch-exploded-view",
+      "related": [
+        "smartwatch-exploded-view-animation",
+        "wireless-earbuds-exploded-view-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "b2b-product-animation",
+      "title": "Product Animation for B2B Sales: Explain, Don't Just Impress",
+      "keyword": "b2b product animation",
+      "angle": "How manufacturers use animation in sales decks, tenders, distributor training and websites.",
+      "category": "Marketing",
+      "cover": "operating-table",
+      "related": [
+        "surgical-operating-table-mechanism-animation",
+        "autonomous-cleaning-robot-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "surface-finishes-explained",
+      "title": "Surface Finishes Explained: Matte, Gloss, Brushed and Anodised",
+      "keyword": "surface finish types",
+      "angle": "Common finishes, what they communicate, and how to specify and visualise them accurately.",
+      "category": "Design",
+      "cover": "jewelry-gold-bracelet",
+      "related": [
+        "gold-jewelry-3d-product-animation",
+        "smartwatch-exploded-view-animation",
+        "autonomous-cleaning-robot-animation"
+      ]
+    },
+    {
+      "slug": "product-reveal-animation",
+      "title": "How to Create a Product Reveal Animation That Builds Hype",
+      "keyword": "product reveal animation",
+      "angle": "Lighting, pacing, macro details, sound design and the final hero shot; teaser vs reveal.",
+      "category": "Guides",
+      "cover": "cleaning-robot-vertical",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "service-robot-product-animation",
+        "retail-assistant-robot-commercial"
+      ]
+    },
+    {
+      "slug": "design-review-with-3d-visuals",
+      "title": "Better Design Reviews with 3D Visuals",
+      "keyword": "design review",
+      "angle": "Using renders and short animations to get faster, clearer feedback from stakeholders during product development.",
+      "category": "Process",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "surgical-operating-table-mechanism-animation",
+        "smartwatch-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "3d-product-animation-for-startups",
+      "title": "3D Product Animation for Hardware Startups: A Founder's Guide",
+      "keyword": "3d animation for hardware startups",
+      "angle": "Visuals before manufacturing, investor pitches, landing pages, crowdfunding; how to get the most from a limited budget.",
+      "category": "Guides",
+      "cover": "service-robot",
+      "related": [
+        "service-robot-product-animation",
+        "smart-sensor-exploded-view-animation",
+        "autonomous-cleaning-robot-animation"
+      ]
+    },
+    {
+      "slug": "user-centred-product-design",
+      "title": "User-Centred Design for Physical Products",
+      "keyword": "user centered product design",
+      "angle": "Research, personas, use scenarios and testing for hardware, with examples from robots and devices.",
+      "category": "Design",
+      "cover": "service-robot",
+      "related": [
+        "service-robot-product-animation",
+        "smart-sensor-exploded-view-animation",
+        "surgical-operating-table-mechanism-animation"
+      ]
+    },
+    {
+      "slug": "ui-screen-animation-in-product-videos",
+      "title": "Animating Screens and UI in 3D Product Videos",
+      "keyword": "ui animation in product video",
+      "angle": "Showing touchscreens, displays and apps inside a 3D product film; screen replacements, timing with camera moves.",
+      "category": "Guides",
+      "cover": "reception-robot",
+      "related": [
+        "retail-assistant-robot-commercial",
+        "service-robot-product-animation",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "sustainable-product-design",
+      "title": "Sustainable Product Design: Practical Choices for Hardware Teams",
+      "keyword": "sustainable product design",
+      "angle": "Repairability, material choices, fewer parts and longer life; explain trade-offs without unsourced claims.",
+      "category": "Design",
+      "cover": "water-heater",
+      "related": [
+        "electric-water-heater-product-visualization",
+        "wireless-earbuds-exploded-view-animation",
+        "surgical-operating-table-mechanism-animation"
+      ]
+    },
+    {
+      "slug": "product-animation-video-length",
+      "title": "How Long Should a Product Animation Be? Length by Channel",
+      "keyword": "product video length",
+      "angle": "Recommended lengths for website hero, product page, social, ads, trade shows and sales; how to cut one master into many.",
+      "category": "Marketing",
+      "cover": "cleaning-robot-vertical",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "retail-assistant-robot-commercial",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "design-thinking-for-physical-products",
+      "title": "Design Thinking for Physical Products",
+      "keyword": "design thinking product design",
+      "angle": "Empathise, define, ideate, prototype, test, applied to hardware, and where visualisation fits.",
+      "category": "Design",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "service-robot-product-animation",
+        "smartwatch-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "x-ray-and-cutaway-animation",
+      "title": "X-Ray and Cutaway Animation: Showing What's Inside a Product",
+      "keyword": "cutaway animation",
+      "angle": "Transparent passes, cutaways and sections to reveal internals; when to use instead of a full exploded view.",
+      "category": "Guides",
+      "cover": "cleaning-robot",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "smart-sensor-exploded-view-animation",
+        "surgical-operating-table-mechanism-animation"
+      ]
+    },
+    {
+      "slug": "visual-storytelling-for-products",
+      "title": "Visual Storytelling for Products: Show, Don't List Features",
+      "keyword": "visual storytelling product",
+      "angle": "Turning a spec sheet into a story: problem, reveal, proof, payoff, with shot examples.",
+      "category": "Marketing",
+      "cover": "cleaning-robot",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "hotel-delivery-robot-product-reveal",
+        "gold-jewelry-3d-product-animation"
+      ]
+    },
+    {
+      "slug": "reuse-3d-model-for-marketing",
+      "title": "One 3D Model, Endless Content: Reusing Your Product Model",
+      "keyword": "reuse 3d product model",
+      "angle": "How one model feeds animations, renders, variants, 360 views, AR and social content for years; asset management tips.",
+      "category": "Marketing",
+      "cover": "water-heater",
+      "related": [
+        "electric-water-heater-product-visualization",
+        "autonomous-cleaning-robot-animation",
+        "retail-assistant-robot-commercial"
+      ]
+    },
+    {
+      "slug": "consistent-product-visuals-brand",
+      "title": "Consistent Product Visuals Across Every Channel",
+      "keyword": "consistent product visuals",
+      "angle": "Keeping lighting, colour and style consistent across website, ads, catalogues and social posts using one 3D model.",
+      "category": "Marketing",
+      "cover": "jewelry-pearl-necklace",
+      "related": [
+        "gold-jewelry-3d-product-animation",
+        "electric-water-heater-product-visualization",
+        "autonomous-cleaning-robot-animation"
+      ]
+    },
+    {
+      "slug": "product-animation-without-prototype",
+      "title": "Marketing a Product Before the Prototype Exists",
+      "keyword": "product visuals before prototype",
+      "angle": "Using CAD-based animation and renders for pre-orders, investors and launch campaigns before manufacturing.",
+      "category": "Marketing",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "service-robot-product-animation",
+        "autonomous-cleaning-robot-animation"
+      ]
+    },
+    {
+      "slug": "product-landing-page-visuals",
+      "title": "Product Landing Page Visuals That Convert Visitors",
+      "keyword": "product landing page visuals",
+      "angle": "Which visuals belong on a product page (hero, feature loops, exploded view, details) and how to order them.",
+      "category": "Marketing",
+      "cover": "smartwatch-exploded-view",
+      "related": [
+        "smartwatch-exploded-view-animation",
+        "wireless-earbuds-exploded-view-animation",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "choosing-a-3d-product-animation-studio",
+      "title": "How to Choose a 3D Product Animation Studio or Freelancer",
+      "keyword": "3d product animation studio",
+      "angle": "What to look for in a portfolio, process, revisions, file ownership, communication and questions to ask.",
+      "category": "Guides",
+      "cover": "reception-robot",
+      "related": [
+        "retail-assistant-robot-commercial",
+        "autonomous-cleaning-robot-animation",
+        "surgical-operating-table-mechanism-animation"
+      ]
+    },
+    {
+      "slug": "explaining-technology-visually",
+      "title": "Explaining Technology Visually: Making the Invisible Clear",
+      "keyword": "explain technology visually",
+      "angle": "Techniques for showing hidden tech: cutaways, exploded views, glows, callouts and simplified motion.",
+      "category": "Guides",
+      "cover": "earbuds-exploded-view",
+      "related": [
+        "wireless-earbuds-exploded-view-animation",
+        "smartwatch-exploded-view-animation",
+        "smart-sensor-exploded-view-animation"
+      ]
+    },
+    {
+      "slug": "product-animation-revisions-feedback",
+      "title": "Giving Feedback on a Product Animation: A Simple Guide",
+      "keyword": "product animation feedback",
+      "angle": "How to review previews efficiently: timecoded notes, what to judge at each stage, avoiding costly late changes.",
+      "category": "Process",
+      "cover": "service-robot",
+      "related": [
+        "service-robot-product-animation",
+        "retail-assistant-robot-commercial",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "robot-industrial-design",
+      "title": "Industrial Design for Robots: Balancing Function and Personality",
+      "keyword": "robot industrial design",
+      "angle": "Designing robot housings around sensors, wheels, trays and drawers while keeping a friendly, premium look.",
+      "category": "Design",
+      "cover": "hotel-delivery-robot",
+      "related": [
+        "hotel-delivery-robot-product-reveal",
+        "service-robot-product-animation",
+        "autonomous-cleaning-robot-animation"
+      ]
+    },
+    {
+      "slug": "smart-home-device-animation",
+      "title": "Animating Smart Home Devices: Show the Product and the Experience",
+      "keyword": "smart home device animation",
+      "angle": "Combining hardware beauty shots with app/UI and use-case scenes for smart-home products.",
+      "category": "Industries",
+      "cover": "handheld-device",
+      "related": [
+        "smart-sensor-exploded-view-animation",
+        "retail-assistant-robot-commercial",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "video-formats-for-product-animation",
+      "title": "Video Formats and Aspect Ratios for Product Animation",
+      "keyword": "product video aspect ratio",
+      "angle": "16:9, 9:16, 1:1, 4:5 and 21:9 — where each is used, safe areas, resolution, file formats and compression for web.",
+      "category": "Guides",
+      "cover": "cleaning-robot",
+      "related": [
+        "autonomous-cleaning-robot-animation",
+        "service-robot-product-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    },
+    {
+      "slug": "industrial-equipment-animation",
+      "title": "3D Animation for Industrial Equipment and Machinery",
+      "keyword": "industrial machinery animation",
+      "angle": "Explaining large or complex machines: scale, operating sequences, safety features, maintenance access.",
+      "category": "Industries",
+      "cover": "operating-table",
+      "related": [
+        "surgical-operating-table-mechanism-animation",
+        "autonomous-cleaning-robot-animation",
+        "electric-water-heater-product-visualization"
+      ]
+    }
   ]
 }

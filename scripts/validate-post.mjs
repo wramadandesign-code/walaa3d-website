@@ -7,13 +7,14 @@ import { basename, join } from 'node:path';
 import yaml from 'js-yaml';
 
 const BLOG_DIR = 'src/content/blog';
-const COVERS = ['cleaning-robot', 'cleaning-robot-vertical', 'service-robot', 'reception-robot', 'handheld-device', 'operating-table', 'water-heater'];
-const CATEGORIES = ['Guides', 'Process', 'Industries', 'Marketing'];
+// Covers = any project video poster (read from projects.ts, so new projects are allowed automatically).
+const COVERS = [...new Set([...readFileSync('src/data/projects.ts', 'utf8').matchAll(/name: '([a-z0-9-]+)'/g)].map((m) => m[1]))];
+const CATEGORIES = ['Guides', 'Process', 'Industries', 'Marketing', 'Design'];
 const projectSlugs = [...readFileSync('src/data/projects.ts', 'utf8').matchAll(/slug: '([^']+)'/g)].map((m) => m[1]);
 const serviceSlugs = [...readFileSync('src/data/services.ts', 'utf8').matchAll(/slug: '([^']+)'/g)].map((m) => m[1]);
 const postSlugs = readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));
 const routes = new Set([
-  '/', '/work/', '/services/', '/about/', '/contact/', '/blog/',
+  '/', '/work/', '/services/', '/about/', '/contact/', '/blog/', '/pricing/', '/quote/',
   ...projectSlugs.map((s) => `/work/${s}/`),
   ...serviceSlugs.map((s) => `/services/${s}/`),
   ...postSlugs.map((s) => `/blog/${s}/`),
@@ -23,6 +24,8 @@ const routes = new Set([
 const BANNED = [
   [/\b(atlantic|ghalioungui|lomi|steatite|gusto)\b/i, 'client brand name (clients are confidential)'],
   [/\bM[ōO]V\b/, 'client brand name (MōV)'],
+  [/\bnicols\b/i, 'client brand name (jewelry client)'],
+  [/\b(apple|airpods?)\b/i, 'third-party brand (the earbuds project is a concept: never name the brand)'],
   [/[$€£]\s?\d|\b\d[\d,.]*\s?(usd|egp|eur|dollars?)\b/i, 'price / currency amount (never state prices)'],
   [/\b\d+(\.\d+)?\s?%/, 'percentage statistic (no unsourced numbers)'],
   [/\b(according to|studies show|research shows|a survey|statistics show|data shows)\b/i, 'unsourced research claim'],
