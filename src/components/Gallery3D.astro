@@ -1,13 +1,16 @@
 ---
 /**
- * 3D ring carousel of product-visualization stills.
- * - Cards sit on a cylinder (CSS 3D); the ring auto-rotates, pauses on hover/focus,
- *   can be dragged/swiped with inertia, and steps with ← / → keys.
- * - Click a card → lightbox with prev/next.
- * - No JS or prefers-reduced-motion → plain horizontal scroll-snap row (still usable).
+ * Dark looping filmstrip of product-visualization stills (file name kept for history).
+ * - Near-black rounded band, gold spotlight behind the centre card, side cards fade into the dark.
+ * - Endless loop: the set is rendered 3× (outer copies are aria-hidden clones); after scrolling
+ *   settles in an outer copy, the strip jumps silently by one set width back to the middle copy.
+ * - Swipe on touch, drag with a mouse, ← / → keys or buttons; counter, progress bar and caption
+ *   follow the centre card. Click centre card → lightbox; click a side card → it slides to centre.
+ * - No JS: plain scroll-snap row. Reduced motion: no scaling / smooth scrolling.
  */
 import Icon from './Icon.astro';
 import { gallery } from '@/data/gallery';
+import { projects } from '@/data/projects';
 
 interface Props { eyebrow?: string; title?: string; intro?: string; id?: string }
 const {
@@ -17,43 +20,65 @@ const {
   id = 'renders',
 } = Astro.props;
 const n = gallery.length;
+const projectTitle = (slug?: string) => projects.find((p) => p.slug === slug)?.title ?? 'Studio render';
+const items = gallery.map((s) => ({
+  src: `/media/gallery/${s.slug}.webp`,
+  alt: s.alt,
+  title: projectTitle(s.project),
+  project: s.project ? `/work/${s.project}/` : '',
+}));
+const copies = [0, 1, 2]; // 1 = the real set; 0 and 2 are clones for the loop
 ---
 
-<section id={id} class="gallery3d overflow-hidden py-24 sm:py-32" aria-labelledby={`${id}-title`}>
-  <div class="container-x flex flex-wrap items-end justify-between gap-6">
+<section id={id} class="filmstrip relative mx-3 mt-16 overflow-hidden rounded-[2rem] bg-night py-20 text-canvas sm:mx-5 sm:mt-24 sm:rounded-[2.5rem] sm:py-28" aria-labelledby={`${id}-title`}>
+  <div class="studio-glow" aria-hidden="true"></div>
+
+  <div class="container-x relative flex flex-wrap items-end justify-between gap-8">
     <div class="max-w-3xl" data-reveal>
-      <p class="eyebrow">{eyebrow}</p>
+      <p class="eyebrow text-gold-light">{eyebrow}</p>
       <h2 id={`${id}-title`} class="mt-5 font-display text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h2>
-      <p class="prose-body mt-6 max-w-2xl">{intro}</p>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-canvas/65 sm:text-lg">{intro}</p>
     </div>
-    <p class="ring-hint flex items-center gap-2 text-sm text-ink-soft" data-reveal aria-hidden="true">
-      <span class="grid size-9 place-items-center rounded-full border border-line">↔</span> Drag to explore · click to enlarge
-    </p>
+    <div class="strip-controls flex items-center gap-3" data-reveal style="--reveal-delay:120ms">
+      <span class="mr-2 font-display text-sm tabular-nums text-canvas/50" aria-hidden="true"><span class="text-canvas" data-strip-count>01</span> / {String(n).padStart(2, '0')}</span>
+      <button type="button" class="ctrl-btn" data-strip-prev aria-label="Previous render">←</button>
+      <button type="button" class="ctrl-btn" data-strip-next aria-label="Next render">→</button>
+    </div>
   </div>
 
-  <div
-    class="ring-stage mt-10"
-    data-ring
-    tabindex="0"
-    role="region"
-    aria-roledescription="carousel"
-    aria-label={`${title} — ${n} renders. Use left and right arrow keys to rotate.`}
-    data-cursor="Drag"
-    style={`--n:${n}`}
-  >
-    <div class="ring-floor" aria-hidden="true"></div>
-    <ul class="ring" data-ring-track>
-      {gallery.map((s, i) => (
-        <li class="ring-card" style={`--i:${i}`}>
-          <button type="button" data-ring-open={i} data-cursor="View" aria-label={`Enlarge: ${s.alt}`}>
-            <img src={`/media/gallery/${s.slug}-card.webp`} alt={s.alt} width="420" height="560" loading="lazy" decoding="async" draggable="false" />
+  <div class="strip-wrap relative mt-10 sm:mt-14">
+    <ul
+      class="strip"
+      data-strip
+      tabindex="0"
+      aria-roledescription="carousel"
+      aria-label={`${title} — ${n} renders. Use left and right arrow keys to browse.`}
+      data-cursor="Drag"
+    >
+      {copies.map((c) => gallery.map((s, i) => (
+        <li class="strip-card" style="--f:0" aria-hidden={c !== 1 ? 'true' : undefined} data-clone={c !== 1 ? '' : undefined}>
+          <button type="button" data-strip-open={i} data-cursor="View" tabindex={c !== 1 ? -1 : undefined} aria-label={`Enlarge: ${s.alt}`}>
+            <img src={`/media/gallery/${s.slug}-card.webp`} alt={c !== 1 ? '' : s.alt} width="420" height="560" loading={c === 1 && i < 4 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
           </button>
         </li>
-      ))}
+      )))}
     </ul>
   </div>
 
-  <dialog class="ring-lightbox" data-ring-lightbox aria-label="Render viewer">
+  <div class="container-x relative mt-8">
+    <div class="strip-progress" aria-hidden="true"><span data-strip-bar></span></div>
+    <div class="mt-6 flex flex-wrap items-end justify-between gap-4" aria-live="polite">
+      <div class="min-w-0">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-gold" data-strip-title>{items[0].title}</p>
+        <p class="mt-2 text-canvas/75" data-strip-alt>{items[0].alt}</p>
+      </div>
+      <a href={items[0].project || '/work/'} class="link-underline inline-flex items-center gap-2 text-sm font-medium text-gold-light" data-strip-link>
+        View project <Icon name="arrow" class="size-4" />
+      </a>
+    </div>
+  </div>
+
+  <dialog class="strip-lightbox" data-strip-lightbox aria-label="Render viewer">
     <figure>
       <img data-lb-img alt="" />
       <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-4 text-sm text-canvas/80">
@@ -67,26 +92,92 @@ const n = gallery.length;
   </dialog>
 </section>
 
-<script define:vars={{ items: gallery.map((s) => ({ src: `/media/gallery/${s.slug}.webp`, alt: s.alt, project: s.project ? `/work/${s.project}/` : '' })) }}>
+<script define:vars={{ items }}>
   (() => {
-    const stage = document.querySelector('[data-ring]');
-    if (!stage) return;
-    const track = stage.querySelector('[data-ring-track]');
-    const cards = [...stage.querySelectorAll('.ring-card')];
-    const n = cards.length;
-    const step = 360 / n;
+    const strip = document.querySelector('[data-strip]');
+    if (!strip) return;
+    const section = strip.closest('section');
+    const cards = [...strip.querySelectorAll('.strip-card')];
+    const n = items.length; // real items; cards.length === 3n
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = (s) => section.querySelector(s);
+    const capTitle = $('[data-strip-title]'), capAlt = $('[data-strip-alt]'), capLink = $('[data-strip-link]');
+    const count = $('[data-strip-count]'), bar = $('[data-strip-bar]');
 
-    // Native lazy-loading can't judge 3D-transformed cards, so load them all when the
-    // carousel approaches the viewport (they are small, ~25 KB each).
-    new IntersectionObserver((entries, io) => {
-      if (!entries[0].isIntersecting) return;
-      stage.querySelectorAll('img[loading="lazy"]').forEach((im) => { im.loading = 'eager'; });
-      io.disconnect();
-    }, { rootMargin: '600px 0px' }).observe(stage);
+    // ---------- centre tracking
+    let phys = -1; // physical index of the centre card (0..3n-1)
+    let item = -1; // real item index (0..n-1)
+    const setCentre = (p) => {
+      if (p === phys) return;
+      if (phys >= 0) cards[phys].classList.remove('is-center');
+      phys = p;
+      cards[p].classList.add('is-center');
+      const i = p % n;
+      if (i === item) return;
+      item = i;
+      const it = items[i];
+      capTitle.textContent = it.title;
+      capAlt.textContent = it.alt;
+      capLink.style.visibility = it.project ? 'visible' : 'hidden';
+      if (it.project) capLink.href = it.project;
+      count.textContent = String(i + 1).padStart(2, '0');
+      bar.style.width = ((i + 1) / n) * 100 + '%';
+    };
+    const centreOf = (c) => c.offsetLeft + c.offsetWidth / 2;
+    const leftFor = (p) => centreOf(cards[p]) - strip.clientWidth / 2;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const mid = strip.scrollLeft + strip.clientWidth / 2;
+      const w = cards[0].offsetWidth;
+      let best = 0, bestD = Infinity;
+      for (let p = 0; p < cards.length; p++) {
+        const d = centreOf(cards[p]) - mid;
+        const ad = Math.abs(d);
+        if (ad < bestD) { bestD = ad; best = p; }
+        if (!reduce && ad < w * 4) cards[p].style.setProperty('--f', Math.max(0, 1 - ad / (w * 1.6)).toFixed(3));
+      }
+      setCentre(best);
+    };
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 
-    // ---------- lightbox (works in both 3D and flat modes)
-    const dlg = document.querySelector('[data-ring-lightbox]');
+    // ---------- loop: once scrolling settles in a clone set, jump one set width back to the middle
+    const setWidth = () => cards[n].offsetLeft - cards[0].offsetLeft;
+    let dragging = false;
+    const recentre = () => {
+      if (dragging) return;
+      update(); // make sure phys reflects the final position (rAF may not have run yet)
+      if (phys < n || phys >= 2 * n) {
+        const shift = phys < n ? setWidth() : -setWidth();
+        // the twin card sits exactly one set width away, so snap lands on it with no visible jump
+        strip.scrollLeft += shift;
+        update();
+      }
+    };
+    let settle;
+    strip.addEventListener('scroll', () => {
+      queue();
+      clearTimeout(settle);
+      settle = setTimeout(recentre, 160); // fallback where 'scrollend' is unsupported
+    }, { passive: true });
+    strip.addEventListener('scrollend', () => { clearTimeout(settle); recentre(); });
+
+    strip.classList.add('is-live');
+    const start = () => { strip.scrollLeft = leftFor(n); update(); };
+    start();
+    addEventListener('resize', () => { const i = item < 0 ? 0 : item; strip.scrollLeft = leftFor(n + i); queue(); });
+
+    const goTo = (p) => strip.scrollTo({ left: leftFor(p), behavior: reduce ? 'auto' : 'smooth' });
+    $('[data-strip-prev]').addEventListener('click', () => goTo(Math.max(0, phys - 1)));
+    $('[data-strip-next]').addEventListener('click', () => goTo(Math.min(cards.length - 1, phys + 1)));
+    strip.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      goTo(Math.max(0, Math.min(cards.length - 1, phys + (e.key === 'ArrowLeft' ? -1 : 1))));
+    });
+
+    // ---------- lightbox
+    const dlg = $('[data-strip-lightbox]');
     const img = dlg.querySelector('[data-lb-img]');
     const cap = dlg.querySelector('[data-lb-caption]');
     const link = dlg.querySelector('[data-lb-link]');
@@ -103,115 +194,91 @@ const n = gallery.length;
     dlg.querySelector('[data-lb-close]').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(current - 1); if (e.key === 'ArrowRight') show(current + 1); });
+    dlg.addEventListener('close', () => { if (current !== item) { strip.scrollLeft = leftFor(n + current); queue(); } });
 
-    if (reduce) {
-      stage.classList.add('is-flat');
-      stage.addEventListener('click', (e) => { const b = e.target.closest('[data-ring-open]'); if (b) open(+b.dataset.ringOpen); });
-      return;
-    }
-    stage.classList.add('is-3d');
-
-    // ---------- 3D ring
-    let radius = 0;
-    const layout = () => {
-      const w = track.offsetWidth || 220; // untransformed card width (--cw)
-      radius = Math.round((w + 14) / (2 * Math.tan(Math.PI / n)));
-      stage.style.setProperty('--r', radius + 'px');
-    };
-    layout();
-    addEventListener('resize', layout);
-
-    let angle = 0, velocity = 0, target = null, hovering = false, dragging = false, visible = true;
-    const AUTO = -0.06; // deg per frame
-    const render = () => {
-      track.style.transform = `translateZ(${-radius}px) rotateX(-7deg) rotateY(${angle}deg)`;
-      for (let i = 0; i < n; i++) {
-        const rel = ((angle + i * step) % 360 + 540) % 360 - 180; // -180..180, 0 = front
-        const facing = Math.cos((rel * Math.PI) / 180);
-        cards[i].style.opacity = facing > 0 ? String(0.25 + 0.75 * facing) : '0';
-        cards[i].style.visibility = facing > 0 ? 'visible' : 'hidden';
-        cards[i].style.pointerEvents = facing > 0.55 ? 'auto' : 'none';
-      }
-    };
-    const loop = () => {
-      if (visible) {
-        if (target !== null) {
-          angle += (target - angle) * 0.12;
-          if (Math.abs(target - angle) < 0.05) { angle = target; target = null; }
-        } else if (!dragging) {
-          angle += velocity;
-          velocity *= 0.94;
-          if (Math.abs(velocity) < 0.02 && !hovering) angle += AUTO;
-        }
-        render();
-      }
-      requestAnimationFrame(loop);
-    };
-    render();
-    requestAnimationFrame(loop);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
-
-    stage.addEventListener('pointerenter', () => { hovering = true; });
-    stage.addEventListener('pointerleave', () => { hovering = false; });
-    stage.addEventListener('focusin', () => { hovering = true; });
-    stage.addEventListener('focusout', () => { hovering = false; });
-
-    // drag / swipe with inertia; a click (tiny movement) opens the card
-    let startX = 0, lastX = 0, moved = 0, downCard = null;
-    stage.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      dragging = true; target = null; startX = lastX = e.clientX; moved = 0; velocity = 0;
-      downCard = e.target.closest('[data-ring-open]');
-      stage.setPointerCapture(e.pointerId);
-      stage.classList.add('is-dragging');
+    // ---------- mouse drag (touch uses native scrolling); a click without movement opens
+    let down = false, startX = 0, startLeft = 0, moved = 0;
+    strip.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = 0; startX = e.clientX; startLeft = strip.scrollLeft;
     });
-    stage.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX; lastX = e.clientX; moved = Math.max(moved, Math.abs(e.clientX - startX));
-      angle += dx * 0.18; velocity = dx * 0.18;
+    addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      if (moved > 4 && !dragging) { dragging = true; strip.classList.add('is-dragging'); }
+      if (dragging) strip.scrollLeft = startLeft - dx;
     });
-    const end = () => {
-      if (!dragging) return;
-      dragging = false; stage.classList.remove('is-dragging');
-      if (moved < 6 && downCard) { velocity = 0; open(+downCard.dataset.ringOpen); }
-      downCard = null;
-    };
-    stage.addEventListener('pointerup', end);
-    stage.addEventListener('pointercancel', end);
-    // keyboard: activating a focused card button opens it (pointer handler covers mouse)
-    stage.addEventListener('click', (e) => { if (e.detail === 0) { const b = e.target.closest('[data-ring-open]'); if (b) open(+b.dataset.ringOpen); } });
-    stage.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      e.preventDefault();
-      const base = Math.round((target ?? angle) / step) * step;
-      target = base + (e.key === 'ArrowLeft' ? step : -step);
+    addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (dragging) { dragging = false; strip.classList.remove('is-dragging'); goTo(phys); }
+    });
+    strip.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-strip-open]');
+      if (!b) return;
+      if (moved > 6) { e.preventDefault(); moved = 0; return; }
+      const p = cards.indexOf(b.parentElement);
+      if (p !== phys && e.detail !== 0) goTo(p); // side card: slide it to the centre first
+      else open(+b.dataset.stripOpen);
     });
   })();
 </script>
 
 <style>
-  .ring-stage { position: relative; height: clamp(360px, 46vw, 600px); perspective: 1500px; perspective-origin: 50% 30%; outline: none; }
-  .ring-stage:focus-visible { box-shadow: inset 0 0 0 2px var(--color-gold-deep); border-radius: 1.5rem; }
-  .ring { position: absolute; left: 50%; top: 50%; width: var(--cw); height: calc(var(--cw) * 4 / 3); margin: calc(var(--cw) * -2 / 3) 0 0 calc(var(--cw) / -2); transform-style: preserve-3d; --cw: clamp(150px, 17vw, 240px); }
-  .ring-card { position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r, 900px)); transition: opacity 0.2s linear; }
-  .ring-card button, .ring-card img { backface-visibility: hidden; }
-  .ring-card button { display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border-radius: 1.25rem; background: var(--color-night); box-shadow: 0 30px 60px -30px rgb(21 21 21 / 0.55); outline-offset: 4px; }
-  .ring-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out-expo); user-select: none; -webkit-user-drag: none; }
-  .ring-card button:hover img, .ring-card button:focus-visible img { transform: scale(1.06); }
-  .ring-floor { position: absolute; left: 50%; bottom: 4%; width: min(80vw, 900px); height: 90px; transform: translateX(-50%); background: radial-gradient(closest-side, rgb(220 194 138 / 0.45), transparent); filter: blur(10px); pointer-events: none; }
-  .is-3d { cursor: grab; touch-action: pan-y; user-select: none; }
-  .is-dragging { cursor: grabbing; }
+  .filmstrip .eyebrow::before { background: var(--color-gold); }
+  .studio-glow { position: absolute; inset: 0; pointer-events: none; background:
+    radial-gradient(34% 42% at 50% 58%, rgb(220 194 138 / 0.2), transparent 70%),
+    radial-gradient(40% 30% at 90% 0%, rgb(220 194 138 / 0.07), transparent 70%); }
 
-  /* Flat fallback: no JS (html.no-js) or reduced motion */
-  :global(html.no-js) .ring-stage, .ring-stage.is-flat { height: auto; perspective: none; }
-  :global(html.no-js) .ring, .is-flat .ring { position: static; display: flex; gap: 1rem; width: auto; height: auto; margin: 0; padding: 0 1.25rem 1rem; overflow-x: auto; scroll-snap-type: x mandatory; transform: none !important; }
-  :global(html.no-js) .ring-card, .is-flat .ring-card { position: relative; flex: 0 0 220px; aspect-ratio: 3 / 4; transform: none; opacity: 1 !important; pointer-events: auto !important; scroll-snap-align: center; }
-  :global(html.no-js) .ring-floor, .is-flat .ring-floor, :global(html.no-js) .ring-hint { display: none; }
+  .ctrl-btn { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 9999px; border: 1px solid rgb(246 246 244 / 0.2); color: var(--color-canvas); font-size: 1.1rem; transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s var(--ease-out-expo); }
+  .ctrl-btn:hover { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-ink); }
+  .ctrl-btn:active { transform: scale(0.94); }
+
+  /* edge fades: overlays on the wrapper so they don't scroll with the strip */
+  .strip-wrap::before, .strip-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; z-index: 2; width: 14%; pointer-events: none; }
+  .strip-wrap::before { left: 0; background: linear-gradient(to right, var(--color-night), transparent); }
+  .strip-wrap::after { right: 0; background: linear-gradient(to left, var(--color-night), transparent); }
+
+  .strip {
+    --cw: clamp(230px, 26vw, 360px);
+    position: relative; /* offsetParent for card positions */
+    display: flex; gap: clamp(14px, 2vw, 28px); align-items: center;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    padding: 28px 1.25rem; scrollbar-width: none; outline: none;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip:focus-visible { box-shadow: inset 0 0 0 2px var(--color-gold); border-radius: 1.5rem; }
+  .strip.is-live { cursor: grab; }
+  .strip.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .strip.is-dragging .strip-card { pointer-events: none; }
+
+  .strip-card { flex: 0 0 var(--cw); aspect-ratio: 3 / 4; scroll-snap-align: center; }
+  .strip-card button {
+    display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border-radius: 1.5rem; background: #1d1d1d;
+    box-shadow: 0 0 0 1px rgb(246 246 244 / 0.07), 0 30px 60px -30px rgb(0 0 0 / 0.9);
+    outline-offset: 4px; transition: box-shadow 0.5s var(--ease-out-expo);
+  }
+  .strip-card.is-center button { box-shadow: 0 0 0 1px rgb(220 194 138 / 0.75), 0 40px 90px -30px rgb(220 194 138 / 0.4); }
+  .is-live .strip-card button { transform: scale(calc(0.84 + var(--f) * 0.16)); opacity: calc(0.35 + var(--f) * 0.65); transition: transform 0.25s ease-out, opacity 0.25s ease-out, box-shadow 0.5s var(--ease-out-expo); }
+  .strip-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out-expo); user-select: none; -webkit-user-drag: none; }
+  .strip-card button:hover img, .strip-card button:focus-visible img { transform: scale(1.05); }
+
+  .strip-progress { position: relative; height: 2px; background: rgb(246 246 244 / 0.12); border-radius: 2px; overflow: hidden; }
+  .strip-progress span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--color-gold); transition: width 0.5s var(--ease-out-expo); }
+
+  /* No JS: only the real set, no fades */
+  :global(html.no-js) .strip-card[data-clone] { display: none; }
+  :global(html.no-js) .strip-wrap::before, :global(html.no-js) .strip-wrap::after, :global(html.no-js) .strip-controls { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-live .strip-card button { transform: none; opacity: 1; }
+  }
 
   /* Lightbox */
-  .ring-lightbox { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: min(92vw, 1100px); max-height: 92vh; padding: 0; border: 0; background: transparent; overflow: visible; }
-  .ring-lightbox::backdrop { background: rgb(18 18 18 / 0.88); backdrop-filter: blur(6px); }
-  .ring-lightbox img { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 1rem; object-fit: contain; }
+  .strip-lightbox { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: min(92vw, 1100px); max-height: 92vh; padding: 0; border: 0; background: transparent; overflow: visible; }
+  .strip-lightbox::backdrop { background: rgb(18 18 18 / 0.9); backdrop-filter: blur(6px); }
+  .strip-lightbox img { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 1rem; object-fit: contain; }
   .lb-btn, .lb-close { position: fixed; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 9999px; background: rgb(246 246 244 / 0.12); color: #fff; font-size: 1.25rem; transition: background 0.3s; }
   .lb-btn { top: 50%; transform: translateY(-50%); }
   .lb-btn:hover, .lb-close:hover { background: var(--color-gold); color: var(--color-ink); }

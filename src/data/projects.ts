@@ -191,6 +191,56 @@ export const projects: Project[] = [
     formats: ['9:16 vertical'],
     media: [{ name: 'hotel-delivery-robot', aspect: 'portrait', width: 720, height: 1280, duration: 'PT20S' }],
   },
+  {
+    slug: 'gold-jewelry-3d-product-animation',
+    number: '08',
+    title: 'Gold Jewelry Collection',
+    type: 'Jewelry Commercial',
+    industry: 'Jewelry · Luxury',
+    service: 'animation',
+    summary:
+      'Five cinematic 3D films for a fine-jewelry collection — two diamond halo rings, a pear-cut solitaire, a pearl necklace and a filigree bracelet, lit like a luxury campaign.',
+    seoTitle: 'Gold Jewelry — 3D Product Animation',
+    seoDescription:
+      'Cinematic 3D jewelry animation for a gold collection: halo rings, a pear-cut solitaire, a pearl necklace and a filigree bracelet in macro and orbit shots.',
+    challenge:
+      'Jewelry sells on sparkle, metal and fine detail — things that are hard to capture on camera without reflections, dust and endless retouching. Each piece needed to feel precious and true to its design.',
+    approach:
+      'Each piece got its own dark, moody stage. A single spotlight reveals the diamond halo ring before macro shots travel across the stones, the prongs and the engraved band. A second halo ring turns slowly against black, its stones throwing starburst sparkles as the camera glides along the pavé band. The pear-cut solitaire sits on a wet, reflective surface with drifting light particles, and the camera orbits the pearl necklace as a beam of light traces the chain. The filigree bracelet gets slow macro passes over its hand-worked gold beads and clasp before a final hero shot on drifting gold bokeh.',
+    result:
+      'Five 12–15-second 16:9 films ready for product pages, social ads and launch campaigns — a consistent luxury look across the whole collection, from the same accurate 3D models.',
+    deliverables: ['Jewelry commercial', 'Macro close-ups', 'Spotlight reveal', 'Orbit shots'],
+    formats: ['16:9 landscape'],
+    media: [
+      { name: 'jewelry-diamond-ring', aspect: 'landscape', width: 1920, height: 1080, duration: 'PT15S', label: 'Diamond halo ring' },
+      { name: 'jewelry-pearl-necklace', aspect: 'landscape', width: 1920, height: 1080, duration: 'PT15S', label: 'Pearl necklace' },
+      { name: 'jewelry-halo-ring-sparkle', aspect: 'landscape', width: 1920, height: 1080, duration: 'PT15S', label: 'Halo engagement ring' },
+      { name: 'jewelry-gold-bracelet', aspect: 'landscape', width: 1920, height: 1080, duration: 'PT12S', label: 'Filigree bead bracelet' },
+      { name: 'jewelry-pear-ring', aspect: 'landscape', width: 1280, height: 720, duration: 'PT15S', label: 'Pear-cut solitaire ring' },
+    ],
+  },
+  {
+    slug: 'wireless-earbuds-exploded-view-animation',
+    number: '09',
+    title: 'Wireless Earbuds',
+    type: 'Exploded View · Concept',
+    industry: 'Consumer Electronics · Audio',
+    service: 'animation',
+    summary:
+      'A personal concept study: an exploded-view animation that takes true-wireless earbuds and their charging case apart, layer by layer.',
+    seoTitle: 'Earbuds — Exploded View Animation',
+    seoDescription:
+      'Concept 3D exploded view animation of wireless earbuds and charging case: ear tip, driver, coil, battery and PCB separate in a clean, controlled sequence.',
+    challenge:
+      'Earbuds pack a speaker driver, battery, antenna and circuit board into something the size of a fingertip — none of which a photo can show. This self-initiated study set out to make that hidden engineering easy to read.',
+    approach:
+      'The film opens on the closed case, lifts the earbuds out and moves into a close-up of one bud. It then separates into its parts — ear tip, mesh, driver, copper coil, battery and PCB — in a calm, readable exploded view. The case follows: lid, hinge, battery, wireless-charging coil and USB-C board stack apart before everything clicks back together.',
+    result:
+      'A 13-second 16:9 explainer showing the exploded-view style for consumer electronics — the same approach used for product launches, crowdfunding pages and tech-spec videos.',
+    deliverables: ['Exploded view', 'Internal components', 'Assembly sequence'],
+    formats: ['16:9 landscape'],
+    media: [{ name: 'earbuds-exploded-view', aspect: 'landscape', width: 1920, height: 1080, duration: 'PT13S', label: 'Exploded view · concept' }],
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
