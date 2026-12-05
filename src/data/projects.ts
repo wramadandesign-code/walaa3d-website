@@ -31,6 +31,8 @@ export interface Project {
   deliverables: string[];
   formats: string[];
   media: ProjectMedia[];
+  /** date the videos were first published on the site (VideoObject uploadDate / video sitemap) */
+  uploadDate?: string;
 }
 
 export const projects: Project[] = [
@@ -178,9 +180,9 @@ export const projects: Project[] = [
     service: 'animation',
     summary:
       'A cinematic reveal for an autonomous hotel delivery robot — fog and light-beam reveal, a room-number display, fingerprint-secured drawers and a friendly face.',
-    seoTitle: 'Hotel Delivery Robot — 3D Product Reveal',
+    seoTitle: 'Delivery Robot — 3D Product Reveal',
     seoDescription:
-      'Cinematic 3D product reveal of an autonomous hotel room-delivery robot: fog and light-beam reveal, room-number display, fingerprint-secured drawers and a friendly face.',
+      'Cinematic 3D product reveal of a hotel room-delivery robot: fog and light-beam reveal, room-number display, fingerprint-secured drawers and a friendly face.',
     challenge:
       'A delivery robot walks the same corridors as hotel guests. It had to look premium enough for luxury hotels while making its job — secure, room-to-room delivery — instantly clear.',
     approach:
@@ -193,6 +195,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gold-jewelry-3d-product-animation',
+    uploadDate: '2026-12-05',
     number: '08',
     title: 'Gold Jewelry Collection',
     type: 'Jewelry Commercial',
@@ -221,6 +224,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'wireless-earbuds-exploded-view-animation',
+    uploadDate: '2026-12-05',
     number: '09',
     title: 'Wireless Earbuds',
     type: 'Exploded View · Concept',

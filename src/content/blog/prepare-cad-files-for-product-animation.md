@@ -1,7 +1,7 @@
 ---
 title: 'How to Prepare CAD Files for 3D Product Animation'
 seoTitle: 'CAD Files for Product Animation'
-description: 'Learn which CAD formats work, how to clean up models, set tessellation, name parts, hide internals, and what to send an animator for smooth 3D product animation.'
+description: 'Learn which CAD formats work, how to clean up models, set tessellation, name parts, hide internals, and what to send an animator for a smooth 3D animation.'
 summary: 'To prepare CAD files for 3D product animation, export neutral formats like STEP or IGES, clean up unnecessary features, set appropriate tessellation, name parts clearly, suppress hidden internals, and send the cleaned assembly with material references.'
 pubDate: 2026-10-07
 category: 'Process'

@@ -7,6 +7,7 @@ import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import { projects, type Project } from '@/data/projects';
 import { getService } from '@/data/services';
+import { getPosts } from '@/lib/blog';
 
 export function getStaticPaths() {
   return projects.map((project, i) => ({
@@ -18,9 +19,29 @@ export function getStaticPaths() {
 interface Props { project: Project; next: Project }
 const { project, next } = Astro.props;
 const origin = originOf(Astro.site!);
+/** lower-case a title for mid-sentence use, keeping acronyms like 3D / CAD */
+const lower = (t: string) => t.split(' ').map((w) => (/^[0-9A-Z/]+$/.test(w) ? w : w.toLowerCase())).join(' ');
 const serviceSlug = { animation: '3d-product-animation', visualization: 'product-visualization', design: 'product-industrial-design' }[project.service];
 const service = getService(serviceSlug)!;
 const main = project.media[0];
+
+// Related work: same kind of animation first (exploded / mechanism), then same service, then the rest.
+const pool = projects.filter((p) => p.slug !== project.slug && p.slug !== next.slug);
+const family = (p: Project) => (/exploded/i.test(p.type) ? 'exploded' : /mechanism/i.test(p.type) ? 'mechanism' : p.service);
+const score = (p: Project) => (family(p) === family(project) ? 2 : 0) + (p.service === project.service ? 1 : 0);
+const related = pool.map((p, i) => ({ p, i })).sort((a, b) => score(b.p) - score(a.p) || a.i - b.i).map(({ p }) => p).slice(0, 3);
+
+// The most relevant guide for this kind of project (topical internal link).
+const guideSlug = /exploded/i.test(project.type)
+  ? 'exploded-view-animation'
+  : /mechanism/i.test(project.type)
+    ? 'mechanism-animation-technical-products'
+    : project.service === 'visualization'
+      ? 'what-is-3d-product-animation'
+      : 'product-launch-video-guide';
+const guide = (await getPosts()).find((p) => p.id === guideSlug);
+const uploadDate = project.uploadDate ?? '2026-09-28';
+const linkClass = 'font-medium text-ink underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-deep';
 
 const frameFor = (aspect: string) =>
   aspect === 'portrait' ? 'aspect-[9/16] h-[min(80vh,56rem)] max-w-full' : aspect === 'cinema' ? 'aspect-[1920/836]' : 'aspect-video';
@@ -32,11 +53,16 @@ const schema = project.media.map((m) => ({
   description: project.seoDescription,
   thumbnailUrl: [`${origin}/media/posters/${m.name}.jpg`],
   contentUrl: `${origin}/media/video/${m.name}.mp4`,
-  uploadDate: '2026-09-28', // TODO: set real publish date per project
+  uploadDate,
   duration: m.duration,
   width: m.width,
   height: m.height,
   creator: { '@id': `${origin}/#person` },
+  publisher: { '@id': `${origin}/#business` },
+  inLanguage: 'en',
+  isFamilyFriendly: true,
+  genre: project.type,
+  keywords: [project.type, ...project.deliverables, ...project.industry.split(' · '), '3D product animation'].join(', '),
 }));
 ---
 
@@ -99,6 +125,11 @@ const schema = project.media.map((m) => ({
             <p class="prose-body mt-4">{t}</p>
           </div>
         ))}
+        {guide && (
+          <p class="prose-body" data-reveal>
+            Planning something similar? Read the guide <a href={`/blog/${guide.id}/`} class={linkClass}>{guide.data.title}</a>, or see <a href={`/services/${service.slug}/`} class={linkClass}>{lower(service.title)} services</a> and <a href="/pricing/" class={linkClass}>pricing</a>.
+          </p>
+        )}
         <a href="/contact/" class="btn btn-gold" data-reveal>Start a similar project <Icon name="arrow" class="arrow size-4" /></a>
       </div>
     </section>
@@ -109,6 +140,14 @@ const schema = project.media.map((m) => ({
     <h2 id="next-title" class="sr-only">Next project</h2>
     <div class="mt-8 max-w-xl">
       <ProjectCard project={next} mediaIndex={next.media.length > 1 ? 1 : 0} frameClass="aspect-[16/10]" />
+    </div>
+  </section>
+
+  <section class="container-x pt-20 sm:pt-28" aria-labelledby="related-title">
+    <p class="eyebrow">More work</p>
+    <h2 id="related-title" class="mt-5 font-display text-3xl font-medium sm:text-4xl">Related 3D product animation projects</h2>
+    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {related.map((p) => <ProjectCard project={p} mediaIndex={p.media.length > 1 ? 1 : 0} headingLevel="h3" frameClass="aspect-[4/5]" />)}
     </div>
   </section>
 

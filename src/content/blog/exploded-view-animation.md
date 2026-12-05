@@ -1,7 +1,7 @@
 ---
 title: 'Exploded View Animation: When and Why to Use It'
 seoTitle: 'Exploded View Animation Guide'
-description: 'Learn what an exploded view animation is, which products benefit most, how to plan and animate it, and common mistakes to avoid.'
+description: 'Learn what an exploded view animation is, which products benefit most, how to plan and animate one step by step, and the common mistakes to avoid.'
 summary: 'An exploded view animation separates a product into its parts to reveal internal structure and assembly order. This guide explains when to use it, the planning steps, animation process, and pitfalls to watch for.'
 pubDate: 2026-10-02
 category: 'Guides'
@@ -23,7 +23,7 @@ faqs:
     a: 'Yes. Once the model is built, textured, and lit, it can generate still renders for e‑commerce, 360° views and social‑media cuts. Changing colours, materials, or adding a new version is an edit to the existing scene rather than a full reshoot, saving time and cost.'
   - q: 'What is the most common mistake when planning an exploded view?'
     a: 'The most frequent error is choosing a separation sequence that does not follow a logical assembly or disassembly order, which confuses viewers. Another mistake is spreading parts too far apart or adding random spins that make the explosion look chaotic rather than informative. Planning the motion as a clear, step‑by‑step reveal avoids these issues.'
-related: ['smart-sensor-exploded-view-animation', 'autonomous-cleaning-robot-animation', 'surgical-operating-table-mechanism-animation']
+related: ['smart-sensor-exploded-view-animation', 'wireless-earbuds-exploded-view-animation', 'autonomous-cleaning-robot-animation']
 ---
 
 **An exploded view animation separates a product into its parts in a clear sequence to reveal internal structure, assembly order, and build quality.**

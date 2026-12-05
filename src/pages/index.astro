@@ -12,6 +12,7 @@ import Icon from '@/components/Icon.astro';
 import PostCard from '@/components/PostCard.astro';
 import { getPosts } from '@/lib/blog';
 import { projects } from '@/data/projects';
+import { gallery } from '@/data/gallery';
 import { services, process, generalFaqs } from '@/data/services';
 import { site } from '@/config/site';
 
@@ -43,6 +44,22 @@ const schema = [
     '@type': 'ItemList',
     name: 'Selected 3D product animation projects',
     itemListElement: projects.map((pr, i) => ({ '@type': 'ListItem', position: i + 1, url: `${origin}/work/${pr.slug}/`, name: pr.title })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: 'Renders from the studio — 3D product visualization',
+    url: `${origin}/#renders`,
+    creator: { '@id': `${origin}/#person` },
+    associatedMedia: gallery.map((g) => ({
+      '@type': 'ImageObject',
+      contentUrl: `${origin}/media/gallery/${g.slug}.webp`,
+      thumbnailUrl: `${origin}/media/gallery/${g.slug}-card.webp`,
+      caption: g.alt,
+      creator: { '@id': `${origin}/#person` },
+      copyrightNotice: `© ${site.brand}`,
+      ...(g.project ? { isPartOf: { '@type': 'CreativeWork', url: `${origin}/work/${g.project}/` } } : {}),
+    })),
   },
   {
     '@context': 'https://schema.org',

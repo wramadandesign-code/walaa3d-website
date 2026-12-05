@@ -21,6 +21,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     ...aiAgents.flatMap((a) => [`User-agent: ${a}`, 'Allow: /', 'Disallow: /thank-you/', '']),
     `Sitemap: ${abs(site!, '/sitemap-index.xml')}`,
+    `Sitemap: ${abs(site!, '/sitemap-media.xml')}`,
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

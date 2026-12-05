@@ -27,7 +27,6 @@ const items = gallery.map((s) => ({
   title: projectTitle(s.project),
   project: s.project ? `/work/${s.project}/` : '',
 }));
-const copies = [0, 1, 2]; // 1 = the real set; 0 and 2 are clones for the loop
 ---
 
 <section id={id} class="filmstrip relative mx-3 mt-16 overflow-hidden rounded-[2rem] bg-night py-20 text-canvas sm:mx-5 sm:mt-24 sm:rounded-[2.5rem] sm:py-28" aria-labelledby={`${id}-title`}>
@@ -55,13 +54,13 @@ const copies = [0, 1, 2]; // 1 = the real set; 0 and 2 are clones for the loop
       aria-label={`${title} — ${n} renders. Use left and right arrow keys to browse.`}
       data-cursor="Drag"
     >
-      {copies.map((c) => gallery.map((s, i) => (
-        <li class="strip-card" style="--f:0" aria-hidden={c !== 1 ? 'true' : undefined} data-clone={c !== 1 ? '' : undefined}>
-          <button type="button" data-strip-open={i} data-cursor="View" tabindex={c !== 1 ? -1 : undefined} aria-label={`Enlarge: ${s.alt}`}>
-            <img src={`/media/gallery/${s.slug}-card.webp`} alt={c !== 1 ? '' : s.alt} width="420" height="560" loading={c === 1 && i < 4 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+      {gallery.map((s, i) => (
+        <li class="strip-card" style="--f:0">
+          <button type="button" data-strip-open={i} data-cursor="View" aria-label={`Enlarge: ${s.alt}`}>
+            <img src={`/media/gallery/${s.slug}-card.webp`} alt={s.alt} width="420" height="560" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
           </button>
         </li>
-      )))}
+      ))}
     </ul>
   </div>
 
@@ -97,6 +96,19 @@ const copies = [0, 1, 2]; // 1 = the real set; 0 and 2 are clones for the loop
     const strip = document.querySelector('[data-strip]');
     if (!strip) return;
     const section = strip.closest('section');
+    // Loop: clone the real set before and after it (decorative, hidden from assistive tech and
+    // search engines, which only see the single real set in the HTML).
+    const real = [...strip.querySelectorAll('.strip-card')];
+    const cloneSet = () => real.map((li) => {
+      const c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.dataset.clone = '';
+      c.querySelector('button').tabIndex = -1;
+      const im = c.querySelector('img'); im.alt = ''; im.loading = 'lazy';
+      return c;
+    });
+    strip.prepend(...cloneSet());
+    strip.append(...cloneSet());
     const cards = [...strip.querySelectorAll('.strip-card')];
     const n = items.length; // real items; cards.length === 3n
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -267,8 +279,7 @@ const copies = [0, 1, 2]; // 1 = the real set; 0 and 2 are clones for the loop
   .strip-progress { position: relative; height: 2px; background: rgb(246 246 244 / 0.12); border-radius: 2px; overflow: hidden; }
   .strip-progress span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--color-gold); transition: width 0.5s var(--ease-out-expo); }
 
-  /* No JS: only the real set, no fades */
-  :global(html.no-js) .strip-card[data-clone] { display: none; }
+  /* No JS: no fades or controls */
   :global(html.no-js) .strip-wrap::before, :global(html.no-js) .strip-wrap::after, :global(html.no-js) .strip-controls { display: none; }
 
   @media (prefers-reduced-motion: reduce) {

@@ -8,6 +8,9 @@ import Faq from '@/components/Faq.astro';
 import Icon from '@/components/Icon.astro';
 import { services, process, type Service } from '@/data/services';
 import { projects } from '@/data/projects';
+import { pricingTabs } from '@/data/pricing';
+import { getPosts } from '@/lib/blog';
+import PostCard from '@/components/PostCard.astro';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
@@ -16,9 +19,35 @@ export function getStaticPaths() {
 interface Props { service: Service }
 const { service } = Astro.props;
 const origin = originOf(Astro.site!);
+/** lower-case a title for mid-sentence use, keeping acronyms like 3D / CAD */
+const lower = (t: string) => t.split(' ').map((w) => (/^[0-9A-Z/]+$/.test(w) ? w : w.toLowerCase())).join(' ');
 
 // Related work: projects for this service first, then fill with others.
 const related = [...projects.filter((p) => p.service === service.key), ...projects.filter((p) => p.service !== service.key)].slice(0, 3);
+// Pricing FAQ generated from pricing.ts (never goes stale) — targets "<service> cost / price" searches.
+const tab = pricingTabs.find((t) => t.serviceSlug === service.slug);
+const money = (v: number | string) => (typeof v === 'number' ? `$${v.toLocaleString('en-US')}` : v.toLowerCase());
+const faqs = tab
+  ? [
+      ...service.faqs,
+      {
+        q: `How much does ${lower(service.title)} cost?`,
+        a: `Fixed packages: ${tab.packages.map((p) => `${p.name} ${typeof p.price === 'number' ? `from ${money(p.price)}` : `— ${money(p.price)} quote`}`).join(', ')}. Final prices depend on product complexity, CAD availability, length and deadline. See the pricing page or use the instant quote calculator for an estimate in under a minute.`,
+      },
+    ]
+  : service.faqs;
+
+// Guides for this service (blog posts) — topical internal links.
+const guideSlugs = {
+  animation: ['what-is-3d-product-animation', '3d-product-animation-cost', 'exploded-view-animation', 'product-launch-video-guide'],
+  visualization: ['what-is-3d-product-animation', '3d-animation-vs-live-action-product-video', 'prepare-cad-files-for-product-animation'],
+  design: ['prepare-cad-files-for-product-animation', 'mechanism-animation-technical-products', '3d-product-animation-cost'],
+}[service.key];
+const allPosts = await getPosts();
+const guides = guideSlugs.map((s) => allPosts.find((p) => p.id === s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+// Share image: a poster from the most representative project for this service.
+const ogPoster = { animation: 'cleaning-robot', visualization: 'water-heater', design: 'handheld-device' }[service.key as 'animation' | 'visualization' | 'design'] ?? 'cleaning-robot';
 const others = services.filter((s) => s.slug !== service.slug);
 
 const schema = [
@@ -40,12 +69,12 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: service.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
 ---
 
-<BaseLayout title={service.seoTitle} description={service.seoDescription} breadcrumbs={[{ name: 'Services', href: '/services/' }, { name: service.title, href: `/services/${service.slug}/` }]} schema={schema}>
+<BaseLayout title={service.seoTitle} description={service.seoDescription} image={`/media/posters/${ogPoster}.jpg`} breadcrumbs={[{ name: 'Services', href: '/services/' }, { name: service.title, href: `/services/${service.slug}/` }]} schema={schema}>
   <section class="container-x pt-32 sm:pt-40">
     <nav aria-label="Breadcrumb" class="text-sm text-ink-soft" data-reveal>
       <a href="/services/" class="link-underline">Services</a> <span class="mx-2 text-ink-faint">/</span> <span>{service.title}</span>
@@ -109,7 +138,19 @@ const schema = [
     </ol>
   </section>
 
-  <Faq items={service.faqs} title={`${service.title} FAQ`} />
+  {guides.length > 0 && (
+    <section class="container-x pt-20 sm:pt-28" aria-labelledby="guides-title">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeader eyebrow="Guides" title={`Learn more about ${lower(service.title)}`} id="guides-title" />
+        <a href="/blog/" class="btn btn-ghost">All guides <Icon name="arrow" class="arrow size-4" /></a>
+      </div>
+      <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {guides.slice(0, 3).map((p) => <PostCard post={p} headingLevel="h3" />)}
+      </div>
+    </section>
+  )}
+
+  <Faq items={faqs} title={`${service.title} FAQ`} />
 
   <section class="container-x" aria-labelledby="other-title">
     <h2 id="other-title" class="eyebrow">Other services</h2>

@@ -125,7 +125,10 @@ For every video `name` the site expects:
 
 - One `<h1>` per page; titles ≤ 60 chars via `title` prop (template adds "| Walaa 3D Animation"), descriptions 140–160 chars.
 - Keyword-rich slugs (`/work/…-animation/`, `/services/3d-product-animation/`). Target terms: 3D product animation, product visualization, product commercial, exploded view animation, mechanism animation, product launch video, 3D rendering.
-- Every video has a poster, `aria-label`, and VideoObject JSON-LD on its project page. Keep `uploadDate` accurate.
+- Every video has a poster, `aria-label`, and VideoObject JSON-LD on its project page. Set `uploadDate` on new projects in projects.ts (date first published on the site; default 2026-09-28).
+- **Media sitemap** `/sitemap-media.xml` (src/pages/sitemap-media.xml.ts) lists every project video (Google video extension) and every gallery render (image extension); built from projects.ts + gallery.ts, listed in robots.txt. Submit it in Google Search Console next to sitemap-index.xml.
+- Homepage has `ImageGallery` JSON-LD for the renders. The filmstrip's loop copies are created by JS (HTML contains each render once, with alt text) — keep it that way.
+- Project pages: "Related projects" (same kind of animation first) + a link to the matching blog guide, service and pricing. Service pages: auto-generated "How much does … cost?" FAQ from pricing.ts + a Guides section. Internal linking between work ↔ services ↔ blog ↔ pricing is deliberate — keep it when adding pages.
 - `PUBLIC_SITE_URL` (default https://walaa3d.studio, also set in the deploy workflow) drives `site` + `base`, canonical/OG/JSON-LD and the sitemap.
 
 ## Open TODOs (need input from Walaa)
