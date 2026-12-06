@@ -5,7 +5,7 @@ import VideoLoop from '@/components/VideoLoop.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
-import { projects, type Project } from '@/data/projects';
+import { projects, designCredit, fullType, type Project } from '@/data/projects';
 import { getService } from '@/data/services';
 import { getPosts } from '@/lib/blog';
 
@@ -23,6 +23,9 @@ const origin = originOf(Astro.site!);
 const lower = (t: string) => t.split(' ').map((w) => (/^[0-9A-Z/]+$/.test(w) ? w : w.toLowerCase())).join(' ');
 const serviceSlug = { animation: '3d-product-animation', visualization: 'product-visualization', design: 'product-industrial-design' }[project.service];
 const service = getService(serviceSlug)!;
+// Projects where the studio also designed the product list Product & Industrial Design first.
+const credit = designCredit(project);
+const services = credit ? [getService('product-industrial-design')!, service] : [service];
 const main = project.media[0];
 
 // Related work: same kind of animation first (exploded / mechanism), then same service, then the rest.
@@ -62,7 +65,7 @@ const schema = project.media.map((m) => ({
   inLanguage: 'en',
   isFamilyFriendly: true,
   genre: project.type,
-  keywords: [project.type, ...project.deliverables, ...project.industry.split(' · '), '3D product animation'].join(', '),
+  keywords: [project.type, ...project.deliverables, ...(credit ? [credit.toLowerCase(), 'product design'] : []), ...project.industry.split(' · '), '3D product animation'].join(', '),
 }));
 ---
 
@@ -83,7 +86,7 @@ const schema = project.media.map((m) => ({
       </nav>
       <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-8">
-          <p class="eyebrow" data-reveal>{project.number} — {project.type}</p>
+          <p class="eyebrow" data-reveal>{project.number} — {fullType(project)}</p>
           <h1 class="mt-5 font-display text-[clamp(2.75rem,7vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.03em]" data-reveal>{project.title}</h1>
         </div>
         <p class="prose-body lg:col-span-4" data-reveal>{project.summary}</p>
@@ -105,7 +108,7 @@ const schema = project.media.map((m) => ({
 
     <section class="container-x grid gap-12 py-20 sm:py-28 lg:grid-cols-12" aria-label="Project details">
       <dl class="grid h-fit grid-cols-2 gap-6 rounded-[1.5rem] bg-surface p-7 ring-1 ring-line lg:col-span-4 lg:grid-cols-1" data-reveal>
-        <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">Service</dt><dd class="mt-1.5"><a href={`/services/${service.slug}/`} class="link-underline font-medium">{service.title}</a></dd></div>
+        <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">{services.length > 1 ? 'Services' : 'Service'}</dt><dd class="mt-1.5 flex flex-col gap-1">{services.map((s) => <a href={`/services/${s.slug}/`} class="link-underline w-fit font-medium">{s.title}</a>)}</dd></div>
         <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">Industry</dt><dd class="mt-1.5 font-medium">{project.industry}</dd></div>
         <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">Formats</dt><dd class="mt-1.5 font-medium">{project.formats.join(' · ')}</dd></div>
         <div class="col-span-2 lg:col-span-1">

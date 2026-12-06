@@ -7,7 +7,7 @@ import CtaBand from '@/components/CtaBand.astro';
 import Faq from '@/components/Faq.astro';
 import Icon from '@/components/Icon.astro';
 import { services, process, type Service } from '@/data/services';
-import { projects } from '@/data/projects';
+import { projects, designCredit } from '@/data/projects';
 import { pricingTabs } from '@/data/pricing';
 import { getPosts } from '@/lib/blog';
 import PostCard from '@/components/PostCard.astro';
@@ -23,7 +23,8 @@ const origin = originOf(Astro.site!);
 const lower = (t: string) => t.split(' ').map((w) => (/^[0-9A-Z/]+$/.test(w) ? w : w.toLowerCase())).join(' ');
 
 // Related work: projects for this service first, then fill with others.
-const related = [...projects.filter((p) => p.service === service.key), ...projects.filter((p) => p.service !== service.key)].slice(0, 3);
+const fits = (p: (typeof projects)[number]) => p.service === service.key || (service.key === 'design' && !!designCredit(p));
+const related = [...projects.filter(fits), ...projects.filter((p) => !fits(p))].slice(0, 3);
 // Pricing FAQ generated from pricing.ts (never goes stale) — targets "<service> cost / price" searches.
 const tab = pricingTabs.find((t) => t.serviceSlug === service.slug);
 const money = (v: number | string) => (typeof v === 'number' ? `$${v.toLocaleString('en-US')}` : v.toLowerCase());

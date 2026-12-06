@@ -2,7 +2,7 @@
 // so AI assistants get an accurate, always-current description of the studio.
 import { site } from '@/config/site';
 import { services, process, generalFaqs } from '@/data/services';
-import { projects } from '@/data/projects';
+import { projects, fullType } from '@/data/projects';
 import { getPosts } from '@/lib/blog';
 import { pricingTabs, addOns } from '@/data/pricing';
 
@@ -32,7 +32,7 @@ export async function buildLlms(origin: string, full: boolean) {
 
   out.push('## Portfolio', '');
   out.push(`- [All work](${u('/work/')}): selected 3D product animation projects`);
-  for (const p of projects) out.push(`- [${p.title} — ${p.type}](${u(`/work/${p.slug}/`)}): ${p.summary}`);
+  for (const p of projects) out.push(`- [${p.title} — ${fullType(p)}](${u(`/work/${p.slug}/`)}): ${p.summary}`);
   out.push('');
 
   if (posts.length) {
@@ -83,7 +83,7 @@ export async function buildLlms(origin: string, full: boolean) {
 
   out.push('# Projects', '');
   for (const p of projects) {
-    out.push(`## ${p.title} — ${p.type}`, '', `URL: ${u(`/work/${p.slug}/`)}`, `Industry: ${p.industry}`, `Deliverables: ${p.deliverables.join(', ')}`, `Formats: ${p.formats.join(', ')}`, '');
+    out.push(`## ${p.title} — ${fullType(p)}`, '', `URL: ${u(`/work/${p.slug}/`)}`, `Industry: ${p.industry}`, `Deliverables: ${p.deliverables.join(', ')}`, `Formats: ${p.formats.join(', ')}`, '');
     out.push(`Challenge: ${p.challenge}`, '', `Approach: ${p.approach}`, '', `Result: ${p.result}`, '');
   }
 

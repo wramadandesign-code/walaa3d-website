@@ -33,7 +33,17 @@ export interface Project {
   media: ProjectMedia[];
   /** date the videos were first published on the site (VideoObject uploadDate / video sitemap) */
   uploadDate?: string;
+  /** the studio also did the industrial design of the product (not only the animation) */
+  industrialDesign?: boolean;
+  /** the studio also did the mechanical design of the product (not only the visuals) */
+  mechanicalDesign?: boolean;
 }
+
+/** "Industrial design" / "Mechanical design" when the studio also designed the product, else null */
+export const designCredit = (p: Project) => (p.industrialDesign ? 'Industrial design' : p.mechanicalDesign ? 'Mechanical design' : null);
+const titleCase = (t: string) => t.split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+/** project type with the design credit, e.g. "Mechanical Design + Product Visualization" */
+export const fullType = (p: Project) => { const c = designCredit(p); return c ? `${titleCase(c)} + ${p.type}` : p.type; };
 
 export const projects: Project[] = [
   {
@@ -43,6 +53,7 @@ export const projects: Project[] = [
     type: 'Product Commercial',
     industry: 'Robotics · Commercial Cleaning',
     service: 'animation',
+    industrialDesign: true,
     summary:
       'A cinematic launch film for a commercial floor-cleaning robot — spotlight reveals, X-ray internals and navigation graphics.',
     seoTitle: 'Cleaning Robot — 3D Product Commercial',
@@ -51,10 +62,10 @@ export const projects: Project[] = [
     challenge:
       'A cleaning robot is a technical product sold to facility managers — it has to look premium, but it also has to explain how it works: brushes, sensors, navigation and autonomy.',
     approach:
-      'We built the story in three beats: a moody spotlight reveal to establish the product as a hero object, macro shots of brushes and sensors to prove quality, and a transparent X-ray pass plus animated path graphics to explain autonomous navigation.',
+      'We designed the product itself (its form, proportions, surfaces and light details) as well as the film, so the animation was built directly from our own design model. We built the story in three beats: a moody spotlight reveal to establish the product as a hero object, macro shots of brushes and sensors to prove quality, and a transparent X-ray pass plus animated path graphics to explain autonomous navigation.',
     result:
       'A wide 21:9 cinematic master for website and presentations, plus a vertical 9:16 cut for social media — all from the same 3D scene.',
-    deliverables: ['Product reveal', 'X-ray / internal view', 'Feature animation', 'Social-media cut'],
+    deliverables: ['Industrial design', 'Product reveal', 'X-ray / internal view', 'Feature animation', 'Social-media cut'],
     formats: ['21:9 cinematic', '9:16 vertical'],
     media: [
       { name: 'cleaning-robot', aspect: 'cinema', width: 1920, height: 836, duration: 'PT15S', label: 'Cinematic master · 21:9' },
@@ -68,6 +79,7 @@ export const projects: Project[] = [
     type: 'Product Reveal',
     industry: 'Robotics · Hospitality',
     service: 'animation',
+    industrialDesign: true,
     summary:
       'A friendly product reveal for a restaurant delivery robot — animated face display, UI screens and ambient light details.',
     seoTitle: 'Service Robot — 3D Product Reveal',
@@ -76,10 +88,10 @@ export const projects: Project[] = [
     challenge:
       'Service robots work next to guests, so the brand needed to feel approachable and trustworthy — not cold or industrial.',
     approach:
-      'Close-ups of the light lines and glossy shell set a premium tone, then the face display comes alive with a smile and switches into the ordering interface. A slow pull-back reveals the full robot and its tray system.',
+      'We designed the product itself (its form, proportions, surfaces and light-line details) as well as the film, so the animation was built directly from our own design model. Close-ups of the light lines and glossy shell set a premium tone, then the face display comes alive with a smile and switches into the ordering interface. A slow pull-back reveals the full robot and its tray system.',
     result:
       'A 15-second vertical film designed for social media and trade-show screens, showing both personality and function.',
-    deliverables: ['Product reveal', 'Screen / UI animation', 'Detail close-ups'],
+    deliverables: ['Industrial design', 'Product reveal', 'Screen / UI animation', 'Detail close-ups'],
     formats: ['9:16 vertical'],
     media: [{ name: 'service-robot', aspect: 'portrait', width: 1080, height: 1920, duration: 'PT15S' }],
   },
@@ -90,6 +102,7 @@ export const projects: Project[] = [
     type: 'Exploded View Animation',
     industry: 'Consumer Electronics · Health Tech',
     service: 'animation',
+    industrialDesign: true,
     summary:
       'An exploded-view animation that opens a compact smart device layer by layer — shell, flex circuit, PCB and display.',
     seoTitle: 'Smart Sensor — Exploded View Animation',
@@ -98,10 +111,10 @@ export const projects: Project[] = [
     challenge:
       'The value of this device is hidden inside it. Photos can only show a smooth shell; buyers needed to see the engineering.',
     approach:
-      'Starting on a macro texture shot, the device separates into its components in a clean, controlled exploded view, with warm light tracing the circuitry. It then reassembles and the display switches on to show a real-time reading.',
+      'We designed the product itself (its form, proportions and surfaces) as well as the film, so the animation was built directly from our own design model. Starting on a macro texture shot, the device separates into its components in a clean, controlled exploded view, with warm light tracing the circuitry. It then reassembles and the display switches on to show a real-time reading.',
     result:
       'A clear, satisfying explainer that communicates build quality and technology in 15 seconds — ideal for launch campaigns and crowdfunding pages.',
-    deliverables: ['Exploded view', 'Material close-ups', 'Display UI animation'],
+    deliverables: ['Industrial design', 'Exploded view', 'Material close-ups', 'Display UI animation'],
     formats: ['9:16 vertical'],
     media: [{ name: 'handheld-device', aspect: 'portrait', width: 1080, height: 1920, duration: 'PT15S' }],
   },
@@ -112,6 +125,7 @@ export const projects: Project[] = [
     type: 'Product Commercial',
     industry: 'Robotics · Retail',
     service: 'animation',
+    industrialDesign: true,
     summary:
       'A clean, bright commercial for an in-store assistant robot, highlighting its sculpted form and interactive touchscreen.',
     seoTitle: 'Retail Robot — 3D Product Commercial',
@@ -120,10 +134,10 @@ export const projects: Project[] = [
     challenge:
       'The robot had to feel modern and welcoming for shoppers, and the software experience needed to be shown alongside the hardware.',
     approach:
-      'A bright studio set and soft shadows keep the focus on the sculpted shell. Camera moves follow the curves of the body, then the screen animates into its greeting and menu.',
+      'We designed the product itself (its sculpted form, proportions, surfaces and light details) as well as the film, so the animation was built directly from our own design model. A bright studio set and soft shadows keep the focus on the sculpted shell. Camera moves follow the curves of the body, then the screen animates into its greeting and menu.',
     result:
       'A premium vertical film for the product launch and social channels, reusable for retail presentations.',
-    deliverables: ['Product commercial', 'UI screen animation', 'Studio renders'],
+    deliverables: ['Industrial design', 'Product commercial', 'UI screen animation', 'Studio renders'],
     formats: ['9:16 vertical'],
     media: [{ name: 'reception-robot', aspect: 'portrait', width: 1080, height: 1920, duration: 'PT15S' }],
   },
@@ -156,6 +170,7 @@ export const projects: Project[] = [
     type: 'Product Visualization',
     industry: 'Home Appliances',
     service: 'visualization',
+    mechanicalDesign: true,
     summary:
       'Photoreal visualization of a home water heater — control dial, temperature gauge and premium finish in motion.',
     seoTitle: 'Water Heater — 3D Product Visualization',
@@ -164,10 +179,10 @@ export const projects: Project[] = [
     challenge:
       'Water heaters look alike on a shop shelf. The brand wanted to show the design details and quality finish that set this model apart.',
     approach:
-      'Slow, close camera moves across the enamel finish, chrome trim and control interface, with the dial and gauge animated to show how simply the product is used.',
+      'We also did the mechanical design of the product, so the visualization was built directly from our own engineering model. Slow, close camera moves across the enamel finish, chrome trim and control interface, with the dial and gauge animated to show how simply the product is used.',
     result:
       'A 40-second product film plus hero stills for e-commerce listings and retail screens.',
-    deliverables: ['Product film', 'Hero renders', 'Feature close-ups'],
+    deliverables: ['Mechanical design', 'Product film', 'Hero renders', 'Feature close-ups'],
     formats: ['16:9 landscape'],
     media: [{ name: 'water-heater', aspect: 'landscape', width: 1920, height: 1080, duration: 'PT40S' }],
   },
@@ -178,6 +193,7 @@ export const projects: Project[] = [
     type: 'Cinematic Product Reveal',
     industry: 'Robotics · Hotels & Hospitality',
     service: 'animation',
+    industrialDesign: true,
     summary:
       'A cinematic reveal for an autonomous hotel delivery robot — fog and light-beam reveal, a room-number display, fingerprint-secured drawers and a friendly face.',
     seoTitle: 'Delivery Robot — 3D Product Reveal',
@@ -186,10 +202,10 @@ export const projects: Project[] = [
     challenge:
       'A delivery robot walks the same corridors as hotel guests. It had to look premium enough for luxury hotels while making its job — secure, room-to-room delivery — instantly clear.',
     approach:
-      'The film opens in darkness, with fog and a single light beam sculpting the silhouette and its light strip. It then moves close: the display shows the destination room, the camera glides over fingerprint-secured drawers, and the face animates into a smile before a full reveal of the robot and a closing brand card.',
+      'We designed the product itself (its form, proportions, surfaces and light details) as well as the film, so the animation was built directly from our own design model. The film opens in darkness, with fog and a single light beam sculpting the silhouette and its light strip. It then moves close: the display shows the destination room, the camera glides over fingerprint-secured drawers, and the face animates into a smile before a full reveal of the robot and a closing brand card.',
     result:
       'A 20-second vertical film built for launch campaigns, social media and hotel sales presentations — premium in tone, and clear about what the robot does.',
-    deliverables: ['Cinematic product reveal', 'Screen / UI animation', 'Feature close-ups'],
+    deliverables: ['Industrial design', 'Cinematic product reveal', 'Screen / UI animation', 'Feature close-ups'],
     formats: ['9:16 vertical'],
     media: [{ name: 'hotel-delivery-robot', aspect: 'portrait', width: 720, height: 1280, duration: 'PT20S' }],
   },
