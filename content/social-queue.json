@@ -1,0 +1,718 @@
+{
+  "_readme": "Social posting queue for Instagram, TikTok and YouTube Shorts. One entry per posting day (Mon/Wed/Sat, Africa/Cairo). Media lives in public/media/social/. The scheduled task posts the entry whose date is today.",
+  "posts": [
+    {
+      "date": "2026-12-07",
+      "name": "hotel-delivery-robot",
+      "video_url": "https://walaa3d.studio/media/social/hotel-delivery-robot-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/hotel-delivery-robot-9x16.jpg",
+      "fallback_video_url": "https://walaa3d.studio/media/video/hotel-delivery-robot.mp4",
+      "hook": "This robot delivered its first room service before it was ever built. 🤖",
+      "body": "A hotel room-delivery robot, revealed in full 3D: smooth lid opening, light cues and the friendly face guests see at the door. Every part animated straight from the design data, so the launch content was ready before the first prototype.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#Robotics",
+        "#HospitalityTech",
+        "#ProductReveal",
+        "#IndustrialDesign",
+        "#ServiceRobot",
+        "#ProductLaunch",
+        "#3DRendering"
+      ],
+      "youtube_title": "Hotel Delivery Robot – 3D Product Reveal #Shorts",
+      "youtube_tags": [
+        "robot animation",
+        "3d product reveal",
+        "hotel robot",
+        "product animation",
+        "cgi commercial"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "name": "jewelry-diamond-ring",
+      "video_url": "https://walaa3d.studio/media/social/jewelry-diamond-ring-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/jewelry-diamond-ring-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Light, gold and a hundred tiny diamonds. 💍",
+      "body": "A cinematic 3D animation of a diamond cluster ring: macro close-ups, slow camera moves and sparkle that real cameras struggle to capture. Perfect for launches, e-commerce and social campaigns, with no photo studio needed.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#JewelryAnimation",
+        "#3DJewelry",
+        "#JewelryDesign",
+        "#DiamondRing",
+        "#LuxuryBrand",
+        "#JewelryMarketing",
+        "#GoldJewelry"
+      ],
+      "youtube_title": "Diamond Ring – Cinematic 3D Jewelry Animation #Shorts",
+      "youtube_tags": [
+        "jewelry animation",
+        "3d jewelry",
+        "diamond ring render",
+        "luxury product video",
+        "cgi jewelry"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "name": "why-visualization-sells",
+      "video_url": "https://walaa3d.studio/media/social/why-visualization-sells-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/why-visualization-sells-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "People buy what they can see. 👀",
+      "body": "A great product only sells when people understand it. Photoreal 3D visualization shows your product clearly, from every angle and in perfect light, often before a single unit exists. That means earlier marketing, faster launches and no waiting for prototypes.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#ProductMarketing",
+        "#ProductLaunch",
+        "#Marketing",
+        "#Ecommerce",
+        "#IndustrialDesign",
+        "#BrandDesign",
+        "#3DRendering"
+      ],
+      "youtube_title": "Why Product Visualization Sells #Shorts",
+      "youtube_tags": [
+        "product visualization",
+        "why 3d rendering",
+        "product marketing",
+        "3d product animation",
+        "launch marketing"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "name": "smartwatch-exploded-view",
+      "video_url": "https://walaa3d.studio/media/social/smartwatch-exploded-view-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/smartwatch-exploded-view-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "What's really inside a smartwatch? ⌚",
+      "body": "An exploded-view animation of a smartwatch concept: glass, display, sensors, battery and charging coil, separating layer by layer and snapping back together. Exploded views turn complex engineering into a story anyone can follow.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#ExplodedView",
+        "#Smartwatch",
+        "#Wearables",
+        "#TechDesign",
+        "#IndustrialDesign",
+        "#ConsumerElectronics",
+        "#ProductEngineering"
+      ],
+      "youtube_title": "Smartwatch Exploded View – 3D Product Animation #Shorts",
+      "youtube_tags": [
+        "exploded view animation",
+        "smartwatch 3d",
+        "product animation",
+        "tech animation",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "name": "price-no-deposit",
+      "video_url": "https://walaa3d.studio/media/social/price-no-deposit-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/price-no-deposit-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "No deposit. No upfront payment. Seriously. 🤝",
+      "body": "Starting a 3D project shouldn't feel like a gamble. Send your brief and files, get a fixed quote within 24–48 hours, and pay only when you're happy with the final result. The price you approve is the price you pay.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#NoDeposit",
+        "#PayWhenHappy",
+        "#ProductMarketing",
+        "#ProductLaunch",
+        "#IndustrialDesign",
+        "#SmallBusiness",
+        "#3DRendering"
+      ],
+      "youtube_title": "No Deposit 3D Product Animation – Pay When Happy #Shorts",
+      "youtube_tags": [
+        "3d animation pricing",
+        "no deposit",
+        "product animation cost",
+        "3d product video",
+        "freelance 3d animator"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "name": "service-robot",
+      "video_url": "https://walaa3d.studio/media/social/service-robot-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/service-robot-9x16.jpg",
+      "fallback_video_url": "https://walaa3d.studio/media/video/service-robot.mp4",
+      "hook": "Meet the robot before the factory does. ✨",
+      "body": "A hospitality service robot brought to life in 3D: glowing light strips, smooth surfaces and a premium studio look. Product animation lets you pitch, pre-sell and launch while the hardware is still in development.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#Robotics",
+        "#ServiceRobot",
+        "#ProductLaunch",
+        "#IndustrialDesign",
+        "#Hospitality",
+        "#TechStartup",
+        "#3DRendering"
+      ],
+      "youtube_title": "Service Robot – 3D Product Animation #Shorts",
+      "youtube_tags": [
+        "robot animation",
+        "service robot",
+        "3d product animation",
+        "product commercial",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "name": "jewelry-gold-bracelet",
+      "video_url": "https://walaa3d.studio/media/social/jewelry-gold-bracelet-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/jewelry-gold-bracelet-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Every link, every curve, in pure gold. ✨",
+      "body": "A 3D animation of an ornate gold bracelet: filigree detail, warm reflections and a slow cinematic reveal. 3D lets jewelry brands show pieces in perfect light, from angles a camera can't reach.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#JewelryAnimation",
+        "#GoldBracelet",
+        "#3DJewelry",
+        "#JewelryDesign",
+        "#LuxuryJewelry",
+        "#GoldJewelry",
+        "#JewelryMarketing"
+      ],
+      "youtube_title": "Gold Bracelet – 3D Jewelry Animation #Shorts",
+      "youtube_tags": [
+        "jewelry animation",
+        "gold bracelet 3d",
+        "luxury product video",
+        "3d jewelry render",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "name": "why-3d-vs-photoshoot",
+      "video_url": "https://walaa3d.studio/media/social/why-3d-vs-photoshoot-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/why-3d-vs-photoshoot-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Why 3D beats a traditional photoshoot. 📷",
+      "body": "No studio rental, no shipping samples, no reshoots. With a 3D model you can change the colour, material, angle or background at any time, and create e-commerce shots, lifestyle scenes and animations from the same file.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#ProductPhotography",
+        "#3DRendering",
+        "#Ecommerce",
+        "#ContentCreation",
+        "#ProductMarketing",
+        "#VirtualPhotography",
+        "#JewelryMarketing"
+      ],
+      "youtube_title": "3D Rendering vs Product Photoshoot #Shorts",
+      "youtube_tags": [
+        "3d vs photography",
+        "product photography alternative",
+        "cgi product images",
+        "ecommerce renders",
+        "3d rendering"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "name": "earbuds-exploded-view",
+      "video_url": "https://walaa3d.studio/media/social/earbuds-exploded-view-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/earbuds-exploded-view-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Tiny product. Hundreds of details. 🎧",
+      "body": "A personal concept: wireless earbuds and their charging case, exploded into every component and reassembled. Drivers, batteries, circuit boards and magnets, all in one clear shot. This is how you explain the engineering in seconds.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#ExplodedView",
+        "#Earbuds",
+        "#ConsumerElectronics",
+        "#TechDesign",
+        "#IndustrialDesign",
+        "#ProductEngineering",
+        "#Audio"
+      ],
+      "youtube_title": "Wireless Earbuds Exploded View – 3D Concept Animation #Shorts",
+      "youtube_tags": [
+        "exploded view",
+        "earbuds 3d animation",
+        "product animation",
+        "tech animation",
+        "concept design"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "name": "price-animation-packages",
+      "video_url": "https://walaa3d.studio/media/social/price-animation-packages-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/price-animation-packages-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "How much does 3D product animation cost? 🎬",
+      "body": "Clear starting prices: Product Reveal (up to 15 s) from $900. Feature Animation with exploded views (up to 30 s) from $1,800. Cinematic Commercial (up to 60 s) from $3,500. No deposit and no upfront payment: you pay only when you're happy. Full details on the pricing page.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#AnimationPricing",
+        "#ProductVideo",
+        "#ProductCommercial",
+        "#ExplodedView",
+        "#ProductLaunch",
+        "#VideoMarketing",
+        "#3DRendering"
+      ],
+      "youtube_title": "3D Product Animation Prices – From $900 #Shorts",
+      "youtube_tags": [
+        "3d product animation cost",
+        "animation pricing",
+        "product video price",
+        "product commercial",
+        "exploded view"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "name": "operating-table",
+      "video_url": "https://walaa3d.studio/media/social/operating-table-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/operating-table-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Showing how a machine moves, without moving the machine. 🏥",
+      "body": "A mechanism animation of a surgical operating table: tilting, lifting and adjusting through its full range of motion. For medical devices that are heavy, costly or hard to film, 3D shows every function clearly and accurately.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#MedicalDevice",
+        "#MechanismAnimation",
+        "#MedTech",
+        "#IndustrialDesign",
+        "#ProductEngineering",
+        "#HealthcareDesign",
+        "#3DRendering"
+      ],
+      "youtube_title": "Surgical Operating Table – Mechanism Animation #Shorts",
+      "youtube_tags": [
+        "mechanism animation",
+        "medical device animation",
+        "3d product animation",
+        "medtech",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "name": "jewelry-halo-ring-sparkle",
+      "video_url": "https://walaa3d.studio/media/social/jewelry-halo-ring-sparkle-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/jewelry-halo-ring-sparkle-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Made to sparkle. Rendered to perfection. 💎",
+      "body": "A halo engagement ring animated in 3D: a center stone surrounded by pavé diamonds, catching light on a dark stage. Ideal for product pages, ads and launch reels.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#JewelryAnimation",
+        "#HaloRing",
+        "#EngagementRing",
+        "#3DJewelry",
+        "#DiamondRing",
+        "#LuxuryBrand",
+        "#JewelryDesign"
+      ],
+      "youtube_title": "Halo Diamond Ring – 3D Jewelry Animation #Shorts",
+      "youtube_tags": [
+        "jewelry animation",
+        "halo ring 3d",
+        "engagement ring render",
+        "luxury product video",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "name": "why-explain-complex-products",
+      "video_url": "https://walaa3d.studio/media/social/why-explain-complex-products-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/why-explain-complex-products-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Your best features might be the ones nobody sees. 🔩",
+      "body": "Motors, sensors, mechanisms and clever engineering usually hide inside the housing. 3D animation opens the product up with exploded views, X-ray looks and mechanism animations, so buyers and investors understand how it works in seconds.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#ExplodedView",
+        "#MechanismAnimation",
+        "#ProductEngineering",
+        "#TechAnimation",
+        "#IndustrialDesign",
+        "#Engineering",
+        "#B2BMarketing"
+      ],
+      "youtube_title": "How 3D Animation Explains Complex Products #Shorts",
+      "youtube_tags": [
+        "explainer animation",
+        "exploded view",
+        "mechanism animation",
+        "technical animation",
+        "b2b marketing"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "name": "handheld-device",
+      "video_url": "https://walaa3d.studio/media/social/handheld-device-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/handheld-device-9x16.jpg",
+      "fallback_video_url": "https://walaa3d.studio/media/video/handheld-device.mp4",
+      "hook": "From CAD file to product film. 📱",
+      "body": "A smart pressure sensor, animated from engineering data: exploded parts, touch interaction and clean studio lighting. With an industrial-design background, I make sure every part looks and works the way it was engineered.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#SmartDevice",
+        "#ExplodedView",
+        "#TechDesign",
+        "#IndustrialDesign",
+        "#IoT",
+        "#Hardware",
+        "#CADtoAnimation"
+      ],
+      "youtube_title": "Smart Sensor – 3D Product Animation #Shorts",
+      "youtube_tags": [
+        "exploded view animation",
+        "smart device 3d",
+        "product animation",
+        "cad to animation",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "name": "price-visualization-packages",
+      "video_url": "https://walaa3d.studio/media/social/price-visualization-packages-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/price-visualization-packages-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Photoreal product renders, with clear prices. 📸",
+      "body": "E-commerce Pack (3 renders) from $250. Marketing Pack (6 renders incl. lifestyle scenes) from $600. Launch Pack (10 renders + 360° spin) from $1,200. No deposit required: pay only when you're happy with the result.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#3DRendering",
+        "#ProductRendering",
+        "#Ecommerce",
+        "#ProductPhotography",
+        "#AmazonSeller",
+        "#ProductMarketing",
+        "#RenderPricing"
+      ],
+      "youtube_title": "Product Rendering Prices – 3D Visualization From $250 #Shorts",
+      "youtube_tags": [
+        "product rendering cost",
+        "3d visualization pricing",
+        "ecommerce renders",
+        "product renders",
+        "360 spin"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "name": "cleaning-robot-vertical",
+      "video_url": "https://walaa3d.studio/media/social/cleaning-robot-vertical-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/cleaning-robot-vertical-9x16.jpg",
+      "fallback_video_url": "https://walaa3d.studio/media/video/cleaning-robot-vertical.mp4",
+      "hook": "See through the machine. 🔍",
+      "body": "An autonomous cleaning robot shown with an X-ray look: internal parts, brushes and navigation explained in one smooth animation. When your product's strength is inside, 3D makes it visible.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#Robotics",
+        "#CleaningRobot",
+        "#SmartHome",
+        "#ProductEngineering",
+        "#IndustrialDesign",
+        "#TechAnimation",
+        "#3DRendering"
+      ],
+      "youtube_title": "Cleaning Robot – X-Ray 3D Product Animation #Shorts",
+      "youtube_tags": [
+        "robot animation",
+        "cleaning robot 3d",
+        "product animation",
+        "technical animation",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "name": "jewelry-pear-ring",
+      "video_url": "https://walaa3d.studio/media/social/jewelry-pear-ring-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/jewelry-pear-ring-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "A pear-cut diamond, a twist of gold. 💍",
+      "body": "A 3D animation of a pear-shaped diamond ring with a flowing gold band. Clean, elegant and ready for any channel, from e-commerce to Reels.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#JewelryAnimation",
+        "#PearRing",
+        "#3DJewelry",
+        "#DiamondRing",
+        "#JewelryDesign",
+        "#GoldJewelry",
+        "#LuxuryBrand"
+      ],
+      "youtube_title": "Pear Diamond Ring – 3D Jewelry Animation #Shorts",
+      "youtube_tags": [
+        "jewelry animation",
+        "pear ring 3d",
+        "diamond ring render",
+        "luxury product video",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "name": "why-presell-before-manufacturing",
+      "video_url": "https://walaa3d.studio/media/social/why-presell-before-manufacturing-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/why-presell-before-manufacturing-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Sell it before you make it. 🚀",
+      "body": "Photoreal 3D visuals let you pitch investors, open pre-orders, run a crowdfunding campaign or test the market while the product is still in development. You get real feedback early, before spending on tooling and production.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#Startup",
+        "#Crowdfunding",
+        "#Kickstarter",
+        "#PreOrder",
+        "#HardwareStartup",
+        "#ProductLaunch",
+        "#Investors"
+      ],
+      "youtube_title": "Pre-Sell Your Product with 3D Visualization #Shorts",
+      "youtube_tags": [
+        "crowdfunding video",
+        "pre-sell product",
+        "hardware startup",
+        "investor pitch",
+        "3d product visualization"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "name": "water-heater",
+      "video_url": "https://walaa3d.studio/media/social/water-heater-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/water-heater-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Even a water heater can look cinematic. 🔥",
+      "body": "Product visualization for an electric water heater: clean surfaces, controls and details presented with premium lighting. Home appliances deserve launch content as polished as any gadget.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#HomeAppliances",
+        "#HomeDesign",
+        "#Appliance",
+        "#IndustrialDesign",
+        "#ProductMarketing",
+        "#3DRendering",
+        "#ProductLaunch"
+      ],
+      "youtube_title": "Electric Water Heater – 3D Product Visualization #Shorts",
+      "youtube_tags": [
+        "product visualization",
+        "appliance 3d animation",
+        "3d rendering",
+        "product commercial",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "name": "price-instant-quote",
+      "video_url": "https://walaa3d.studio/media/social/price-instant-quote-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/price-instant-quote-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "What will your 3D product video cost? Find out in a minute. ⏱️",
+      "body": "Use the free instant quote calculator at walaa3d.studio/quote/: choose your video length, complexity and extras, and see an estimate straight away. Then get a fixed quote within 24–48 hours. No deposit, no upfront payment.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#QuoteCalculator",
+        "#ProductVideo",
+        "#ProductMarketing",
+        "#Startup",
+        "#ProductLaunch",
+        "#NoDeposit",
+        "#3DRendering"
+      ],
+      "youtube_title": "Instant Quote for 3D Product Animation #Shorts",
+      "youtube_tags": [
+        "3d animation quote",
+        "product video cost",
+        "animation price calculator",
+        "3d product animation",
+        "pricing"
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "name": "reception-robot",
+      "video_url": "https://walaa3d.studio/media/social/reception-robot-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/reception-robot-9x16.jpg",
+      "fallback_video_url": "https://walaa3d.studio/media/video/reception-robot.mp4",
+      "hook": "Say hello to retail's new assistant. 👋",
+      "body": "A retail assistant robot commercial in 3D: a friendly screen, sleek form and a premium studio finish. Animation like this works for trade shows, investor decks and launch campaigns.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#Robotics",
+        "#RetailTech",
+        "#ProductCommercial",
+        "#IndustrialDesign",
+        "#ServiceRobot",
+        "#TechStartup",
+        "#3DRendering"
+      ],
+      "youtube_title": "Retail Assistant Robot – 3D Product Commercial #Shorts",
+      "youtube_tags": [
+        "robot animation",
+        "retail robot",
+        "3d product commercial",
+        "product animation",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "name": "jewelry-pearl-necklace",
+      "video_url": "https://walaa3d.studio/media/social/jewelry-pearl-necklace-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/jewelry-pearl-necklace-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Soft light. One perfect pearl. 🤍",
+      "body": "A minimal 3D animation of a pearl pendant on a fine gold chain. Calm, elegant and photoreal, showing how 3D can capture the quiet luxury of a piece.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#JewelryAnimation",
+        "#PearlNecklace",
+        "#3DJewelry",
+        "#Pearls",
+        "#JewelryDesign",
+        "#GoldJewelry",
+        "#LuxuryBrand"
+      ],
+      "youtube_title": "Pearl Necklace – 3D Jewelry Animation #Shorts",
+      "youtube_tags": [
+        "jewelry animation",
+        "pearl necklace 3d",
+        "luxury product video",
+        "3d jewelry render",
+        "cgi"
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "name": "price-cad-modeling",
+      "video_url": "https://walaa3d.studio/media/social/price-cad-modeling-9x16.mp4",
+      "cover_url": "https://walaa3d.studio/media/social/price-cad-modeling-9x16.jpg",
+      "fallback_video_url": null,
+      "hook": "Already have a CAD file? Modeling is included. 🛠️",
+      "body": "Send your STEP, IGES, SolidWorks, Rhino, OBJ or FBX file and preparing it is included in the price. Only sketches or photos? 3D modeling starts from $200 per product. One model then works across animation, renders and design, so you never pay for modeling twice.",
+      "hashtags": [
+        "#3DProductAnimation",
+        "#ProductVisualization",
+        "#3DAnimation",
+        "#CGI",
+        "#ProductDesign",
+        "#CAD",
+        "#3DModeling",
+        "#SolidWorks",
+        "#Rhino3D",
+        "#IndustrialDesign",
+        "#ProductEngineering",
+        "#CADtoAnimation"
+      ],
+      "youtube_title": "CAD to 3D Animation – Modeling From $200 #Shorts",
+      "youtube_tags": [
+        "cad to animation",
+        "3d modeling cost",
+        "solidworks render",
+        "step file animation",
+        "product modeling"
+      ]
+    }
+  ]
+}
