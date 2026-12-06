@@ -37,6 +37,10 @@ export interface Project {
   industrialDesign?: boolean;
   /** the studio also did the mechanical design of the product (not only the visuals) */
   mechanicalDesign?: boolean;
+  /** behind-the-scenes screens from Walaa's own design files (public/media/process/<name>.webp) */
+  process?: { name: string; width: number; height: number; caption: string }[];
+  /** optional intro text for the "Behind the design" section (otherwise chosen from the captions) */
+  processIntro?: string;
 }
 
 /** "Industrial design" / "Mechanical design" when the studio also designed the product, else null */
@@ -67,6 +71,10 @@ export const projects: Project[] = [
       'A wide 21:9 cinematic master for website and presentations, plus a vertical 9:16 cut for social media — all from the same 3D scene.',
     deliverables: ['Industrial design', 'Product reveal', 'X-ray / internal view', 'Feature animation', 'Social-media cut'],
     formats: ['21:9 cinematic', '9:16 vertical'],
+    process: [
+      { name: 'cleaning-robot-rhino', width: 1400, height: 760, caption: 'Rhino: the surface model in top, perspective, front and right views' },
+      { name: 'cleaning-robot-keyshot', width: 1400, height: 752, caption: 'KeyShot: materials and lighting set up on the original model' },
+    ],
     media: [
       { name: 'cleaning-robot', aspect: 'cinema', width: 1920, height: 836, duration: 'PT15S', label: 'Cinematic master · 21:9' },
       { name: 'cleaning-robot-vertical', aspect: 'portrait', width: 1080, height: 1920, duration: 'PT15S', label: 'Social cut · 9:16' },
@@ -93,6 +101,10 @@ export const projects: Project[] = [
       'A 15-second vertical film designed for social media and trade-show screens, showing both personality and function.',
     deliverables: ['Industrial design', 'Product reveal', 'Screen / UI animation', 'Detail close-ups'],
     formats: ['9:16 vertical'],
+    process: [
+      { name: 'service-robot-rhino', width: 1400, height: 786, caption: 'Rhino: the surface model in top, perspective, front and right views' },
+      { name: 'service-robot-keyshot', width: 1400, height: 736, caption: 'KeyShot: materials and lighting set up on the original model' },
+    ],
     media: [{ name: 'service-robot', aspect: 'portrait', width: 1080, height: 1920, duration: 'PT15S' }],
   },
   {
@@ -116,6 +128,9 @@ export const projects: Project[] = [
       'A clear, satisfying explainer that communicates build quality and technology in 15 seconds — ideal for launch campaigns and crowdfunding pages.',
     deliverables: ['Industrial design', 'Exploded view', 'Material close-ups', 'Display UI animation'],
     formats: ['9:16 vertical'],
+    process: [
+      { name: 'smart-sensor-keyshot', width: 1400, height: 768, caption: 'KeyShot: materials and lighting set up on the original model' },
+    ],
     media: [{ name: 'handheld-device', aspect: 'portrait', width: 1080, height: 1920, duration: 'PT15S' }],
   },
   {
@@ -139,6 +154,11 @@ export const projects: Project[] = [
       'A premium vertical film for the product launch and social channels, reusable for retail presentations.',
     deliverables: ['Industrial design', 'Product commercial', 'UI screen animation', 'Studio renders'],
     formats: ['9:16 vertical'],
+    process: [
+      { name: 'retail-robot-rhino-views', width: 1400, height: 828, caption: 'Rhino: the surface model in top, side and front views' },
+      { name: 'retail-robot-rhino-perspective', width: 1400, height: 946, caption: 'Rhino: the body and screen head in perspective' },
+      { name: 'retail-robot-sketches', width: 1200, height: 686, caption: 'Pencil concept sketches: early form and proportion studies' },
+    ],
     media: [{ name: 'reception-robot', aspect: 'portrait', width: 1080, height: 1920, duration: 'PT15S' }],
   },
   {
@@ -184,6 +204,15 @@ export const projects: Project[] = [
       'A 40-second product film plus hero stills for e-commerce listings and retail screens.',
     deliverables: ['Mechanical design', 'Product film', 'Hero renders', 'Feature close-ups'],
     formats: ['16:9 landscape'],
+    processIntro:
+      'Photos from the real thing: our prototypes during development, and the heater on the actual factory production line after the mechanical design went into manufacturing.',
+    process: [
+      { name: 'water-heater-production-line', width: 1400, height: 1252, caption: 'The actual production line, with heaters moving through assembly' },
+      { name: 'water-heater-units-on-line', width: 900, height: 1200, caption: 'Production units on the factory line' },
+      { name: 'water-heater-prototype', width: 900, height: 1200, caption: 'Prototype unit during development' },
+      { name: 'water-heater-control-detail', width: 900, height: 1200, caption: 'Prototype: control dial and metal trim detail' },
+      { name: 'water-heater-sample-top', width: 900, height: 676, caption: 'Prototype: top cover and control housing' },
+    ],
     media: [{ name: 'water-heater', aspect: 'landscape', width: 1920, height: 1080, duration: 'PT40S' }],
   },
   {
@@ -207,6 +236,10 @@ export const projects: Project[] = [
       'A 20-second vertical film built for launch campaigns, social media and hotel sales presentations — premium in tone, and clear about what the robot does.',
     deliverables: ['Industrial design', 'Cinematic product reveal', 'Screen / UI animation', 'Feature close-ups'],
     formats: ['9:16 vertical'],
+    process: [
+      { name: 'hotel-robot-sketches', width: 735, height: 250, caption: 'Concept sketches: silhouette studies for the body' },
+      { name: 'hotel-robot-exploded', width: 1024, height: 1024, caption: 'Exploded view of the modular body, drawers and internal parts' },
+    ],
     media: [{ name: 'hotel-delivery-robot', aspect: 'portrait', width: 720, height: 1280, duration: 'PT20S' }],
   },
   {

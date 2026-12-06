@@ -136,6 +136,52 @@ const schema = project.media.map((m) => ({
         <a href="/contact/" class="btn btn-gold" data-reveal>Start a similar project <Icon name="arrow" class="arrow size-4" /></a>
       </div>
     </section>
+
+    {project.process && (
+      <section class="container-x pb-20 sm:pb-28" aria-labelledby="process-title">
+        <div class="max-w-2xl" data-reveal>
+          <p class="eyebrow">Behind the design</p>
+          <h2 id="process-title" class="mt-4 font-display text-3xl font-medium sm:text-4xl">{project.processIntro ? 'From prototype to production' : 'From our own design files'}</h2>
+          <p class="prose-body mt-4">
+            {project.processIntro ?? (project.process.some((p) => /^Rhino/.test(p.caption))
+              ? `Screens from the original working files: the product was designed and modelled in Rhino by the studio${project.process.some((p) => /^KeyShot/.test(p.caption)) ? ', then lit and rendered in KeyShot for the film' : ', and the same model was used for the film'}.`
+              : project.process.some((p) => /^KeyShot/.test(p.caption))
+                ? 'A screen from the original working file: the studio’s own design model, lit and rendered in KeyShot for the film.'
+                : 'Process work from the original design files, made by the studio before the film: the same design was then used for the animation.')}
+          </p>
+        </div>
+        <ul class="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6" data-reveal>
+          {project.process.map((p, i) => (
+            <li>
+              <a
+                href={`/media/process/${p.name}.webp`}
+                data-proc-open={i}
+                data-full={`/media/process/${p.name}.webp`}
+                data-caption={p.caption}
+                class="group block overflow-hidden rounded-xl bg-surface ring-1 ring-line transition hover:ring-gold focus-visible:ring-2 focus-visible:ring-gold"
+                aria-label={`View full size: ${p.caption}`}
+                title={p.caption}
+              >
+                <img src={`/media/process/${p.name}-thumb.webp`} alt={`${project.title} design process: ${p.caption}`} width="480" height="360" loading="lazy" decoding="async" class="aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.06]" />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <dialog class="proc-lightbox" data-proc-lightbox aria-label="Design process viewer">
+          <figure>
+            <img data-proc-img alt="" />
+            <figcaption class="mt-3 flex items-center justify-between gap-4 text-sm text-white/80">
+              <span data-proc-caption></span>
+              <span class="shrink-0 tabular-nums text-white/50" data-proc-count></span>
+            </figcaption>
+          </figure>
+          <button type="button" class="proc-btn proc-close" data-proc-close aria-label="Close">✕</button>
+          {project.process.length > 1 && <button type="button" class="proc-btn proc-prev" data-proc-step="-1" aria-label="Previous image">‹</button>}
+          {project.process.length > 1 && <button type="button" class="proc-btn proc-next" data-proc-step="1" aria-label="Next image">›</button>}
+        </dialog>
+      </section>
+    )}
   </article>
 
   <section class="container-x border-t border-line pt-16" aria-labelledby="next-title">
@@ -156,3 +202,54 @@ const schema = project.media.map((m) => ({
 
   <CtaBand />
 </BaseLayout>
+
+<script>
+  // "Behind the design" thumbnails → full-size viewer (arrows / swipe / Esc).
+  const dlg = document.querySelector<HTMLDialogElement>('[data-proc-lightbox]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-proc-open]')];
+  if (dlg && links.length) {
+    const img = dlg.querySelector<HTMLImageElement>('[data-proc-img]')!;
+    const cap = dlg.querySelector<HTMLElement>('[data-proc-caption]')!;
+    const count = dlg.querySelector<HTMLElement>('[data-proc-count]')!;
+    let cur = 0;
+    const show = (i: number) => {
+      cur = (i + links.length) % links.length;
+      const a = links[cur];
+      img.src = a.dataset.full!;
+      img.alt = a.querySelector('img')?.alt ?? '';
+      cap.textContent = a.dataset.caption ?? '';
+      count.textContent = links.length > 1 ? `${cur + 1} / ${links.length}` : '';
+    };
+    links.forEach((a, i) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        show(i);
+        dlg.showModal();
+      }),
+    );
+    dlg.querySelector('[data-proc-close]')?.addEventListener('click', () => dlg.close());
+    dlg.querySelectorAll<HTMLElement>('[data-proc-step]').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.procStep))));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(cur + 1);
+      if (e.key === 'ArrowLeft') show(cur - 1);
+    });
+    let x0 = 0;
+    dlg.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>
+
+<style>
+  .proc-lightbox { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: min(94vw, 1400px); max-height: 94vh; padding: 0; border: 0; background: transparent; overflow: visible; }
+  .proc-lightbox::backdrop { background: rgb(18 18 18 / 0.92); backdrop-filter: blur(6px); }
+  .proc-lightbox img { display: block; max-width: 100%; max-height: 82vh; margin: 0 auto; border-radius: 0.75rem; object-fit: contain; background: #fff; }
+  .proc-btn { position: fixed; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px; background: rgb(255 255 255 / 0.12); color: #fff; font-size: 1.5rem; line-height: 1; transition: background 0.2s; }
+  .proc-btn:hover, .proc-btn:focus-visible { background: rgb(255 255 255 / 0.25); }
+  .proc-close { top: 1rem; right: 1rem; font-size: 1.1rem; }
+  .proc-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+  .proc-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+</style>

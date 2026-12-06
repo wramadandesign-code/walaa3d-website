@@ -33,7 +33,11 @@ export const GET: APIRoute = ({ site }) => {
         ].join('\n');
       })
       .join('\n');
-    urls.push(`  <url>\n    <loc>${origin}/work/${p.slug}/</loc>\n${videos}\n  </url>`);
+    // Behind-the-design screens (Rhino / KeyShot / sketches) shown on the project page.
+    const shots = (p.process ?? [])
+      .map((s) => `    <image:image>\n      <image:loc>${origin}/media/process/${s.name}.webp</image:loc>\n    </image:image>`)
+      .join('\n');
+    urls.push(`  <url>\n    <loc>${origin}/work/${p.slug}/</loc>\n${videos}${shots ? '\n' + shots : ''}\n  </url>`);
   }
 
   // Studio renders live on the homepage carousel.
