@@ -4,7 +4,7 @@
  * Data: src/data/pricing.ts
  */
 import Icon from './Icon.astro';
-import { pricingTabs, addOns, packageId } from '@/data/pricing';
+import { pricingTabs, addOns, packageId, promo, promoActive, salePrice } from '@/data/pricing';
 import { whatsappUrl } from '@/config/site';
 const usd = (n: number) => '$' + n.toLocaleString('en-US');
 const waFor = (service: string, name: string, price: number | string, meta: string) =>
@@ -14,6 +14,12 @@ const waFor = (service: string, name: string, price: number | string, meta: stri
 ---
 
 <div class="pricing">
+  {promoActive && (
+    <div class="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-gold-pale px-5 py-4 ring-1 ring-gold/50" data-promo data-reveal>
+      <span class="rounded-full bg-ink px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gold">{promo!.percent}% off</span>
+      <p class="text-sm text-ink"><b class="font-semibold">{promo!.label}:</b> {promo!.percent}% off every package and add-on for projects confirmed by {promo!.endsText}. Package prices below already include it; add-ons get it on your final quote.</p>
+    </div>
+  )}
   {pricingTabs.map((t, i) => <input type="radio" name="price-tab" id={`pt-${t.key}`} class="sr-only" checked={i === 0} />)}
 
   <div class="tabs mb-10 flex flex-wrap gap-2" data-reveal>
@@ -29,10 +35,21 @@ const waFor = (service: string, name: string, price: number | string, meta: stri
       {t.packages.map((p) => (
         <article class:list={['relative flex flex-col rounded-[1.5rem] p-8 ring-1 sm:p-9', p.popular ? 'bg-ink text-canvas ring-ink' : 'bg-surface ring-line']}>
           {p.popular && <span class="absolute -top-3 left-8 rounded-full bg-gold px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-ink">Most popular</span>}
+          {promoActive && typeof p.price === 'number' && <span class="absolute -top-3 right-8 rounded-full bg-ink px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-gold ring-1 ring-gold/60" data-promo>−{promo!.percent}%</span>}
           <h3 class="font-display text-2xl font-medium">{p.name}</h3>
           <p class:list={['mt-2 text-sm leading-relaxed lg:min-h-[2.75rem]', p.popular ? 'text-canvas/70' : 'text-ink-soft']}>{p.for}</p>
           <p class:list={['mt-7 text-xs uppercase tracking-[0.14em]', p.popular ? 'text-gold' : 'text-ink-soft', typeof p.price !== 'number' && 'invisible']}>Starting from</p>
-          <p class="mt-1 font-display text-5xl font-medium tracking-tight">{typeof p.price === 'number' ? usd(p.price) : p.price}</p>
+          {typeof p.price === 'number' && promoActive ? (
+            <>
+              <p class="mt-1 flex flex-wrap items-baseline gap-x-3 font-display text-5xl font-medium tracking-tight" data-promo>
+                {usd(salePrice(p.price))}
+                <s class:list={['text-2xl font-normal', p.popular ? 'text-canvas/50' : 'text-ink-soft']} aria-label={`regular price ${usd(p.price)}`}>{usd(p.price)}</s>
+              </p>
+              <p class="mt-1 font-display text-5xl font-medium tracking-tight" data-promo-alt>{usd(p.price)}</p>
+            </>
+          ) : (
+            <p class="mt-1 font-display text-5xl font-medium tracking-tight">{typeof p.price === 'number' ? usd(p.price) : p.price}</p>
+          )}
           <p class:list={['mt-2 border-b pb-6 text-sm', p.popular ? 'border-canvas/15 text-canvas/70' : 'border-line text-ink-soft']}>{p.meta}</p>
           <ul class="mt-6 flex-1 space-y-3">
             {p.features.map((f) => (

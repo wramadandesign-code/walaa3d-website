@@ -112,6 +112,25 @@ export const pricingTabs: PriceTab[] = [
   },
 ];
 
+/**
+ * Time-limited offer. Shown on the pricing cards (sale price + struck-through regular price),
+ * in the quote calculator (as a discount line), and as a small badge on every page.
+ * `ends` is the last day of the offer (inclusive, Cairo time). After that date the site hides it
+ * in the browser straight away, and the next build drops it entirely. Set to null to switch off.
+ */
+export const promo: { label: string; percent: number; ends: string; endsText: string } | null = {
+  label: 'End-of-year offer',
+  percent: 30,
+  ends: '2026-12-31',
+  endsText: '31 December 2026',
+};
+/** Offer end as a timestamp (end of the `ends` day, Cairo = UTC+2). */
+export const promoEndsAt = promo ? Date.parse(`${promo.ends}T23:59:59+02:00`) : 0;
+/** Is the offer on at build time? */
+export const promoActive = !!promo && Date.now() <= promoEndsAt;
+/** Sale price, rounded to the nearest $10. */
+export const salePrice = (n: number) => (promo ? Math.round((n * (1 - promo.percent / 100)) / 10) * 10 : n);
+
 /** URL-safe id for a package, used in /contact/?package=<id> links from the pricing cards. */
 export const packageId = (name: string) => name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 

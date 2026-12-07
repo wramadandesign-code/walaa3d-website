@@ -172,3 +172,10 @@ html.has-cursor .cursor { display: grid; }
   opacity: 0; transition: opacity 0.4s;
 }
 [data-tilt].is-tilting::after { opacity: 1; }
+
+/* Time-limited offer (promo in src/data/pricing.ts): [data-promo] shows only while it runs,
+   [data-promo-alt] is the regular-price fallback shown once .promo-over is set after the end date. */
+[data-promo-alt] { display: none; }
+.promo-over [data-promo] { display: none !important; }
+.promo-over [data-promo-alt] { display: block; }
+.promo-badge[hidden] { display: none; }

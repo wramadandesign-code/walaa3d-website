@@ -1,0 +1,34 @@
+---
+/**
+ * Small floating badge for the time-limited offer (promo in src/data/pricing.ts).
+ * Bottom-left (the WhatsApp button is bottom-right). Not shown on /pricing/ (the page has its own banner).
+ * Dismissal is remembered for the browser session. Hidden automatically after the offer ends (.promo-over).
+ */
+import Icon from './Icon.astro';
+import { promo, promoActive } from '@/data/pricing';
+const path = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length) || '/';
+const show = promoActive && !path.startsWith('/pricing');
+---
+
+{show && (
+  <div class="promo-badge fixed bottom-5 left-5 z-40 flex items-center rounded-full bg-ink text-canvas shadow-[0_10px_30px_-12px_rgba(0,0,0,.6)] ring-1 ring-gold/50 sm:bottom-7 sm:left-7" data-promo data-promo-badge hidden>
+    <a href="/pricing/" class="flex items-center gap-2.5 py-2.5 pl-3 pr-2 text-sm" data-magnetic="0">
+      <span class="rounded-full bg-gold px-2.5 py-0.5 text-xs font-semibold text-ink">−{promo!.percent}%</span>
+      <span><b class="font-medium">{promo!.label}</b><span class="hidden text-canvas/70 sm:inline"> · until {promo!.endsText.replace(/ \d{4}$/, '')}</span></span>
+    </a>
+    <button type="button" class="mr-1.5 grid size-8 place-items-center rounded-full text-canvas/60 hover:bg-canvas/10 hover:text-canvas" aria-label="Hide offer" data-promo-close>
+      <Icon name="close" class="size-4" />
+    </button>
+  </div>
+)}
+
+<script>
+  const badge = document.querySelector<HTMLElement>('[data-promo-badge]');
+  if (badge && !sessionStorage.getItem('promo-hidden')) {
+    badge.hidden = false;
+    badge.querySelector('[data-promo-close]')?.addEventListener('click', () => {
+      badge.hidden = true;
+      sessionStorage.setItem('promo-hidden', '1');
+    });
+  }
+</script>

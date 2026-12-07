@@ -4,10 +4,16 @@
  * The estimate can be sent on WhatsApp or by email (both counted as GA leads by scripts/site.ts).
  */
 import Icon from './Icon.astro';
-import { calcPrices } from '@/data/pricing';
+import { calcPrices, promo, promoActive, promoEndsAt } from '@/data/pricing';
 import { site } from '@/config/site';
 
-const config = { ...calcPrices, whatsapp: site.contact.whatsapp, email: site.contact.email };
+const config = {
+  ...calcPrices,
+  whatsapp: site.contact.whatsapp,
+  email: site.contact.email,
+  // time-limited offer: applied in the browser only until promoEndsAt
+  promo: promoActive ? { label: promo!.label, pct: promo!.percent / 100, endsAt: promoEndsAt } : null,
+};
 
 const opt = 'calc-opt rounded-xl border border-line bg-canvas/40 px-4 py-3 text-left transition-colors hover:border-ink';
 const num = (key: string, min: number, max: number, start: number) => ({ key, min, max, start });
@@ -118,9 +124,18 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
       <b class="font-semibold text-gold">This estimate was prepared for you.</b> Change any option to compare prices, then send it back on WhatsApp or by email.
     </p>
     <p class="text-xs uppercase tracking-[0.16em] text-gold">Your estimate</p>
+    {promoActive && (
+      <p class="mt-4 flex items-center gap-2.5 rounded-xl bg-gold px-4 py-2.5 text-sm text-ink" data-promo>
+        <b class="rounded-full bg-ink px-2 py-0.5 text-xs font-semibold text-gold">−{promo!.percent}%</b>
+        <span><b class="font-semibold">{promo!.label}</b> applied · until {promo!.endsText.replace(/ \d{4}$/, '')}</span>
+      </p>
+    )}
     <ul class="mt-5 text-sm" data-out="lines"></ul>
     <p class="mt-6 text-sm text-canvas/60">Estimated total</p>
-    <p class="mt-1 font-display text-5xl font-medium tracking-tight" data-out="total">$0</p>
+    <p class="mt-1 flex flex-wrap items-baseline gap-x-3">
+      <span class="font-display text-5xl font-medium tracking-tight" data-out="total">$0</span>
+      <s class="font-display text-2xl text-canvas/45" data-out="regular" hidden></s>
+    </p>
     <p class="mt-2 text-sm text-canvas/60" data-out="time"></p>
     <p class="mt-6 rounded-xl bg-canvas/[0.06] px-4 py-3 text-sm text-canvas/85">
       <b class="font-semibold text-canvas">No upfront payment or deposit.</b> You pay only when you're happy with the result.
@@ -296,9 +311,14 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
         hd('Bundle');
         add(`Multi-service discount (${Math.round(P.bundleDiscount * 100)}%)`, -r50(total * P.bundleDiscount), 'save');
       }
+      const regular = total;
+      if (P.promo && Date.now() <= P.promo.endsAt && total > 0) {
+        hd('Offer');
+        add(`${P.promo.label} (${Math.round(P.promo.pct * 100)}% off)`, -Math.round((total * P.promo.pct) / 10) * 10, 'save');
+      }
       // delivery = longest item (services run in parallel)
       const time = times.sort((a, b) => (WEEKS[b] || 0) - (WEEKS[a] || 0))[0] || '';
-      return { lines: L, total, time, custom, multi: times.length > 1 };
+      return { lines: L, total, regular, time, custom, multi: times.length > 1 };
     }
 
     function render() {
@@ -316,6 +336,11 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
         .join('');
       const tot = $('[data-out=total]');
       tot.textContent = r.custom ? (r.total ? `${usd(r.total)} + custom` : 'Custom quote') : usd(r.total);
+      const reg = $('[data-out=regular]');
+      reg.hidden = !(r.regular > r.total);
+      reg.textContent = r.custom ? `${usd(r.regular)} + custom` : usd(r.regular);
+      reg.setAttribute('aria-label', `regular price ${reg.textContent}`);
+      const regNote = reg.hidden ? '' : ` (regular price ${reg.textContent})`;
       tot.classList.toggle('text-3xl', r.custom);
       tot.classList.toggle('text-5xl', !r.custom);
       $('[data-out=time]').textContent = `Estimated delivery: ${r.time}${r.multi ? ' (services run in parallel)' : ''}`;
@@ -326,12 +351,12 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
       const url = shareUrl();
       const msg =
         'Hi Walaa, I used the quote calculator on your website:\n' + lineText +
-        `\n\nEstimated total: ${tot.textContent}\nDelivery: ${r.time}\nQuote link: ${url}\n\nHere are some details about my project:\n`;
+        `\n\nEstimated total: ${tot.textContent}${regNote}\nDelivery: ${r.time}\nQuote link: ${url}\n\nHere are some details about my project:\n`;
 
       // Share (Walaa → client): no recipient filled in, so you choose the contact / type the address
       shareMsg =
         "Hi, here's the estimate for your project from Walaa 3D Animation:\n" + lineText +
-        `\n\nEstimated total: ${tot.textContent}\nEstimated delivery: ${r.time}\n\nOpen the full quote (you can adjust the options): ${url}\n\nNo upfront payment or deposit — you pay only when you're happy with the result.`;
+        `\n\nEstimated total: ${tot.textContent}${regNote}\nEstimated delivery: ${r.time}\n\nOpen the full quote (you can adjust the options): ${url}\n\nNo upfront payment or deposit — you pay only when you're happy with the result.`;
       shareLink = url;
       const ssu = encodeURIComponent('Your project estimate — Walaa 3D Animation'), sbody = encodeURIComponent(shareMsg);
       ($('[data-share=wa]') as HTMLAnchorElement).href = `https://api.whatsapp.com/send?text=${sbody}`;

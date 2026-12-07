@@ -4,7 +4,7 @@ import { site } from '@/config/site';
 import { services, process, generalFaqs } from '@/data/services';
 import { projects, fullType } from '@/data/projects';
 import { getPosts } from '@/lib/blog';
-import { pricingTabs, addOns } from '@/data/pricing';
+import { pricingTabs, addOns, promo, promoActive } from '@/data/pricing';
 
 export async function buildLlms(origin: string, full: boolean) {
   const u = (p: string) => `${origin}${p}`;
@@ -65,6 +65,7 @@ export async function buildLlms(origin: string, full: boolean) {
   }
 
   out.push('# Pricing (USD, starting prices)', '', `URL: ${u('/pricing/')}`, '');
+  if (promoActive) out.push(`Current offer: ${promo!.label}, ${promo!.percent}% off all packages and add-ons for projects confirmed by ${promo!.endsText}. The prices below are the regular prices.`, '');
   for (const t of pricingTabs) {
     out.push(`## ${t.label}`);
     for (const p of t.packages) out.push(`- ${p.name}: ${typeof p.price === 'number' ? `from $${p.price.toLocaleString('en-US')}` : p.price} (${p.meta}) — ${p.features.join('; ')}`);
