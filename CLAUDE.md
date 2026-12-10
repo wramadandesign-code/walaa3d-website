@@ -8,6 +8,7 @@ The visual reference is danthree.studio (premium, editorial, video-led), recolou
 - **Brand:** Walaa 3D Animation (short: Walaa 3D). Logo = isometric cube whose front faces form a "W"; gold top face.
 - **SEO title (homepage):** `3D Product Animation & Visualization | Walaa Ramadan`
 - **Hero headline:** "Bring Your Product to Life in 3D". Subheading: cinematic product animation and visualization for launches, marketing, social media and digital campaigns. CTAs: **Explore Projects** (gold) + **Start a Project** (ghost).
+- **Professional title (Dec 2026, Walaa's wording):** "3D Product Visualization & Technical Animation Specialist with Industrial Design and Mechanical Engineering expertise" — `site.jobTitle` (short) and `site.role` (full) in `src/config/site.ts`, used by schema, llms.txt, About, blog author box. Use these, don't hard-code older titles ("3D product animator & industrial designer").
 - **Positioning:** "More than animation. I understand products." — industrial design background + 3D visualization + AI-assisted animation. Do not rebrand as a generic "Industrial Designer" or "AI video creator".
 - **Services, in this priority order — 3D Product Animation must stay first and visually dominant:**
   1. 3D Product Animation (main): commercials, reveals, feature animations, exploded views, mechanism animations, social-media videos, launch videos.

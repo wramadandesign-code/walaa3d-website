@@ -17,7 +17,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 
 
 <BaseLayout
   title={`About ${site.person}`}
-  description={`${site.person} is a 3D product animator with an industrial-design background, creating cinematic product animations for brands and manufacturers.`}
+  description={`${site.person} is a 3D product visualization and technical animation specialist with industrial design and mechanical engineering expertise.`}
   breadcrumbs={[{ name: 'About', href: '/about/' }]}
   schema={schema}
 >
@@ -25,8 +25,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 
     <div class="lg:col-span-6">
       <SectionHeader as="h1" eyebrow="About" title="Hi, I'm Walaa. I bring products to life in 3D." />
       <div class="mt-8 space-y-5" data-reveal>
-        <p class="prose-body">I'm a 3D product animator with a background in industrial design. I create cinematic 3D product animations and product visualizations for brands, startups and manufacturers.</p>
-        <p class="prose-body">Because I come from product design, I don't just make things look good — I understand how they are built, what makes them different and which details your customers need to see. I combine 3D design, visualization and AI-assisted workflows to create engaging product content, efficiently.</p>
+        <p class="prose-body">I'm a 3D Product Visualization &amp; Technical Animation Specialist with industrial design and mechanical engineering expertise. I create photoreal product visualizations and cinematic, technically accurate product animations for brands, startups and manufacturers.</p>
+        <p class="prose-body">Because I come from industrial design and mechanical engineering, I don't just make things look good — I understand how they are built and how they work, what makes them different and which details your customers need to see. I combine 3D design, visualization and AI-assisted workflows to create engaging product content, efficiently.</p>
       </div>
       <a href="/contact/" class="btn btn-gold mt-10" data-reveal>Start a Project</a>
     </div>
@@ -35,7 +35,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 
         <source srcset="/media/about/walaa-ramadan.webp" type="image/webp" />
         <img
           src="/media/about/walaa-ramadan.jpg"
-          alt={`${site.person}, 3D product animator and industrial designer`}
+          alt={`${site.person}, 3D product visualization and technical animation specialist`}
           width="800"
           height="800"
           fetchpriority="high"
@@ -49,7 +49,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 
         </div>
         <div>
           <p class="font-display text-lg font-medium leading-tight">{site.person}</p>
-          <p class="mt-0.5 text-xs uppercase tracking-[0.14em] text-ink-soft">3D Product Animator</p>
+          <p class="mt-0.5 text-xs uppercase tracking-[0.14em] text-ink-soft">3D Visualization &amp; Technical Animation</p>
         </div>
       </figcaption>
     </figure>
@@ -78,7 +78,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 
       </div>
       <dl class="grid gap-px overflow-hidden rounded-[1.5rem] bg-line ring-1 ring-line sm:grid-cols-2 lg:col-span-8" data-reveal>
         {[
-          ['Who', `${site.person} — 3D product animator & industrial designer`],
+          ['Who', `${site.person} — ${site.role}`],
           ['Studio', `${site.brand}, based in Cairo, Egypt`],
           ['Clients', 'Brands, startups and manufacturers worldwide (remote collaboration in English)'],
           ['Main service', '3D product animation: commercials, reveals, exploded views, mechanism and launch videos'],

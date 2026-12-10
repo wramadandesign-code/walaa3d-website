@@ -6,7 +6,9 @@ export const site = {
   brand: 'Walaa 3D Animation',
   shortName: 'Walaa 3D',
   person: 'Walaa Ramadan',
-  jobTitle: '3D Product Animator & Industrial Designer',
+  jobTitle: '3D Product Visualization & Technical Animation Specialist',
+  /** Full professional title (About page, author bio, schema description). */
+  role: '3D Product Visualization & Technical Animation Specialist with Industrial Design and Mechanical Engineering expertise',
   title: '3D Product Animation & Visualization | Walaa Ramadan',
   titleTemplate: '%s | Walaa 3D Animation',
   description:

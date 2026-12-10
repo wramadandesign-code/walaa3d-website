@@ -13,7 +13,7 @@ export async function buildLlms(origin: string, full: boolean) {
   const out: string[] = [];
 
   out.push(`# ${site.brand}`, '');
-  out.push(`> ${site.brand} is the 3D product animation and product visualization studio of ${site.person}, a 3D product animator with an industrial-design background, based in Cairo, Egypt and working with brands, startups and manufacturers worldwide. Services: cinematic 3D product animation (product commercials, reveals, feature animations, exploded views, mechanism animations, social-media and launch videos), photoreal product visualization (hero, e-commerce and lifestyle renders) and product & industrial design support.`, '');
+  out.push(`> ${site.brand} is the 3D product animation and product visualization studio of ${site.person}, a ${site.role}, based in Cairo, Egypt and working with brands, startups and manufacturers worldwide. Services: cinematic 3D product animation (product commercials, reveals, feature animations, exploded views, mechanism animations, social-media and launch videos), photoreal product visualization (hero, e-commerce and lifestyle renders) and product & industrial design support.`, '');
   out.push('Key facts:', '');
   out.push(`- Person: ${site.person} — ${site.jobTitle}`);
   out.push('- Location: Cairo, Egypt; works remotely with clients worldwide (English)');
