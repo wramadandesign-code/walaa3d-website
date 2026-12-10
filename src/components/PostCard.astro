@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { readingMinutes, formatDate, type Post } from '@/lib/blog';
+import { readingMinutes, formatDate, topicOf, type Post } from '@/lib/blog';
 
 interface Props { post: Post; headingLevel?: 'h2' | 'h3'; featured?: boolean }
 const { post, headingLevel: H = 'h2', featured = false } = Astro.props;
@@ -17,7 +17,7 @@ const { title, summary, cover, coverAlt, category, pubDate } = post.data;
     </div>
     <div>
       <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.14em] text-ink-soft">
-        <span class="text-gold-deep">{category}</span>
+        <span class="text-gold-deep">{topicOf(category)?.label ?? category}</span>
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
         <span>{readingMinutes(post)} min read</span>
       </p>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import BlogListing from '@/components/BlogListing.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { getPosts, blogTopics, type BlogTopic } from '@/lib/blog';
+import { originOf } from '@/config/urls';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return blogTopics.filter((t) => posts.some((p) => p.data.category === t.key)).map((t) => ({ params: { topic: t.slug }, props: { topic: t } }));
+}
+
+const { topic } = Astro.props as { topic: BlogTopic };
+const all = await getPosts();
+const posts = all.filter((p) => p.data.category === topic.key);
+const origin = originOf(Astro.site!);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${topic.label} — Walaa 3D blog`,
+    description: topic.intro,
+    url: `${origin}/blog/topic/${topic.slug}/`,
+    isPartOf: { '@id': `${origin}/blog/#blog` },
+    hasPart: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${origin}/blog/${p.id}/` })),
+  },
+];
+---
+
+<BaseLayout
+  title={`${topic.label} Articles`}
+  description={topic.intro}
+  breadcrumbs={[{ name: 'Blog', href: '/blog/' }, { name: topic.label, href: `/blog/topic/${topic.slug}/` }]}
+  schema={schema}
+>
+  <section class="container-x pb-12 pt-36 sm:pt-44">
+    <SectionHeader as="h1" eyebrow="Blog topic" title={topic.label} intro={topic.intro} />
+  </section>
+
+  <BlogListing all={all} posts={posts} active={topic.slug} />
+
+  <CtaBand />
+</BaseLayout>

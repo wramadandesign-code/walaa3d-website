@@ -1,0 +1,24 @@
+---
+/** Blog listing layout: topic column on the left, article grid on the right. Used by /blog/ and /blog/topic/<slug>/. */
+import PostCard from './PostCard.astro';
+import BlogTopics from './BlogTopics.astro';
+import type { Post } from '@/lib/blog';
+
+interface Props { all: Post[]; posts: Post[]; active?: string }
+const { all, posts, active } = Astro.props;
+---
+
+<section class="container-x grid gap-10 lg:grid-cols-12 lg:gap-12" aria-label="Articles">
+  <aside class="lg:col-span-3">
+    <BlogTopics posts={all} active={active} />
+  </aside>
+  <div class="lg:col-span-9">
+    {posts.length ? (
+      <div class="grid gap-x-8 gap-y-16 md:grid-cols-2">
+        {posts.map((post, i) => <PostCard post={post} featured={i === 0} />)}
+      </div>
+    ) : (
+      <p class="prose-body">New articles on this topic are coming soon.</p>
+    )}
+  </div>
+</section>
