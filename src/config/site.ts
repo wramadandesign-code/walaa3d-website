@@ -53,6 +53,7 @@ export const site = {
 export const nav = [
   { label: 'Work', href: '/work/' },
   { label: 'Services', href: '/services/' },
+  { label: 'Industries', href: '/industries/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Process', href: '/#process' },
   { label: 'About', href: '/about/' },

@@ -13,6 +13,7 @@ const values = [
 ];
 const origin = originOf(Astro.site!);
 const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: `About ${site.person}`, url: `${origin}/about/`, mainEntity: { '@id': `${origin}/#person` } }];
+import Testimonials from '@/components/Testimonials.astro';
 ---
 
 <BaseLayout
@@ -102,11 +103,17 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 
       <h2 id="industries-title" class="mt-5 font-display text-4xl font-medium">Products I love to animate</h2>
     </div>
     <ul class="flex flex-wrap content-start gap-3 lg:col-span-8">
-      {['Robotics', 'Consumer electronics', 'Smart home devices', 'Medical devices', 'Home appliances', 'Industrial equipment', 'Wearables', 'Hardware startups'].map((x) => (
-        <li class="rounded-full bg-surface px-5 py-3 font-display text-lg ring-1 ring-line">{x}</li>
+      {[
+        ['Robotics', '/industries/robotics-animation/'], ['Consumer electronics', '/industries/consumer-electronics-animation/'], ['Smart home devices'],
+        ['Medical devices', '/industries/medical-device-animation/'], ['Home appliances', '/industries/home-appliance-visualization/'], ['Jewelry', '/industries/jewelry-3d-animation/'],
+        ['Industrial equipment'], ['Wearables', '/industries/consumer-electronics-animation/'], ['Hardware startups'],
+      ].map(([x, href]) => (
+        <li>{href ? <a href={href} class="inline-block rounded-full bg-surface px-5 py-3 font-display text-lg ring-1 ring-line transition-all hover:ring-gold">{x}</a> : <span class="inline-block rounded-full bg-surface px-5 py-3 font-display text-lg ring-1 ring-line">{x}</span>}</li>
       ))}
     </ul>
   </section>
+
+  <Testimonials />
 
   <CtaBand />
 </BaseLayout>

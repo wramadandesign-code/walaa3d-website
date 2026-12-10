@@ -6,6 +6,7 @@ import AskAI from './AskAI.astro';
 import { site, whatsappUrl, telUrl } from '@/config/site';
 import { services } from '@/data/services';
 import { projects } from '@/data/projects';
+import { industries } from '@/data/industries';
 
 const wa = whatsappUrl();
 const year = new Date().getFullYear();
@@ -34,6 +35,7 @@ const year = new Date().getFullYear();
       <h2 class="eyebrow">Services</h2>
       <ul class="mt-5 space-y-3 text-sm">
         {services.map((s) => <li><a href={`/services/${s.slug}/`} class="link-underline">{s.title}</a></li>)}
+        <li><a href="/3d-animation-for-agencies/" class="link-underline">For agencies (white-label)</a></li>
       </ul>
 
       <h2 class="eyebrow mt-10">Pricing</h2>
@@ -47,6 +49,11 @@ const year = new Date().getFullYear();
       <h2 class="eyebrow">Work</h2>
       <ul class="mt-5 space-y-3 text-sm">
         {projects.slice(0, 5).map((p) => <li><a href={`/work/${p.slug}/`} class="link-underline">{p.title}</a></li>)}
+      </ul>
+
+      <h2 class="eyebrow mt-10">Industries</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        {industries.map((i) => <li><a href={`/industries/${i.slug}/`} class="link-underline">{i.name}</a></li>)}
       </ul>
     </nav>
 

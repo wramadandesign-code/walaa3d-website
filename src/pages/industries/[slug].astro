@@ -1,0 +1,159 @@
+---
+import { originOf } from '@/config/urls';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import VideoLoop from '@/components/VideoLoop.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Faq from '@/components/Faq.astro';
+import Icon from '@/components/Icon.astro';
+import { industries, type Industry } from '@/data/industries';
+import { projects } from '@/data/projects';
+import { services, process } from '@/data/services';
+
+export function getStaticPaths() {
+  return industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
+}
+
+const { industry } = Astro.props as { industry: Industry };
+const origin = originOf(Astro.site!);
+const work = industry.projects.map((s) => projects.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+const others = industries.filter((i) => i.slug !== industry.slug);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: industry.h1.charAt(0).toUpperCase() + industry.h1.slice(1),
+    serviceType: '3D product animation and visualization',
+    description: industry.seoDescription,
+    url: `${origin}/industries/${industry.slug}/`,
+    provider: { '@id': `${origin}/#business` },
+    areaServed: 'Worldwide',
+    audience: { '@type': 'BusinessAudience', name: `${industry.name} companies` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: industry.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<BaseLayout
+  title={industry.seoTitle}
+  description={industry.seoDescription}
+  image={`/media/posters/${industry.hero.name}.jpg`}
+  breadcrumbs={[{ name: 'Industries', href: '/industries/' }, { name: industry.name, href: `/industries/${industry.slug}/` }]}
+  schema={schema}
+>
+  <section class="container-x pt-32 sm:pt-40">
+    <nav aria-label="Breadcrumb" class="text-sm text-ink-soft" data-reveal>
+      <a href="/industries/" class="link-underline">Industries</a> <span class="mx-2 text-ink-faint">/</span> <span>{industry.name}</span>
+    </nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="eyebrow" data-reveal>{industry.name}</p>
+        <h1 class="mt-5 font-display text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[0.98] tracking-[-0.03em] first-letter:uppercase" data-reveal>{industry.h1}</h1>
+      </div>
+      <div class="lg:col-span-5" data-reveal>
+        <p class="prose-body">{industry.intro}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/contact/" class="btn btn-gold">Start a Project <Icon name="arrow" class="arrow size-4" /></a>
+          <a href="/quote/" class="btn btn-ghost">Instant quote</a>
+        </div>
+      </div>
+    </div>
+    {industry.heroGrid ? (
+      <div class="mt-14 grid grid-cols-3 gap-3 overflow-hidden rounded-[1.75rem] bg-night p-3 sm:gap-4 sm:p-4" data-reveal>
+        {industry.heroGrid.map((v) => (
+          <div class="aspect-[9/14] overflow-hidden rounded-2xl sm:aspect-[3/4]"><VideoLoop name={v.name} label={v.label} width={v.width} height={v.height} class="h-full w-full object-cover" /></div>
+        ))}
+      </div>
+    ) : (
+      <div class="mt-14 overflow-hidden rounded-[1.75rem] bg-night" data-reveal>
+        <VideoLoop name={industry.hero.name} label={industry.hero.label} width={industry.hero.width} height={industry.hero.height} class="aspect-[21/9] w-full object-cover" />
+      </div>
+    )}
+  </section>
+
+  <section class="container-x py-20 sm:py-28" aria-labelledby="uses-title">
+    <SectionHeader eyebrow="What I create" title={`Visuals for ${industry.name.toLowerCase()} brands`} id="uses-title" />
+    <ul class="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
+      {industry.useCases.map((u, i) => (
+        <li class="bg-surface p-8 transition-colors duration-500 hover:bg-gold-pale" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
+          <span class="font-display text-sm text-gold-deep">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-6 font-display text-2xl font-medium">{u.title}</h3>
+          <p class="mt-2 leading-relaxed text-ink-soft">{u.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="border-y border-line bg-mist/60 py-20 sm:py-28" aria-labelledby="work-title">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeader eyebrow="Selected work" title={`${industry.name} projects`} id="work-title" />
+        <a href="/work/" class="btn btn-ghost">All work <Icon name="arrow" class="arrow size-4" /></a>
+      </div>
+      <div class:list={['mt-12 grid gap-8 sm:grid-cols-2', work.length > 2 ? 'lg:grid-cols-3' : 'lg:max-w-4xl']}>
+        {work.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x grid gap-10 py-20 sm:py-28 lg:grid-cols-12" aria-labelledby="why-title">
+    <div class="lg:col-span-4" data-reveal>
+      <p class="eyebrow">Why work with me</p>
+      <h2 id="why-title" class="mt-5 font-display text-4xl font-medium leading-[1.05] sm:text-5xl">Engineering-minded visuals</h2>
+    </div>
+    <ol class="divide-y divide-line border-y border-line lg:col-span-7 lg:col-start-6">
+      {industry.why.map((w, i) => (
+        <li class="grid gap-2 py-6 sm:grid-cols-[3rem_1fr]" data-reveal>
+          <span class="font-display text-sm text-gold-deep">0{i + 1}</span>
+          <div>
+            <h3 class="font-display text-2xl font-medium">{w.title}</h3>
+            <p class="mt-2 leading-relaxed text-ink-soft">{w.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container-x pb-8" aria-labelledby="ind-services-title">
+    <h2 id="ind-services-title" class="eyebrow">Services</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {services.map((s) => (
+        <a href={`/services/${s.slug}/`} class="group flex items-center justify-between gap-6 rounded-[1.25rem] bg-surface p-7 ring-1 ring-line transition-all hover:ring-gold">
+          <span>
+            <span class="block font-display text-xl font-medium">{s.title}</span>
+            <span class="mt-1 block text-sm text-ink-soft">{s.short}</span>
+          </span>
+          <span class="grid size-10 shrink-0 place-items-center rounded-full bg-gold-pale transition-colors group-hover:bg-gold"><Icon name="arrow-up-right" class="size-5" /></span>
+        </a>
+      ))}
+    </div>
+    <ol class="mt-10 grid gap-px overflow-hidden rounded-[1.5rem] bg-line ring-1 ring-line sm:grid-cols-5">
+      {process.map((st) => (
+        <li class="bg-surface p-6">
+          <span class="font-display text-sm text-gold-deep">{st.n}</span>
+          <h3 class="mt-3 font-display text-lg font-medium">{st.title}</h3>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-6 text-sm text-ink-soft">See <a href="/pricing/" class="text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">packages &amp; prices</a> or get an <a href="/quote/" class="text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">instant estimate</a>.</p>
+  </section>
+
+  <Faq items={industry.faqs} title={`${industry.name} 3D animation FAQ`} />
+
+  <section class="container-x" aria-labelledby="other-ind-title">
+    <h2 id="other-ind-title" class="eyebrow">Other industries</h2>
+    <ul class="mt-8 flex flex-wrap gap-3">
+      {others.map((o) => (
+        <li><a href={`/industries/${o.slug}/`} class="inline-flex items-center gap-2 rounded-full bg-surface px-5 py-3 font-display text-lg ring-1 ring-line transition-all hover:ring-gold">{o.name} <Icon name="arrow-up-right" class="size-4" /></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

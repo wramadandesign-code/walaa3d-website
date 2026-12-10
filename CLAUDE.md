@@ -124,6 +124,16 @@ For every video `name` the site expects:
 - **Industrial design credit:** Walaa also did the industrial design (not only the animation) of projects 01 Cleaning Robot, 02 Service Robot, 03 Smart Sensor, 04 Retail Robot and 07 Hotel Delivery Robot (confirmed Dec 2026). They carry `industrialDesign: true` in `projects.ts`, which adds the "+ Industrial design" card badge, both services on the project page, and lists them on the Product & Industrial Design service page. Set it on any future project Walaa also designed. Project 06 Water Heater has `mechanicalDesign: true` instead (Walaa did its mechanical design; badge "+ Mechanical design"). Both flags go through `designCredit()` / `fullType()` in `projects.ts`.
 - **Behind the design:** `process` in `projects.ts` lists screens from Walaa's own design files (Rhino, KeyShot, sketches), taken from their Behance (behance.net/walaaramadan) and stored in `public/media/process/<name>.webp` (max 1400 px wide) plus `<name>-thumb.webp` (480×360 crop). They show as small thumbnails in a "Behind the design" section on the project page (click → lightbox with arrows/swipe) and go into `/sitemap-media.xml`. Behance mapping: MOV Scrubber = Cleaning Robot, Gusto = Service Robot, Lomi = Retail Robot, AstraServe = Hotel Delivery Robot, Smart pressure sensor = Smart Sensor. Water Heater (Behance: New Atlantic Water Heater) has no CAD screens; its section uses photos of Walaa's prototypes and the actual production line, with a custom `processIntro`.
 
+## Industries, agencies & content-ready features (Dec 2026)
+
+- **Industry pages** `/industries/` + `/industries/<slug>/` from `src/data/industries.ts` (Robotics, Medical Devices, Consumer Electronics, Home Appliances, Jewelry). Only add an industry that has real projects. Each page: hero loop (or `heroGrid` of portrait loops — robotics uses three robot films because the cleaning-robot frame shows the client logo), use cases, related projects, why-me points, services + process, FAQ (FAQPage schema). Linked from the main nav ("Industries"), footer, project pages ("More … work" under Industry, via `industriesFor()`), About industry pills, Services page and llms.txt.
+- **Agencies page** `/3d-animation-for-agencies/` (white-label partner, NDA, unbranded delivery). Linked from Services page, footer and llms.txt. No invented discounts or clients.
+- **Header:** with 7 nav items the "Start a Project" button is hidden between md and lg (it overflowed at ~800px).
+- **Ready for Walaa's content (hidden until data exists):**
+  - CAD → render slider: `compare` on a project in projects.ts + images in `public/media/compare/` (same camera, same size: e.g. KeyShot clay/wireframe and final, or a Rhino viewport capture matched to the render). Component `CompareSlider.astro`; shows in an "Explore the product" section on the project page.
+  - 360° spin: `spin: { name, frames, width, height }` + frames `public/media/spin/<name>/01.webp…NN.webp` (36 frames = 10° steps, ~1200 px, same background). Component `Spin360.astro`.
+  - Testimonials: `src/data/testimonials.ts` (real quotes only, role + industry + country, no names unless allowed). `Testimonials.astro` on homepage + About.
+
 ## Adding a project
 
 1. Process the video(s) with the script.

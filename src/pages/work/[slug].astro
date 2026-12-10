@@ -5,6 +5,8 @@ import VideoLoop from '@/components/VideoLoop.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
+import CompareSlider from '@/components/CompareSlider.astro';
+import Spin360 from '@/components/Spin360.astro';
 import { projects, designCredit, fullType, type Project } from '@/data/projects';
 import { getService } from '@/data/services';
 import { getPosts } from '@/lib/blog';
@@ -67,6 +69,8 @@ const schema = project.media.map((m) => ({
   genre: project.type,
   keywords: [project.type, ...project.deliverables, ...(credit ? [credit.toLowerCase(), 'product design'] : []), ...project.industry.split(' · '), '3D product animation'].join(', '),
 }));
+import { industriesFor } from '@/data/industries';
+const inds = industriesFor(project.slug);
 ---
 
 <BaseLayout
@@ -109,7 +113,7 @@ const schema = project.media.map((m) => ({
     <section class="container-x grid gap-12 py-20 sm:py-28 lg:grid-cols-12" aria-label="Project details">
       <dl class="grid h-fit grid-cols-2 gap-6 rounded-[1.5rem] bg-surface p-7 ring-1 ring-line lg:col-span-4 lg:grid-cols-1" data-reveal>
         <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">{services.length > 1 ? 'Services' : 'Service'}</dt><dd class="mt-1.5 flex flex-col gap-1">{services.map((s) => <a href={`/services/${s.slug}/`} class="link-underline w-fit font-medium">{s.title}</a>)}</dd></div>
-        <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">Industry</dt><dd class="mt-1.5 font-medium">{project.industry}</dd></div>
+        <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">Industry</dt><dd class="mt-1.5 font-medium">{project.industry}{inds.length > 0 && <span class="mt-1 block text-sm font-normal">{inds.map((i, k) => <>{k > 0 && ' · '}<a href={`/industries/${i.slug}/`} class="underline decoration-gold underline-offset-4 hover:text-gold-deep">More {i.name.toLowerCase()} work</a></>)}</span>}</dd></div>
         <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">Formats</dt><dd class="mt-1.5 font-medium">{project.formats.join(' · ')}</dd></div>
         <div class="col-span-2 lg:col-span-1">
           <dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">Deliverables</dt>
@@ -136,6 +140,17 @@ const schema = project.media.map((m) => ({
         <a href="/contact/" class="btn btn-gold" data-reveal>Start a similar project <Icon name="arrow" class="arrow size-4" /></a>
       </div>
     </section>
+
+    {(project.spin || project.compare) && (
+      <section class="container-x pb-20 sm:pb-28" aria-labelledby="explore-title">
+        <p class="eyebrow">Explore the product</p>
+        <h2 id="explore-title" class="mt-4 font-display text-3xl font-medium sm:text-4xl">{project.compare ? 'From CAD model to final render' : 'See it from every angle'}</h2>
+        <div class:list={['mt-8 grid gap-6', project.spin && project.compare && 'lg:grid-cols-2']}>
+          {project.spin && <Spin360 {...project.spin} alt={`${project.title}, 360° view`} />}
+          {project.compare?.map((c) => <CompareSlider {...c} alt={project.title} />)}
+        </div>
+      </section>
+    )}
 
     {project.process && (
       <section class="container-x pb-20 sm:pb-28" aria-labelledby="process-title">

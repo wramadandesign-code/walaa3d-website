@@ -1,0 +1,32 @@
+---
+/**
+ * 360° product spin: drag (or use arrow keys) to rotate through a turntable render sequence.
+ * Files: public/media/spin/<name>/01.webp … NN.webp (e.g. 36 frames = every 10°). Data: `spin` in projects.ts.
+ * Frames after the first load lazily once the viewer is near the screen.
+ */
+interface Props { name: string; frames: number; width: number; height: number; alt: string }
+const { name, frames, width, height, alt } = Astro.props;
+const src = (i: number) => `/media/spin/${name}/${String(i).padStart(2, '0')}.webp`;
+---
+
+<figure class="spin360 relative select-none overflow-hidden rounded-2xl bg-surface ring-1 ring-line" style={`aspect-ratio:${width}/${height}`} data-spin={name} data-frames={frames}>
+  <img src={src(1)} alt={alt} width={width} height={height} loading="lazy" decoding="async" draggable="false" class="h-full w-full cursor-grab object-contain active:cursor-grabbing" data-spin-img />
+  <button type="button" class="absolute inset-0 h-full w-full cursor-grab opacity-0 active:cursor-grabbing" aria-label={`Rotate ${alt}: drag or use the arrow keys`} data-spin-pad></button>
+  <figcaption class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-ink/80 px-4 py-1.5 text-xs font-medium text-canvas">⟲ Drag to rotate 360°</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-spin]').forEach((fig) => {
+    const name = fig.dataset.spin!, n = +fig.dataset.frames!;
+    const img = fig.querySelector<HTMLImageElement>('[data-spin-img]')!;
+    const pad = fig.querySelector<HTMLButtonElement>('[data-spin-pad]')!;
+    const src = (i: number) => `/media/spin/${name}/${String(i + 1).padStart(2, '0')}.webp`;
+    let cur = 0, startX = 0, startF = 0, dragging = false;
+    const show = (f: number) => { cur = ((f % n) + n) % n; img.src = src(cur); };
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { for (let i = 1; i < n; i++) new Image().src = src(i); o.disconnect(); } }, { rootMargin: '300px' }).observe(fig);
+    pad.addEventListener('pointerdown', (e) => { dragging = true; startX = e.clientX; startF = cur; pad.setPointerCapture(e.pointerId); });
+    pad.addEventListener('pointermove', (e) => { if (dragging) show(startF + Math.round(((startX - e.clientX) / fig.clientWidth) * n)); });
+    pad.addEventListener('pointerup', () => (dragging = false));
+    pad.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { show(cur + 1); e.preventDefault(); } if (e.key === 'ArrowRight') { show(cur - 1); e.preventDefault(); } });
+  });
+</script>

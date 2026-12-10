@@ -67,6 +67,7 @@ const schema = [
     mainEntity: generalFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
+import Testimonials from '@/components/Testimonials.astro';
 ---
 
 <BaseLayout schema={schema}>
@@ -263,6 +264,8 @@ const schema = [
       </div>
     </section>
   )}
+
+  <Testimonials />
 
   <Faq items={generalFaqs} />
 

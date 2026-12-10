@@ -41,6 +41,10 @@ export interface Project {
   process?: { name: string; width: number; height: number; caption: string }[];
   /** optional intro text for the "Behind the design" section (otherwise chosen from the captions) */
   processIntro?: string;
+  /** CAD/clay vs final render from the same camera → before/after slider (public/media/compare/). */
+  compare?: { before: string; after: string; width: number; height: number; beforeLabel?: string; afterLabel?: string }[];
+  /** 360° turntable frames → drag-to-rotate viewer (public/media/spin/<name>/01.webp…). */
+  spin?: { name: string; frames: number; width: number; height: number };
 }
 
 /** "Industrial design" / "Mechanical design" when the studio also designed the product, else null */

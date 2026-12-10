@@ -1,0 +1,158 @@
+---
+/**
+ * Landing page for marketing / creative / design agencies (white-label 3D partner).
+ * Keep it factual: no invented clients, numbers or discounts. Pricing = the public packages.
+ */
+import { originOf } from '@/config/urls';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import VideoLoop from '@/components/VideoLoop.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Faq from '@/components/Faq.astro';
+import Icon from '@/components/Icon.astro';
+import { projects } from '@/data/projects';
+import { site } from '@/config/site';
+
+const origin = originOf(Astro.site!);
+const showcase = ['autonomous-cleaning-robot-animation', 'gold-jewelry-3d-product-animation', 'smart-sensor-exploded-view-animation']
+  .map((s) => projects.find((p) => p.slug === s)!)
+  .filter(Boolean);
+
+const benefits = [
+  { title: 'White-label by default', text: 'I work behind your agency. No studio logo on the work, no contact with your client unless you want it, and your name on the delivery.' },
+  { title: 'NDA before files', text: 'Happy to sign your NDA before you share CAD, briefs or launch dates. Client names are never published without permission.' },
+  { title: 'Built from real CAD', text: 'With industrial design and mechanical engineering expertise, I read your client’s CAD properly, so technical products look and move correctly.' },
+  { title: 'Fits your pipeline', text: 'Deliver 3D shots for your editor, full edited films, or still renders for your designers — in the formats, frame rates and aspect ratios your campaign needs.' },
+  { title: 'Clear quotes, fast', text: 'Fixed quote in 24–48 hours from your brief, so you can price the job to your client quickly. Public starting prices on the pricing page.' },
+  { title: 'Direct line to the artist', text: 'You talk directly to the person making the work — no account managers in between, quick answers and fast revisions.' },
+];
+
+const deliverables = [
+  '3D product commercials & reveals',
+  'Exploded views & cutaways',
+  'Mechanism & how-it-works animation',
+  'Social cut-downs: 9:16, 1:1, 4:5',
+  'Photoreal hero & e-commerce renders',
+  'Colour & finish variants',
+  'Separate 3D shots / render passes for your editor',
+  'Trade-show & presentation loops',
+];
+
+const steps = [
+  { n: '01', title: 'Brief', text: 'You send the brief, CAD or references and the deadline. NDA first if needed.' },
+  { n: '02', title: 'Quote', text: 'Fixed quote and timeline within 24–48 hours, so you can price it to your client.' },
+  { n: '03', title: 'Styleframes', text: 'Look, lighting and key shots approved before the full animation.' },
+  { n: '04', title: 'Production & review', text: 'Animation with review rounds; feedback in whatever form your team prefers.' },
+  { n: '05', title: 'Delivery', text: 'Final files in every format you need, unbranded and ready for your client.' },
+];
+
+const faqs = [
+  { q: 'Do you work white-label for agencies?', a: 'Yes. By default I work behind your agency: no studio branding on the work, no direct contact with your client unless you ask for it, and the work is delivered for you to present as your own.' },
+  { q: 'Will you sign our NDA?', a: 'Yes, before you send any files. Client and product names are never published without permission, and portfolio use is always agreed with you first.' },
+  { q: 'Can you deliver separate shots instead of a finished edit?', a: 'Yes. I can deliver individual 3D shots, render passes or still frames for your editor and designers, or a fully edited film with music and sound design — whichever fits your pipeline.' },
+  { q: 'How fast can you start?', a: 'You get a fixed quote and timeline within 24–48 hours of the brief. Typical timelines run from about 10–14 days for a short reveal to 3–5 weeks for a full commercial, depending on complexity.' },
+  { q: 'How do you price agency work?', a: 'Projects are quoted per brief, starting from the packages on the pricing page. For recurring work across several products or campaigns, ask about a tailored arrangement.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: '3D product animation for marketing agencies (white-label)',
+    serviceType: '3D product animation and visualization',
+    description: 'White-label 3D product animation and photoreal renders for marketing, creative and design agencies, built from client CAD.',
+    url: `${origin}/3d-animation-for-agencies/`,
+    provider: { '@id': `${origin}/#business` },
+    areaServed: 'Worldwide',
+    audience: { '@type': 'BusinessAudience', name: 'Marketing, creative and design agencies' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<BaseLayout
+  title="White-Label 3D Animation for Agencies"
+  description="White-label 3D product animation and renders for marketing and creative agencies: NDA-friendly, built from client CAD, fixed quotes in 24–48 hours."
+  image="/media/posters/smartwatch-exploded-view.jpg"
+  breadcrumbs={[{ name: 'Services', href: '/services/' }, { name: 'For agencies', href: '/3d-animation-for-agencies/' }]}
+  schema={schema}
+>
+  <section class="container-x pt-32 sm:pt-40">
+    <nav aria-label="Breadcrumb" class="text-sm text-ink-soft" data-reveal>
+      <a href="/services/" class="link-underline">Services</a> <span class="mx-2 text-ink-faint">/</span> <span>For agencies</span>
+    </nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="eyebrow" data-reveal>For marketing &amp; creative agencies</p>
+        <h1 class="mt-5 font-display text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[0.98] tracking-[-0.03em]" data-reveal>Your white-label 3D product animation partner</h1>
+      </div>
+      <div class="lg:col-span-5" data-reveal>
+        <p class="prose-body">When a client needs a product film or photoreal renders, I create them behind your agency — from your client’s CAD, on your timeline and under your name. A {site.jobTitle.toLowerCase().replace('3d', '3D')} with industrial design and mechanical engineering expertise, so technical products are shown right.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/contact/" class="btn btn-gold">Send a brief <Icon name="arrow" class="arrow size-4" /></a>
+          <a href="/pricing/" class="btn btn-ghost">Starting prices</a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-14 overflow-hidden rounded-[1.75rem] bg-night" data-reveal>
+      <VideoLoop name="smartwatch-exploded-view" label="Smartwatch exploded view — 3D animation" width={1920} height={1080} class="aspect-[21/9] w-full object-cover" />
+    </div>
+  </section>
+
+  <section class="container-x py-20 sm:py-28" aria-labelledby="benefits-title">
+    <SectionHeader eyebrow="Why agencies work with me" title="An extra 3D team, without hiring one" id="benefits-title" />
+    <ul class="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
+      {benefits.map((b, i) => (
+        <li class="bg-surface p-8 transition-colors duration-500 hover:bg-gold-pale" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
+          <span class="font-display text-sm text-gold-deep">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-6 font-display text-2xl font-medium">{b.title}</h3>
+          <p class="mt-2 leading-relaxed text-ink-soft">{b.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="border-y border-line bg-mist/60 py-20 sm:py-24" aria-labelledby="deliver-title">
+    <div class="container-x grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">What I deliver</p>
+        <h2 id="deliver-title" class="mt-5 font-display text-4xl font-medium">Ready for your campaign</h2>
+      </div>
+      <ul class="flex flex-wrap content-start gap-3 lg:col-span-8">
+        {deliverables.map((d) => <li class="rounded-full bg-surface px-5 py-3 font-display text-lg ring-1 ring-line">{d}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-x py-20 sm:py-28" aria-labelledby="agency-process-title">
+    <SectionHeader eyebrow="How it works" title="From brief to unbranded delivery" id="agency-process-title" />
+    <ol class="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-5">
+      {steps.map((st) => (
+        <li class="bg-surface p-7">
+          <span class="font-display text-sm text-gold-deep">{st.n}</span>
+          <h3 class="mt-4 font-display text-xl font-medium">{st.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-soft">{st.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container-x pb-8" aria-labelledby="agency-work-title">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeader eyebrow="Selected work" title="The kind of work you can resell" id="agency-work-title" />
+      <a href="/work/" class="btn btn-ghost">All work <Icon name="arrow" class="arrow size-4" /></a>
+    </div>
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {showcase.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <Faq items={faqs} title="Agency FAQ" />
+
+  <CtaBand />
+</BaseLayout>

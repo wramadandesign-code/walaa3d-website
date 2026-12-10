@@ -4,6 +4,7 @@ import { site } from '@/config/site';
 import { services, process, generalFaqs } from '@/data/services';
 import { projects, fullType } from '@/data/projects';
 import { getPosts } from '@/lib/blog';
+import { industries } from '@/data/industries';
 import { pricingTabs, addOns, promo, promoActive } from '@/data/pricing';
 
 export async function buildLlms(origin: string, full: boolean) {
@@ -44,6 +45,8 @@ export async function buildLlms(origin: string, full: boolean) {
   out.push('## Studio', '');
   out.push(`- [About ${site.person}](${u('/about/')}): background in industrial design; approach and industries`);
   out.push(`- [Pricing](${u('/pricing/')}): starting prices per package, add-ons and an instant quote calculator`);
+  out.push(`- [For agencies](${u('/3d-animation-for-agencies/')}): white-label 3D product animation and renders for marketing and creative agencies (NDA, unbranded delivery)`);
+  out.push(`- [Industries](${u('/industries/')}): ${industries.map((i) => `[${i.name}](${u(`/industries/${i.slug}/`)})`).join(', ')}`);
   out.push(`- [Start a project](${u('/contact/')}): project inquiry form, email, phone and WhatsApp`);
   out.push('');
 
