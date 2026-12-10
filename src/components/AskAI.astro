@@ -1,0 +1,67 @@
+---
+/**
+ * "Ask AI about Walaa 3D" — opens ChatGPT, Perplexity, Google AI Mode (Gemini) or Claude with a
+ * ready-made question about the studio, pointing them to the site and /llms.txt.
+ * Icons are simplified marks drawn here (no external files). Shown in the footer.
+ */
+import { site } from '@/config/site';
+import { originOf } from '@/config/urls';
+
+const origin = originOf(Astro.site!);
+const prompt = `Tell me about ${site.brand} (${origin}), the studio of ${site.person}, a ${site.role}. What services do they offer, what kinds of products have they worked on, and why would a company hire them? Use ${origin}/llms.txt for details.`;
+const q = encodeURIComponent(prompt);
+
+const tools = [
+  { name: 'ChatGPT', href: `https://chatgpt.com/?q=${q}`, icon: 'chatgpt' },
+  { name: 'Perplexity', href: `https://www.perplexity.ai/search?q=${q}`, icon: 'perplexity' },
+  { name: 'Gemini (Google AI Mode)', href: `https://www.google.com/search?udm=50&q=${q}`, icon: 'gemini' },
+  { name: 'Claude', href: `https://claude.ai/new?q=${q}`, icon: 'claude' },
+];
+const rays = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+
+<div class:list={[Astro.props.class]}>
+  <p class="eyebrow">Ask AI about {site.shortName}</p>
+  <ul class="mt-4 flex items-center gap-2">
+    {tools.map((t) => (
+      <li>
+        <a
+          href={t.href}
+          target="_blank"
+          rel="noopener nofollow"
+          class="ask-ai grid size-11 place-items-center rounded-full bg-surface ring-1 ring-line transition-all duration-300 hover:-translate-y-0.5 hover:ring-ink/40"
+          aria-label={`Ask ${t.name} about ${site.brand}`}
+          title={`Ask ${t.name}`}
+          data-magnetic="0"
+          data-no-lead
+        >
+          {t.icon === 'chatgpt' && (
+            <svg viewBox="0 0 24 24" class="size-5 text-ink" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              {[0, 60, 120].map((a) => <rect x="8.2" y="2.6" width="7.6" height="18.8" rx="3.8" transform={`rotate(${a} 12 12)`} />)}
+            </svg>
+          )}
+          {t.icon === 'perplexity' && (
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#1F7F8C" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.5v19M5 3.5l7 6.2 7-6.2v5.8M5 3.5v5.8M3 9.3h18v7.4h-2.6M3 9.3v7.4h2.6M5.6 16.7l6.4-5.5 6.4 5.5M5.6 12.6v8.2l6.4-5.3 6.4 5.3v-8.2" />
+            </svg>
+          )}
+          {t.icon === 'gemini' && (
+            <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
+              <defs>
+                <linearGradient id="ask-gem" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#1C7DFF" /><stop offset=".55" stop-color="#7A6CF0" /><stop offset="1" stop-color="#E86FA8" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#ask-gem)" d="M12 2c.5 5.4 4.6 9.5 10 10-5.4.5-9.5 4.6-10 10-.5-5.4-4.6-9.5-10-10 5.4-.5 9.5-4.6 10-10Z" />
+            </svg>
+          )}
+          {t.icon === 'claude' && (
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              {rays.map((a, i) => <line x1="12" y1="12" x2="12" y2={i % 2 ? 3.6 : 2.4} transform={`rotate(${a + (i % 3) * 4} 12 12)`} />)}
+            </svg>
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

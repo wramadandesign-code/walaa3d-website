@@ -73,6 +73,7 @@ source-media/             original WhatsApp videos + brief (git-ignored, never d
 
 - Posts: `src/content/blog/<slug>.md` (content collection in `src/content.config.ts`). Frontmatter: title, seoTitle (keep total <title> ≤ 60), description (120–165), **summary** (answer-first, 1–2 sentences), cover (media name), takeaways[], faqs[], related[] (project slugs). The page renders TOC, takeaways, FAQ + BlogPosting/FAQPage JSON-LD automatically; RSS at `/rss.xml`; latest 2 posts show on the homepage.
 - Writing rules: target one main keyword per post; open with a direct definition/answer; question-style H2s; internal links to services, projects and /contact/; no invented statistics, clients or prices.
+- **"Ask AI about Walaa 3D"** (`src/components/AskAI.astro`, in the footer under "Follow the work"): ChatGPT, Perplexity, Gemini (Google AI Mode, `udm=50`) and Claude icons that open each assistant with a ready question about the studio pointing to the site and /llms.txt. The prompt uses `site.role`; icons are simplified inline SVGs.
 - AI assistants: `/llms.txt` + `/llms-full.txt` are generated from site data (`src/lib/llms.ts`) — update data, not the files. `robots.txt` explicitly allows AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…). Business/Person JSON-LD (address, contactPoint, services catalog, sameAs) lives in BaseLayout; About page has a "Quick facts" block — keep it factual.
 
 ## Automated blog (daily, no manual approval)

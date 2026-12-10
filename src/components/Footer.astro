@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
+import AskAI from './AskAI.astro';
 import { site, whatsappUrl, telUrl } from '@/config/site';
 import { services } from '@/data/services';
 import { projects } from '@/data/projects';
@@ -26,6 +27,7 @@ const year = new Date().getFullYear();
         <p class="eyebrow">Follow the work</p>
         <SocialLinks variant="pill" class="mt-4" />
       </div>
+      <AskAI class="mt-8" />
     </div>
 
     <nav aria-label="Services and pricing" class="md:col-span-3 md:col-start-6">
