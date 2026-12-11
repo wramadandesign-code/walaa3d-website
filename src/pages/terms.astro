@@ -1,9 +1,24 @@
 ---
 import LegalLayout from '@/layouts/LegalLayout.astro';
 import { site } from '@/config/site';
+import TermsAr from '@/components/legal/TermsAr.astro';
+import { getLang } from '@/i18n';
+const ar = getLang(Astro.url) === 'ar';
 const mail = site.contact.email;
 ---
 
+{ar ? (
+<LegalLayout
+  title="الشروط والأحكام"
+  heading="الشروط والأحكام"
+  href="/terms/"
+  updated="2 ديسمبر 2026"
+  description="شروط مشاريع أنيميشن وتصوّر وتصميم المنتجات ثلاثي الأبعاد: عروض الأسعار والدفع والتعديلات والتسليم وحقوق الاستخدام والسرية."
+  intro="تنطبق هذه الشروط على كل مشروع مع Walaa 3D Animation وعلى استخدام هذا الموقع، وهي مكتوبة لتكون واضحة وعادلة. وإذا ذكر عرض السعر أو الاتفاق المكتوب لمشروعك شيئًا مختلفًا، فالأولوية لعرض السعر أو الاتفاق."
+>
+  <TermsAr />
+</LegalLayout>
+) : (
 <LegalLayout
   title="Terms & Conditions"
   heading="Terms & Conditions"
@@ -123,3 +138,4 @@ const mail = site.contact.email;
     <a href="/privacy/">Privacy Policy</a>. Questions about these terms? Email <a href={`mailto:${mail}`}>{mail}</a>.
   </p>
 </LegalLayout>
+)}

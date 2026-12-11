@@ -5,8 +5,53 @@ import SectionHeader from '@/components/SectionHeader.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import VideoLoop from '@/components/VideoLoop.astro';
-import { services, process } from '@/data/services';
+import { servicesIn, processIn } from '@/data/services';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    title: "خدمات الأنيميشن والتصوّر ثلاثي الأبعاد",
+    desc: "أنيميشن منتجات ثلاثي الأبعاد وتصوّر منتجات واقعي ودعم التصميم الصناعي للعلامات التجارية والشركات الناشئة والمصنّعين — أفلام ومناظر مفككة وصور.",
+    services: "الخدمات",
+    h1: "خدمات لمنتجات تستحق أن تُرى",
+    intro: "كل شيء يبدأ من نموذج ثلاثي الأبعاد دقيق لمنتجك — ثم يصبح أنيميشن أو صورًا أو دعمًا للتصميم، حسب ما تحتاجه.",
+    explore: "استكشف",
+    seePricing: "الأسعار",
+    example: "مثال",
+    agencies: "للوكالات",
+    agenciesT: "شريك أنيميشن ثلاثي الأبعاد بعلامتك",
+    agenciesS: "اتفاقية عدم إفصاح، تسليم بدون علامتي، مبني من ملفات CAD الخاصة بعميلك.",
+    byIndustry: "حسب القطاع",
+    byIndustryT: "الروبوتات والطب والإلكترونيات وغيرها",
+    byIndustryS: "شاهد ما أصنعه لقطاعك، مع مشاريع ذات صلة.",
+    process: "طريقة العمل",
+    how: "كيف يسير المشروع",
+    worldwide: "حول العالم",
+  }
+  : {
+    title: "3D Animation & Visualization Services",
+    desc: "3D product animation, photoreal product visualization and industrial design support for brands, startups and manufacturers — films, exploded views and renders.",
+    services: "Services",
+    h1: "Services for products that deserve to be seen",
+    intro: "Everything starts from an accurate 3D model of your product — then becomes animation, imagery or design support, depending on what you need.",
+    explore: "Explore",
+    seePricing: "See pricing",
+    example: "example",
+    agencies: "For agencies",
+    agenciesT: "White-label 3D animation partner",
+    agenciesS: "NDA-friendly, unbranded delivery, built from your client’s CAD.",
+    byIndustry: "By industry",
+    byIndustryT: "Robotics, medical, electronics & more",
+    byIndustryS: "See what I create for your sector, with related projects.",
+    process: "Process",
+    how: "How a project works",
+    worldwide: "Worldwide",
+  };
 
+const services = servicesIn(lang);
+const process = processIn(lang);
+const pre = ar ? '/ar' : '';
 const visuals: Record<string, string> = {
   animation: 'cleaning-robot-vertical',
   visualization: 'water-heater',
@@ -18,20 +63,20 @@ const schema = services.map((s) => ({
   '@type': 'Service',
   name: s.title,
   description: s.short,
-  url: `${origin}/services/${s.slug}/`,
+  url: `${origin}${pre}/services/${s.slug}/`,
   provider: { '@id': `${origin}/#business` },
-  areaServed: 'Worldwide',
+  areaServed: T.worldwide,
 }));
 ---
 
 <BaseLayout
-  title="3D Animation & Visualization Services"
-  description="3D product animation, photoreal product visualization and industrial design support for brands, startups and manufacturers — films, exploded views and renders."
-  breadcrumbs={[{ name: 'Services', href: '/services/' }]}
+  title={T.title}
+  description={T.desc}
+  breadcrumbs={[{ name: T.services, href: '/services/' }]}
   schema={schema}
 >
   <section class="container-x pb-10 pt-36 sm:pt-44">
-    <SectionHeader as="h1" eyebrow="Services" title="Services for products that deserve to be seen" intro="Everything starts from an accurate 3D model of your product — then becomes animation, imagery or design support, depending on what you need." />
+    <SectionHeader as="h1" eyebrow={T.services} title={T.h1} intro={T.intro} />
   </section>
 
   <div class="container-x space-y-6 pb-8">
@@ -52,29 +97,29 @@ const schema = services.map((s) => ({
             ))}
           </ul>
           <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a href={`/services/${s.slug}/`} class:list={['btn', s.primary ? 'btn-gold' : 'btn-ghost']}>Explore {s.title} <Icon name="arrow" class="arrow size-4" /></a>
-            <a href="/pricing/" class:list={['link-underline text-sm font-medium', s.primary ? 'text-canvas/80 hover:text-canvas' : 'text-ink-soft hover:text-ink']}>See pricing</a>
+            <a href={`/services/${s.slug}/`} class:list={['btn', s.primary ? 'btn-gold' : 'btn-ghost']}>{T.explore} {s.title} <Icon name="arrow" class="arrow size-4" /></a>
+            <a href="/pricing/" class:list={['link-underline text-sm font-medium', s.primary ? 'text-canvas/80 hover:text-canvas' : 'text-ink-soft hover:text-ink']}>{T.seePricing}</a>
           </div>
         </div>
         <div class:list={['relative min-h-80 bg-night lg:col-span-5', i % 2 === 1 && 'lg:order-1']}>
-          <div class="absolute inset-0"><VideoLoop name={visuals[s.key]} label={`${s.title} example`} /></div>
+          <div class="absolute inset-0"><VideoLoop name={visuals[s.key]} label={`${s.title} — ${T.example}`} /></div>
         </div>
       </section>
     ))}
     <div class="grid gap-6 md:grid-cols-2" data-reveal>
       <a href="/3d-animation-for-agencies/" class="group flex items-center justify-between gap-6 rounded-[1.5rem] bg-gold-pale p-8 ring-1 ring-gold/50 transition-all hover:ring-gold">
         <span>
-          <span class="text-xs uppercase tracking-[0.16em] text-gold-deep">For agencies</span>
-          <span class="mt-2 block font-display text-2xl font-medium">White-label 3D animation partner</span>
-          <span class="mt-1 block text-sm text-ink-soft">NDA-friendly, unbranded delivery, built from your client’s CAD.</span>
+          <span class="text-xs uppercase tracking-[0.16em] text-gold-deep">{T.agencies}</span>
+          <span class="mt-2 block font-display text-2xl font-medium">{T.agenciesT}</span>
+          <span class="mt-1 block text-sm text-ink-soft">{T.agenciesS}</span>
         </span>
         <span class="grid size-11 shrink-0 place-items-center rounded-full bg-gold transition-transform group-hover:-translate-y-0.5"><Icon name="arrow-up-right" class="size-5" /></span>
       </a>
       <a href="/industries/" class="group flex items-center justify-between gap-6 rounded-[1.5rem] bg-surface p-8 ring-1 ring-line transition-all hover:ring-gold">
         <span>
-          <span class="text-xs uppercase tracking-[0.16em] text-ink-faint">By industry</span>
-          <span class="mt-2 block font-display text-2xl font-medium">Robotics, medical, electronics &amp; more</span>
-          <span class="mt-1 block text-sm text-ink-soft">See what I create for your sector, with related projects.</span>
+          <span class="text-xs uppercase tracking-[0.16em] text-ink-faint">{T.byIndustry}</span>
+          <span class="mt-2 block font-display text-2xl font-medium">{T.byIndustryT}</span>
+          <span class="mt-1 block text-sm text-ink-soft">{T.byIndustryS}</span>
         </span>
         <span class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-pale transition-colors group-hover:bg-gold"><Icon name="arrow-up-right" class="size-5" /></span>
       </a>
@@ -82,7 +127,7 @@ const schema = services.map((s) => ({
   </div>
 
   <section class="container-x py-24 sm:py-28" aria-labelledby="process-title">
-    <SectionHeader eyebrow="Process" title="How a project works" id="process-title" />
+    <SectionHeader eyebrow={T.process} title={T.how} id="process-title" />
     <ol class="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-5">
       {process.map((st) => (
         <li class="bg-surface p-7">

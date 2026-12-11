@@ -1,3 +1,6 @@
+import type { Lang } from '@/i18n';
+import { servicesAr, processAr, generalFaqsAr } from './services.ar';
+
 /**
  * Services. 3D Product Animation is the primary service and must stay first and visually dominant.
  */
@@ -149,3 +152,9 @@ export const generalFaqs = [
     a: 'Yes. Once your product is modeled, it can be reused for new animations, renders, colour variants and social content — making every future piece of content faster and more affordable.',
   },
 ];
+
+/** Services / process / general FAQs in the page language (Arabic text in services.ar.ts). */
+export const servicesIn = (lang: Lang): Service[] => (lang === 'ar' ? services.map((s) => ({ ...s, ...servicesAr[s.slug] })) : services);
+export const getServiceIn = (slug: string, lang: Lang) => servicesIn(lang).find((s) => s.slug === slug);
+export const processIn = (lang: Lang) => (lang === 'ar' ? process.map((p, i) => ({ ...p, ...processAr[i] })) : process);
+export const generalFaqsIn = (lang: Lang) => (lang === 'ar' ? generalFaqsAr : generalFaqs);

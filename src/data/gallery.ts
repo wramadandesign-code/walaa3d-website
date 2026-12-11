@@ -52,3 +52,7 @@ export const gallery: Still[] = [
   { slug: 'jewelry-pear-ring-gold', alt: 'Gold wave ring holding a pear-cut diamond on a dark stage', project: 'gold-jewelry-3d-product-animation' },
   { slug: 'drawer-slide', alt: 'Delivery robot drawer sliding open', project: 'hotel-delivery-robot-product-reveal' },
 ];
+
+import type { Lang } from '@/i18n';
+import { galleryAltAr } from './gallery.ar';
+export const galleryIn = (lang: Lang): Still[] => (lang === 'ar' ? gallery.map((g) => ({ ...g, alt: galleryAltAr[g.slug] ?? g.alt })) : gallery);

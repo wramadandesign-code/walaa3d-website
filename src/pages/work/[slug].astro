@@ -7,26 +7,113 @@ import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import CompareSlider from '@/components/CompareSlider.astro';
 import Spin360 from '@/components/Spin360.astro';
-import { projects, designCredit, fullType, type Project } from '@/data/projects';
-import { getService } from '@/data/services';
+import { projects as projectsEn, projectsIn, designCredit, fullType, type Project } from '@/data/projects';
+import { getServiceIn } from '@/data/services';
 import { getPosts } from '@/lib/blog';
+import { industriesForIn } from '@/data/industries';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    work: "الأعمال",
+    service: "الخدمة",
+    servicesL: "الخدمات",
+    industry: "القطاع",
+    more: "المزيد من أعمال {x}",
+    formats: "المقاسات",
+    deliverables: "المخرجات",
+    details: "تفاصيل المشروع",
+    challenge: "التحدي",
+    approach: "النهج",
+    result: "النتيجة",
+    planning: "تخطط لشيء مشابه؟ اقرأ الدليل ",
+    orSee: "، أو اطّلع على ",
+    servicesSuffix: "",
+    and: " و",
+    pricing: "الأسعار",
+    similar: "ابدأ مشروعًا مشابهًا",
+    explore: "استكشف المنتج",
+    cadToRender: "من نموذج CAD إلى الصورة النهائية",
+    everyAngle: "شاهده من كل زاوية",
+    view360: "عرض 360°",
+    behind: "كواليس التصميم",
+    protoProd: "من النموذج الأولي إلى الإنتاج",
+    ownFiles: "من ملفات التصميم الخاصة بنا",
+    rhinoA: "لقطات من ملفات العمل الأصلية: صمّم الاستوديو المنتج ونمذجه في Rhino",
+    rhinoKS: "، ثم أُضيء ورُسم في KeyShot من أجل الفيلم",
+    rhinoSame: "، واستُخدم النموذج نفسه في الفيلم",
+    ksOnly: "لقطة من ملف العمل الأصلي: نموذج التصميم الخاص بالاستوديو، مُضاء ومرسوم في KeyShot من أجل الفيلم.",
+    other: "أعمال من ملفات التصميم الأصلية، صنعها الاستوديو قبل الفيلم: ثم استُخدم التصميم نفسه في الأنيميشن.",
+    fullSize: "عرض بالحجم الكامل",
+    designProcess: "مراحل التصميم",
+    viewer: "عارض مراحل التصميم",
+    close: "إغلاق",
+    prevImg: "الصورة السابقة",
+    nextImg: "الصورة التالية",
+    nextProject: "المشروع التالي",
+    moreWork: "المزيد من الأعمال",
+    related: "مشاريع أنيميشن منتجات ثلاثي الأبعاد ذات صلة",
+  }
+  : {
+    work: "Work",
+    service: "Service",
+    servicesL: "Services",
+    industry: "Industry",
+    more: "More {x} work",
+    formats: "Formats",
+    deliverables: "Deliverables",
+    details: "Project details",
+    challenge: "The challenge",
+    approach: "The approach",
+    result: "The result",
+    planning: "Planning something similar? Read the guide ",
+    orSee: ", or see ",
+    servicesSuffix: " services",
+    and: " and ",
+    pricing: "pricing",
+    similar: "Start a similar project",
+    explore: "Explore the product",
+    cadToRender: "From CAD model to final render",
+    everyAngle: "See it from every angle",
+    view360: "360° view",
+    behind: "Behind the design",
+    protoProd: "From prototype to production",
+    ownFiles: "From our own design files",
+    rhinoA: "Screens from the original working files: the product was designed and modelled in Rhino by the studio",
+    rhinoKS: ", then lit and rendered in KeyShot for the film",
+    rhinoSame: ", and the same model was used for the film",
+    ksOnly: "A screen from the original working file: the studio’s own design model, lit and rendered in KeyShot for the film.",
+    other: "Process work from the original design files, made by the studio before the film: the same design was then used for the animation.",
+    fullSize: "View full size",
+    designProcess: "design process",
+    viewer: "Design process viewer",
+    close: "Close",
+    prevImg: "Previous image",
+    nextImg: "Next image",
+    nextProject: "Next project",
+    moreWork: "More work",
+    related: "Related 3D product animation projects",
+  };
 
 export function getStaticPaths() {
-  return projects.map((project, i) => ({
-    params: { slug: project.slug },
-    props: { project, next: projects[(i + 1) % projects.length] },
-  }));
+  return projectsEn.map((project) => ({ params: { slug: project.slug } }));
 }
 
-interface Props { project: Project; next: Project }
-const { project, next } = Astro.props;
+// Project text in the page language (the same file renders /work/<slug>/ and /ar/work/<slug>/)
+const projects = projectsIn(lang);
+const pi = projects.findIndex((p) => p.slug === Astro.params.slug);
+const project = projects[pi];
+const next = projects[(pi + 1) % projects.length];
+const pre = ar ? '/ar' : '';
+const getService = (slug: string) => getServiceIn(slug, lang);
 const origin = originOf(Astro.site!);
 /** lower-case a title for mid-sentence use, keeping acronyms like 3D / CAD */
-const lower = (t: string) => t.split(' ').map((w) => (/^[0-9A-Z/]+$/.test(w) ? w : w.toLowerCase())).join(' ');
+const lower = (t: string) => ar ? t : t.split(' ').map((w) => (/^[0-9A-Z/]+$/.test(w) ? w : w.toLowerCase())).join(' ');
 const serviceSlug = { animation: '3d-product-animation', visualization: 'product-visualization', design: 'product-industrial-design' }[project.service];
 const service = getService(serviceSlug)!;
 // Projects where the studio also designed the product list Product & Industrial Design first.
-const credit = designCredit(project);
+const credit = designCredit(project, lang);
 const services = credit ? [getService('product-industrial-design')!, service] : [service];
 const main = project.media[0];
 
@@ -44,7 +131,7 @@ const guideSlug = /exploded/i.test(project.type)
     : project.service === 'visualization'
       ? 'what-is-3d-product-animation'
       : 'product-launch-video-guide';
-const guide = (await getPosts()).find((p) => p.id === guideSlug);
+const guide = (await getPosts(lang)).find((p) => p.id === guideSlug);
 const uploadDate = project.uploadDate ?? '2026-09-28';
 const linkClass = 'font-medium text-ink underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-deep';
 
@@ -64,13 +151,12 @@ const schema = project.media.map((m) => ({
   height: m.height,
   creator: { '@id': `${origin}/#person` },
   publisher: { '@id': `${origin}/#business` },
-  inLanguage: 'en',
+  inLanguage: lang,
   isFamilyFriendly: true,
   genre: project.type,
-  keywords: [project.type, ...project.deliverables, ...(credit ? [credit.toLowerCase(), 'product design'] : []), ...project.industry.split(' · '), '3D product animation'].join(', '),
+  keywords: [project.type, ...project.deliverables, ...(credit ? [credit.toLowerCase(), ar ? 'تصميم المنتجات' : 'product design'] : []), ...project.industry.split(' · '), ar ? 'أنيميشن المنتجات ثلاثي الأبعاد' : '3D product animation'].join(ar ? '، ' : ', '),
 }));
-import { industriesFor } from '@/data/industries';
-const inds = industriesFor(project.slug);
+const inds = industriesForIn(project.slug, lang);
 ---
 
 <BaseLayout
@@ -78,7 +164,7 @@ const inds = industriesFor(project.slug);
   description={project.seoDescription}
   image={`/media/posters/${main.name}.jpg`}
   type="video.other"
-  breadcrumbs={[{ name: 'Work', href: '/work/' }, { name: project.title, href: `/work/${project.slug}/` }]}
+  breadcrumbs={[{ name: T.work, href: '/work/' }, { name: project.title, href: `/work/${project.slug}/` }]}
   schema={schema}
 >
   <link slot="head" rel="preload" as="image" href={`/media/posters/${main.name}.webp`} fetchpriority="high" />
@@ -86,11 +172,11 @@ const inds = industriesFor(project.slug);
   <article>
     <header class="container-x pt-32 sm:pt-40">
       <nav aria-label="Breadcrumb" class="text-sm text-ink-soft" data-reveal>
-        <a href="/work/" class="link-underline">Work</a> <span class="mx-2 text-ink-faint">/</span> <span>{project.title}</span>
+        <a href="/work/" class="link-underline">{T.work}</a> <span class="mx-2 text-ink-faint">/</span> <span>{project.title}</span>
       </nav>
       <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-8">
-          <p class="eyebrow" data-reveal>{project.number} — {fullType(project)}</p>
+          <p class="eyebrow" data-reveal>{project.number} — {fullType(project, lang)}</p>
           <h1 class="mt-5 font-display text-[clamp(2.75rem,7vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.03em]" data-reveal>{project.title}</h1>
         </div>
         <p class="prose-body lg:col-span-4" data-reveal>{project.summary}</p>
@@ -110,22 +196,22 @@ const inds = industriesFor(project.slug);
       ))}
     </div>
 
-    <section class="container-x grid gap-12 py-20 sm:py-28 lg:grid-cols-12" aria-label="Project details">
+    <section class="container-x grid gap-12 py-20 sm:py-28 lg:grid-cols-12" aria-label={T.details}>
       <dl class="grid h-fit grid-cols-2 gap-6 rounded-[1.5rem] bg-surface p-7 ring-1 ring-line lg:col-span-4 lg:grid-cols-1" data-reveal>
-        <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">{services.length > 1 ? 'Services' : 'Service'}</dt><dd class="mt-1.5 flex flex-col gap-1">{services.map((s) => <a href={`/services/${s.slug}/`} class="link-underline w-fit font-medium">{s.title}</a>)}</dd></div>
-        <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">Industry</dt><dd class="mt-1.5 font-medium">{project.industry}{inds.length > 0 && <span class="mt-1 block text-sm font-normal">{inds.map((i, k) => <>{k > 0 && ' · '}<a href={`/industries/${i.slug}/`} class="underline decoration-gold underline-offset-4 hover:text-gold-deep">More {i.name.toLowerCase()} work</a></>)}</span>}</dd></div>
-        <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">Formats</dt><dd class="mt-1.5 font-medium">{project.formats.join(' · ')}</dd></div>
+        <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">{services.length > 1 ? T.servicesL : T.service}</dt><dd class="mt-1.5 flex flex-col gap-1">{services.map((s) => <a href={`/services/${s.slug}/`} class="link-underline w-fit font-medium">{s.title}</a>)}</dd></div>
+        <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">{T.industry}</dt><dd class="mt-1.5 font-medium">{project.industry}{inds.length > 0 && <span class="mt-1 block text-sm font-normal">{inds.map((i, k) => <>{k > 0 && ' · '}<a href={`/industries/${i.slug}/`} class="underline decoration-gold underline-offset-4 hover:text-gold-deep">{T.more.replace('{x}', ar ? i.name : i.name.toLowerCase())}</a></>)}</span>}</dd></div>
+        <div><dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">{T.formats}</dt><dd class="mt-1.5 font-medium">{project.formats.join(' · ')}</dd></div>
         <div class="col-span-2 lg:col-span-1">
-          <dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">Deliverables</dt>
+          <dt class="text-xs uppercase tracking-[0.16em] text-ink-faint">{T.deliverables}</dt>
           <dd class="mt-3 flex flex-wrap gap-2">{project.deliverables.map((d) => <span class="rounded-full bg-gold-pale px-3 py-1 text-sm">{d}</span>)}</dd>
         </div>
       </dl>
 
       <div class="space-y-12 lg:col-span-7 lg:col-start-6">
         {[
-          ['The challenge', project.challenge],
-          ['The approach', project.approach],
-          ['The result', project.result],
+          [T.challenge, project.challenge],
+          [T.approach, project.approach],
+          [T.result, project.result],
         ].map(([h, t]) => (
           <div data-reveal>
             <h2 class="font-display text-3xl font-medium">{h}</h2>
@@ -134,19 +220,19 @@ const inds = industriesFor(project.slug);
         ))}
         {guide && (
           <p class="prose-body" data-reveal>
-            Planning something similar? Read the guide <a href={`/blog/${guide.id}/`} class={linkClass}>{guide.data.title}</a>, or see <a href={`/services/${service.slug}/`} class={linkClass}>{lower(service.title)} services</a> and <a href="/pricing/" class={linkClass}>pricing</a>.
+            {T.planning}<a href={`/blog/${guide.id}/`} class={linkClass}>{guide.data.title}</a>{T.orSee}<a href={`/services/${service.slug}/`} class={linkClass}>{lower(service.title)}{T.servicesSuffix}</a>{T.and}<a href="/pricing/" class={linkClass}>{T.pricing}</a>.
           </p>
         )}
-        <a href="/contact/" class="btn btn-gold" data-reveal>Start a similar project <Icon name="arrow" class="arrow size-4" /></a>
+        <a href="/contact/" class="btn btn-gold" data-reveal>{T.similar} <Icon name="arrow" class="arrow size-4" /></a>
       </div>
     </section>
 
     {(project.spin || project.compare) && (
       <section class="container-x pb-20 sm:pb-28" aria-labelledby="explore-title">
-        <p class="eyebrow">Explore the product</p>
-        <h2 id="explore-title" class="mt-4 font-display text-3xl font-medium sm:text-4xl">{project.compare ? 'From CAD model to final render' : 'See it from every angle'}</h2>
+        <p class="eyebrow">{T.explore}</p>
+        <h2 id="explore-title" class="mt-4 font-display text-3xl font-medium sm:text-4xl">{project.compare ? T.cadToRender : T.everyAngle}</h2>
         <div class:list={['mt-8 grid gap-6', project.spin && project.compare && 'lg:grid-cols-2']}>
-          {project.spin && <Spin360 {...project.spin} alt={`${project.title}, 360° view`} />}
+          {project.spin && <Spin360 {...project.spin} alt={`${project.title}، ${T.view360}`} />}
           {project.compare?.map((c) => <CompareSlider {...c} alt={project.title} />)}
         </div>
       </section>
@@ -155,14 +241,14 @@ const inds = industriesFor(project.slug);
     {project.process && (
       <section class="container-x pb-20 sm:pb-28" aria-labelledby="process-title">
         <div class="max-w-2xl" data-reveal>
-          <p class="eyebrow">Behind the design</p>
-          <h2 id="process-title" class="mt-4 font-display text-3xl font-medium sm:text-4xl">{project.processIntro ? 'From prototype to production' : 'From our own design files'}</h2>
+          <p class="eyebrow">{T.behind}</p>
+          <h2 id="process-title" class="mt-4 font-display text-3xl font-medium sm:text-4xl">{project.processIntro ? T.protoProd : T.ownFiles}</h2>
           <p class="prose-body mt-4">
             {project.processIntro ?? (project.process.some((p) => /^Rhino/.test(p.caption))
-              ? `Screens from the original working files: the product was designed and modelled in Rhino by the studio${project.process.some((p) => /^KeyShot/.test(p.caption)) ? ', then lit and rendered in KeyShot for the film' : ', and the same model was used for the film'}.`
+              ? `${T.rhinoA}${project.process.some((p) => /^KeyShot/.test(p.caption)) ? T.rhinoKS : T.rhinoSame}.`
               : project.process.some((p) => /^KeyShot/.test(p.caption))
-                ? 'A screen from the original working file: the studio’s own design model, lit and rendered in KeyShot for the film.'
-                : 'Process work from the original design files, made by the studio before the film: the same design was then used for the animation.')}
+                ? T.ksOnly
+                : T.other)}
           </p>
         </div>
         <ul class="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6" data-reveal>
@@ -174,16 +260,16 @@ const inds = industriesFor(project.slug);
                 data-full={`/media/process/${p.name}.webp`}
                 data-caption={p.caption}
                 class="group block overflow-hidden rounded-xl bg-surface ring-1 ring-line transition hover:ring-gold focus-visible:ring-2 focus-visible:ring-gold"
-                aria-label={`View full size: ${p.caption}`}
+                aria-label={`${T.fullSize}: ${p.caption}`}
                 title={p.caption}
               >
-                <img src={`/media/process/${p.name}-thumb.webp`} alt={`${project.title} design process: ${p.caption}`} width="480" height="360" loading="lazy" decoding="async" class="aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.06]" />
+                <img src={`/media/process/${p.name}-thumb.webp`} alt={`${project.title} — ${T.designProcess}: ${p.caption}`} width="480" height="360" loading="lazy" decoding="async" class="aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.06]" />
               </a>
             </li>
           ))}
         </ul>
 
-        <dialog class="proc-lightbox" data-proc-lightbox aria-label="Design process viewer">
+        <dialog class="proc-lightbox" data-proc-lightbox aria-label={T.viewer} dir="ltr">
           <figure>
             <img data-proc-img alt="" />
             <figcaption class="mt-3 flex items-center justify-between gap-4 text-sm text-white/80">
@@ -191,25 +277,25 @@ const inds = industriesFor(project.slug);
               <span class="shrink-0 tabular-nums text-white/50" data-proc-count></span>
             </figcaption>
           </figure>
-          <button type="button" class="proc-btn proc-close" data-proc-close aria-label="Close">✕</button>
-          {project.process.length > 1 && <button type="button" class="proc-btn proc-prev" data-proc-step="-1" aria-label="Previous image">‹</button>}
-          {project.process.length > 1 && <button type="button" class="proc-btn proc-next" data-proc-step="1" aria-label="Next image">›</button>}
+          <button type="button" class="proc-btn proc-close" data-proc-close aria-label={T.close}>✕</button>
+          {project.process.length > 1 && <button type="button" class="proc-btn proc-prev" data-proc-step="-1" aria-label={T.prevImg}>‹</button>}
+          {project.process.length > 1 && <button type="button" class="proc-btn proc-next" data-proc-step="1" aria-label={T.nextImg}>›</button>}
         </dialog>
       </section>
     )}
   </article>
 
   <section class="container-x border-t border-line pt-16" aria-labelledby="next-title">
-    <p class="eyebrow">Next project</p>
-    <h2 id="next-title" class="sr-only">Next project</h2>
+    <p class="eyebrow">{T.nextProject}</p>
+    <h2 id="next-title" class="sr-only">{T.nextProject}</h2>
     <div class="mt-8 max-w-xl">
       <ProjectCard project={next} mediaIndex={next.media.length > 1 ? 1 : 0} frameClass="aspect-[16/10]" />
     </div>
   </section>
 
   <section class="container-x pt-20 sm:pt-28" aria-labelledby="related-title">
-    <p class="eyebrow">More work</p>
-    <h2 id="related-title" class="mt-5 font-display text-3xl font-medium sm:text-4xl">Related 3D product animation projects</h2>
+    <p class="eyebrow">{T.moreWork}</p>
+    <h2 id="related-title" class="mt-5 font-display text-3xl font-medium sm:text-4xl">{T.related}</h2>
     <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {related.map((p) => <ProjectCard project={p} mediaIndex={p.media.length > 1 ? 1 : 0} headingLevel="h3" frameClass="aspect-[4/5]" />)}
     </div>

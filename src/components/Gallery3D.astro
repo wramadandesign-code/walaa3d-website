@@ -9,23 +9,55 @@
  * - No JS: plain scroll-snap row. Reduced motion: no scaling / smooth scrolling.
  */
 import Icon from './Icon.astro';
-import { gallery } from '@/data/gallery';
-import { projects } from '@/data/projects';
+import { galleryIn } from '@/data/gallery';
+import { projectsIn } from '@/data/projects';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    eyebrow: "تصوّر المنتجات",
+    title: "صور من الاستوديو",
+    intro: "صور واقعية من مشاريع حديثة — خامات وضوء وتفاصيل، مبنية من النماذج ثلاثية الأبعاد نفسها المستخدمة في الأنيميشن.",
+    studio: "صورة من الاستوديو",
+    prev: "الصورة السابقة",
+    next: "الصورة التالية",
+    renders: "صورة. استخدم مفاتيح الأسهم يمينًا ويسارًا للتصفح.",
+    drag: "اسحب",
+    view: "عرض",
+    enlarge: "تكبير",
+    viewProject: "عرض المشروع",
+    viewer: "عارض الصور",
+    close: "إغلاق",
+  }
+  : {
+    eyebrow: "Product visualization",
+    title: "Renders from the studio",
+    intro: "Photoreal stills from recent projects — materials, light and detail, built from the same 3D models as the animations.",
+    studio: "Studio render",
+    prev: "Previous render",
+    next: "Next render",
+    renders: "renders. Use left and right arrow keys to browse.",
+    drag: "Drag",
+    view: "View",
+    enlarge: "Enlarge",
+    viewProject: "View project",
+    viewer: "Render viewer",
+    close: "Close",
+  };
 
 interface Props { eyebrow?: string; title?: string; intro?: string; id?: string }
-const {
-  eyebrow = 'Product visualization',
-  title = 'Renders from the studio',
-  intro = 'Photoreal stills from recent projects — materials, light and detail, built from the same 3D models as the animations.',
-  id = 'renders',
-} = Astro.props;
+const gallery = galleryIn(lang);
+const projects = projectsIn(lang);
+const pre = ar ? '/ar' : '';
+const { eyebrow = T.eyebrow, title = T.title, intro = T.intro, id = 'renders' } = Astro.props;
 const n = gallery.length;
-const projectTitle = (slug?: string) => projects.find((p) => p.slug === slug)?.title ?? 'Studio render';
+const projectTitle = (slug?: string) => projects.find((p) => p.slug === slug)?.title ?? T.studio;
 const items = gallery.map((s) => ({
   src: `/media/gallery/${s.slug}.webp`,
   alt: s.alt,
   title: projectTitle(s.project),
-  project: s.project ? `/work/${s.project}/` : '',
+  project: s.project ? `${pre}/work/${s.project}/` : '',
 }));
 ---
 
@@ -39,24 +71,24 @@ const items = gallery.map((s) => ({
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-canvas/65 sm:text-lg">{intro}</p>
     </div>
     <div class="strip-controls flex items-center gap-3" data-reveal style="--reveal-delay:120ms">
-      <span class="mr-2 font-display text-sm tabular-nums text-canvas/50" aria-hidden="true"><span class="text-canvas" data-strip-count>01</span> / {String(n).padStart(2, '0')}</span>
-      <button type="button" class="ctrl-btn" data-strip-prev aria-label="Previous render">←</button>
-      <button type="button" class="ctrl-btn" data-strip-next aria-label="Next render">→</button>
+      <span class="me-2 font-display text-sm tabular-nums text-canvas/50" aria-hidden="true"><span class="text-canvas" data-strip-count>01</span> / {String(n).padStart(2, '0')}</span>
+      <button type="button" class="ctrl-btn" data-strip-prev aria-label={T.prev}>←</button>
+      <button type="button" class="ctrl-btn" data-strip-next aria-label={T.next}>→</button>
     </div>
   </div>
 
-  <div class="strip-wrap relative mt-10 sm:mt-14">
+  <div class="strip-wrap relative mt-10 sm:mt-14" dir="ltr">
     <ul
       class="strip"
       data-strip
       tabindex="0"
       aria-roledescription="carousel"
-      aria-label={`${title} — ${n} renders. Use left and right arrow keys to browse.`}
-      data-cursor="Drag"
+      aria-label={`${title} — ${n} ${T.renders}`}
+      data-cursor={T.drag}
     >
       {gallery.map((s, i) => (
         <li class="strip-card" style="--f:0">
-          <button type="button" data-strip-open={i} data-cursor="View" aria-label={`Enlarge: ${s.alt}`}>
+          <button type="button" data-strip-open={i} data-cursor={T.view} aria-label={`${T.enlarge}: ${s.alt}`}>
             <img src={`/media/gallery/${s.slug}-card.webp`} alt={s.alt} width="420" height="560" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
           </button>
         </li>
@@ -72,22 +104,22 @@ const items = gallery.map((s) => ({
         <p class="mt-2 text-canvas/75" data-strip-alt>{items[0].alt}</p>
       </div>
       <a href={items[0].project || '/work/'} class="link-underline inline-flex items-center gap-2 text-sm font-medium text-gold-light" data-strip-link>
-        View project <Icon name="arrow" class="size-4" />
+        {T.viewProject} <Icon name="arrow" class="arrow size-4" />
       </a>
     </div>
   </div>
 
-  <dialog class="strip-lightbox" data-strip-lightbox aria-label="Render viewer">
+  <dialog class="strip-lightbox" data-strip-lightbox aria-label={T.viewer} dir="ltr">
     <figure>
       <img data-lb-img alt="" />
       <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-4 text-sm text-canvas/80">
         <span data-lb-caption></span>
-        <a data-lb-link href="#" class="link-underline text-gold">View project</a>
+        <a data-lb-link href="#" class="link-underline text-gold">{T.viewProject}</a>
       </figcaption>
     </figure>
-    <button type="button" class="lb-btn left-4" data-lb-prev aria-label="Previous render">←</button>
-    <button type="button" class="lb-btn right-4" data-lb-next aria-label="Next render">→</button>
-    <button type="button" class="lb-close" data-lb-close aria-label="Close"><Icon name="close" class="size-5" /></button>
+    <button type="button" class="lb-btn left-4" data-lb-prev aria-label={T.prev}>←</button>
+    <button type="button" class="lb-btn right-4" data-lb-next aria-label={T.next}>→</button>
+    <button type="button" class="lb-close" data-lb-close aria-label={T.close}><Icon name="close" class="size-5" /></button>
   </dialog>
 </section>
 

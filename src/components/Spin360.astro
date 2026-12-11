@@ -7,12 +7,14 @@
 interface Props { name: string; frames: number; width: number; height: number; alt: string }
 const { name, frames, width, height, alt } = Astro.props;
 const src = (i: number) => `/media/spin/${name}/${String(i).padStart(2, '0')}.webp`;
+import { getLang } from '@/i18n';
+const ar = getLang(Astro.url) === 'ar';
 ---
 
-<figure class="spin360 relative select-none overflow-hidden rounded-2xl bg-surface ring-1 ring-line" style={`aspect-ratio:${width}/${height}`} data-spin={name} data-frames={frames}>
+<figure dir="ltr" class="spin360 relative select-none overflow-hidden rounded-2xl bg-surface ring-1 ring-line" style={`aspect-ratio:${width}/${height}`} data-spin={name} data-frames={frames}>
   <img src={src(1)} alt={alt} width={width} height={height} loading="lazy" decoding="async" draggable="false" class="h-full w-full cursor-grab object-contain active:cursor-grabbing" data-spin-img />
-  <button type="button" class="absolute inset-0 h-full w-full cursor-grab opacity-0 active:cursor-grabbing" aria-label={`Rotate ${alt}: drag or use the arrow keys`} data-spin-pad></button>
-  <figcaption class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-ink/80 px-4 py-1.5 text-xs font-medium text-canvas">⟲ Drag to rotate 360°</figcaption>
+  <button type="button" class="absolute inset-0 h-full w-full cursor-grab opacity-0 active:cursor-grabbing" aria-label={ar ? `تدوير ${alt}: اسحب أو استخدم مفاتيح الأسهم` : `Rotate ${alt}: drag or use the arrow keys`} data-spin-pad></button>
+  <figcaption class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-ink/80 px-4 py-1.5 text-xs font-medium text-canvas">⟲ {ar ? 'اسحب للتدوير 360°' : 'Drag to rotate 360°'}</figcaption>
 </figure>
 
 <script>

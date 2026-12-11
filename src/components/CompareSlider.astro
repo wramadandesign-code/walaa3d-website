@@ -5,10 +5,12 @@
  * Works with mouse, touch and keyboard (the range input); without JS it shows the render with the CAD half.
  */
 interface Props { before: string; after: string; width: number; height: number; beforeLabel?: string; afterLabel?: string; alt: string }
-const { before, after, width, height, beforeLabel = 'CAD model', afterLabel = 'Final render', alt } = Astro.props;
+import { getLang } from '@/i18n';
+const ar = getLang(Astro.url) === 'ar';
+const { before, after, width, height, beforeLabel = ar ? 'نموذج CAD' : 'CAD model', afterLabel = ar ? 'الريندر النهائي' : 'Final render', alt } = Astro.props;
 ---
 
-<figure class="compare relative overflow-hidden rounded-2xl bg-night ring-1 ring-line" style={`aspect-ratio:${width}/${height}; --pos:50%`} data-compare>
+<figure dir="ltr" class="compare relative overflow-hidden rounded-2xl bg-night ring-1 ring-line" style={`aspect-ratio:${width}/${height}; --pos:50%`} data-compare>
   <img src={`/media/compare/${after}.webp`} alt={`${alt} — ${afterLabel.toLowerCase()}`} width={width} height={height} loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
   <img src={`/media/compare/${before}.webp`} alt={`${alt} — ${beforeLabel.toLowerCase()}`} width={width} height={height} loading="lazy" decoding="async" class="compare-before absolute inset-0 h-full w-full object-cover" />
   <span class="pointer-events-none absolute left-3 top-3 rounded-full bg-ink/80 px-3 py-1 text-xs font-medium text-canvas">{beforeLabel}</span>

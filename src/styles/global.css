@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jost';
+@import '@fontsource-variable/cairo';
 
 /* ------------------------------------------------------------------
    Design tokens — light gray theme with light gold accents.
@@ -179,3 +180,18 @@ html.has-cursor .cursor { display: grid; }
 .promo-over [data-promo] { display: none !important; }
 .promo-over [data-promo-alt] { display: block; }
 .promo-badge[hidden] { display: none; }
+
+
+/* ---------- Arabic (lang="ar", dir="rtl") ----------
+   Cairo (Arabic + Latin) for all text on Arabic pages.
+   Arabic letters must join, so no letter-spacing; mirror direction arrows. */
+html[lang='ar'] {
+  --font-sans: 'Cairo Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cairo Variable', 'Jost Variable', ui-sans-serif, system-ui, sans-serif;
+}
+html[lang='ar'] body *:not(.ltr):not(.ltr *) { letter-spacing: 0 !important; }
+html[lang='ar'] .prose-body, html[lang='ar'] .article { line-height: 1.85; }
+html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] h3, html[lang='ar'] .font-display { line-height: 1.3 !important; }
+html[dir='rtl'] .arrow, html[dir='rtl'] .flip-rtl { transform: scaleX(-1); }
+html[dir='rtl'] .btn:hover .arrow { translate: -0.25rem 0; }
+.ltr { direction: ltr; unicode-bidi: isolate; }

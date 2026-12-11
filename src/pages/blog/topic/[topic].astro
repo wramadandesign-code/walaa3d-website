@@ -3,16 +3,33 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import BlogListing from '@/components/BlogListing.astro';
 import CtaBand from '@/components/CtaBand.astro';
-import { getPosts, blogTopics, type BlogTopic } from '@/lib/blog';
+import { getPosts, blogTopics, topicsIn } from '@/lib/blog';
 import { originOf } from '@/config/urls';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    blogName: " — مدونة Walaa 3D",
+    articles: ": مقالات",
+    blog: "المدونة",
+    topic: "موضوع في المدونة",
+  }
+  : {
+    blogName: " — Walaa 3D blog",
+    articles: " Articles",
+    blog: "Blog",
+    topic: "Blog topic",
+  };
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
-  return blogTopics.filter((t) => posts.some((p) => p.data.category === t.key)).map((t) => ({ params: { topic: t.slug }, props: { topic: t } }));
+  const posts = await getPosts('en');
+  return blogTopics.filter((t) => posts.some((p) => p.data.category === t.key)).map((t) => ({ params: { topic: t.slug } }));
 }
 
-const { topic } = Astro.props as { topic: BlogTopic };
-const all = await getPosts();
+const topic = topicsIn(lang).find((t) => t.slug === Astro.params.topic)!;
+const pre = ar ? '/ar' : '';
+const all = await getPosts(lang);
 const posts = all.filter((p) => p.data.category === topic.key);
 const origin = originOf(Astro.site!);
 
@@ -20,23 +37,24 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `${topic.label} — Walaa 3D blog`,
+    name: `${topic.label}${T.blogName}`,
     description: topic.intro,
-    url: `${origin}/blog/topic/${topic.slug}/`,
-    isPartOf: { '@id': `${origin}/blog/#blog` },
-    hasPart: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${origin}/blog/${p.id}/` })),
+    url: `${origin}${pre}/blog/topic/${topic.slug}/`,
+    isPartOf: { '@id': `${origin}${pre}/blog/#blog` },
+    hasPart: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${origin}${pre}/blog/${p.id}/` })),
   },
 ];
 ---
 
 <BaseLayout
-  title={`${topic.label} Articles`}
+  title={`${topic.label}${T.articles}`}
   description={topic.intro}
-  breadcrumbs={[{ name: 'Blog', href: '/blog/' }, { name: topic.label, href: `/blog/topic/${topic.slug}/` }]}
+  breadcrumbs={[{ name: T.blog, href: '/blog/' }, { name: topic.label, href: `/blog/topic/${topic.slug}/` }]}
   schema={schema}
+  noTranslation
 >
   <section class="container-x pb-12 pt-36 sm:pt-44">
-    <SectionHeader as="h1" eyebrow="Blog topic" title={topic.label} intro={topic.intro} />
+    <SectionHeader as="h1" eyebrow={T.topic} title={topic.label} intro={topic.intro} />
   </section>
 
   <BlogListing all={all} posts={posts} active={topic.slug} />

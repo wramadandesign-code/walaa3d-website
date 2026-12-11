@@ -19,6 +19,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/thank-you'),
+      // English at the root, Arabic under /ar/ → hreflang links in the sitemap
+      i18n: { defaultLocale: 'en', locales: { en: 'en', ar: 'ar' } },
     }),
     // Source code uses root-relative links ("/work/", "/media/…"); this prefixes them with `base` at build time.
     basePathLinks(),

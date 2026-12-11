@@ -1,3 +1,6 @@
+import type { Lang } from '@/i18n';
+import { projectsAr } from './projects.ar';
+
 /**
  * Portfolio projects. Client brand names are intentionally NOT used (no public permission).
  * Media lives in /public/media — see CLAUDE.md "Media pipeline" for how to add or replace videos.
@@ -48,10 +51,11 @@ export interface Project {
 }
 
 /** "Industrial design" / "Mechanical design" when the studio also designed the product, else null */
-export const designCredit = (p: Project) => (p.industrialDesign ? 'Industrial design' : p.mechanicalDesign ? 'Mechanical design' : null);
+export const designCredit = (p: Project, lang: Lang = 'en') =>
+  p.industrialDesign ? (lang === 'ar' ? 'تصميم صناعي' : 'Industrial design') : p.mechanicalDesign ? (lang === 'ar' ? 'تصميم ميكانيكي' : 'Mechanical design') : null;
 const titleCase = (t: string) => t.split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 /** project type with the design credit, e.g. "Mechanical Design + Product Visualization" */
-export const fullType = (p: Project) => { const c = designCredit(p); return c ? `${titleCase(c)} + ${p.type}` : p.type; };
+export const fullType = (p: Project, lang: Lang = 'en') => { const c = designCredit(p, lang); return c ? `${lang === 'ar' ? c : titleCase(c)} + ${p.type}` : p.type; };
 
 export const projects: Project[] = [
   {
@@ -324,3 +328,18 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+/** Projects with text in the page language (Arabic text in projects.ar.ts; media/numbers unchanged). */
+const toAr = (p: Project): Project => {
+  const a = projectsAr[p.slug];
+  if (!a) return p;
+  const { mediaLabels, captions, ...text } = a;
+  return {
+    ...p,
+    ...text,
+    media: p.media.map((m, i) => ({ ...m, label: mediaLabels?.[i] ?? m.label })),
+    process: p.process?.map((x, i) => ({ ...x, caption: captions?.[i] ?? x.caption })),
+  };
+};
+export const projectsIn = (lang: Lang): Project[] => (lang === 'ar' ? projects.map(toAr) : projects);
+export const getProjectIn = (slug: string, lang: Lang) => projectsIn(lang).find((p) => p.slug === slug);

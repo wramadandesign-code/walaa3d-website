@@ -183,3 +183,16 @@ export const industries: Industry[] = [
 export const getIndustry = (slug: string) => industries.find((i) => i.slug === slug);
 /** Industry pages that feature this project (used for links from project pages). */
 export const industriesFor = (projectSlug: string) => industries.filter((i) => i.projects.includes(projectSlug));
+
+import type { Lang } from '@/i18n';
+import { industriesAr } from './industries.ar';
+/** Industries in the page language (Arabic text in industries.ar.ts). */
+export const industriesIn = (lang: Lang): Industry[] =>
+  lang === 'ar'
+    ? industries.map((i) => {
+        const { heroLabel, gridLabels, ...a } = industriesAr[i.slug];
+        return { ...i, ...a, hero: { ...i.hero, label: heroLabel }, heroGrid: i.heroGrid?.map((g, k) => ({ ...g, label: gridLabels?.[k] ?? g.label })) };
+      })
+    : industries;
+export const getIndustryIn = (slug: string, lang: Lang) => industriesIn(lang).find((i) => i.slug === slug);
+export const industriesForIn = (projectSlug: string, lang: Lang) => industriesIn(lang).filter((i) => i.projects.includes(projectSlug));

@@ -4,10 +4,18 @@ import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
 import AskAI from './AskAI.astro';
 import { site, whatsappUrl, telUrl } from '@/config/site';
-import { services } from '@/data/services';
-import { projects } from '@/data/projects';
-import { industries } from '@/data/industries';
+import { servicesIn } from '@/data/services';
+import { projectsIn } from '@/data/projects';
+import { industriesIn } from '@/data/industries';
+import { getLang } from '@/i18n';
+import { ui } from '@/i18n/ui';
 
+const lang = getLang(Astro.url);
+const t = ui(lang);
+const f = t.footer;
+const services = servicesIn(lang);
+const projects = projectsIn(lang);
+const industries = industriesIn(lang);
 const wa = whatsappUrl();
 const year = new Date().getFullYear();
 ---
@@ -17,68 +25,68 @@ const year = new Date().getFullYear();
     <div class="md:col-span-4">
       <a href="/" aria-label="Walaa 3D Animation — home"><Logo /></a>
       <p class="mt-6 max-w-sm text-sm leading-relaxed text-ink-soft">
-        Cinematic 3D product animation and product visualization for brands, startups and manufacturers — by {site.person}.
+        {f.blurb(site.person)}
       </p>
       <div class="mt-6 flex flex-wrap gap-2">
-        <a href={`mailto:${site.contact.email}`} class="btn btn-ghost !px-4 !py-2.5"><Icon name="mail" class="size-4" /> {site.contact.email}</a>
+        <a href={`mailto:${site.contact.email}`} class="btn btn-ghost !px-4 !py-2.5"><Icon name="mail" class="size-4" /> <span class="ltr">{site.contact.email}</span></a>
         {wa && <a href={wa} target="_blank" rel="noopener" class="btn btn-ghost !px-4 !py-2.5"><Icon name="whatsapp" class="size-4" /> WhatsApp</a>}
         <a href={telUrl} class="btn btn-ghost !px-4 !py-2.5"><Icon name="phone" class="size-4" /> <span dir="ltr">{site.contact.phoneDisplay}</span></a>
       </div>
       <div class="mt-8">
-        <p class="eyebrow">Follow the work</p>
+        <p class="eyebrow">{f.follow}</p>
         <SocialLinks variant="pill" class="mt-4" />
       </div>
       <AskAI class="mt-8" />
     </div>
 
-    <nav aria-label="Services and pricing" class="md:col-span-3 md:col-start-6">
-      <h2 class="eyebrow">Services</h2>
+    <nav aria-label={f.servicesNav} class="md:col-span-3 md:col-start-6">
+      <h2 class="eyebrow">{f.services}</h2>
       <ul class="mt-5 space-y-3 text-sm">
         {services.map((s) => <li><a href={`/services/${s.slug}/`} class="link-underline">{s.title}</a></li>)}
-        <li><a href="/3d-animation-for-agencies/" class="link-underline">For agencies (white-label)</a></li>
+        <li><a href="/3d-animation-for-agencies/" class="link-underline">{f.forAgencies}</a></li>
       </ul>
 
-      <h2 class="eyebrow mt-10">Pricing</h2>
+      <h2 class="eyebrow mt-10">{f.pricing}</h2>
       <ul class="mt-5 space-y-3 text-sm">
-        <li><a href="/pricing/" class="link-underline">Packages &amp; prices</a></li>
-        <li><a href="/quote/" class="link-underline">Instant quote calculator</a></li>
+        <li><a href="/pricing/" class="link-underline">{f.packages}</a></li>
+        <li><a href="/quote/" class="link-underline">{f.calculator}</a></li>
       </ul>
     </nav>
 
-    <nav aria-label="Selected work" class="md:col-span-2">
-      <h2 class="eyebrow">Work</h2>
+    <nav aria-label={f.workNav} class="md:col-span-2">
+      <h2 class="eyebrow">{f.work}</h2>
       <ul class="mt-5 space-y-3 text-sm">
         {projects.slice(0, 5).map((p) => <li><a href={`/work/${p.slug}/`} class="link-underline">{p.title}</a></li>)}
       </ul>
 
-      <h2 class="eyebrow mt-10">Industries</h2>
+      <h2 class="eyebrow mt-10">{f.industries}</h2>
       <ul class="mt-5 space-y-3 text-sm">
         {industries.map((i) => <li><a href={`/industries/${i.slug}/`} class="link-underline">{i.name}</a></li>)}
       </ul>
     </nav>
 
-    <nav aria-label="Studio and legal" class="md:col-span-2">
-      <h2 class="eyebrow">Studio</h2>
+    <nav aria-label={f.studioNav} class="md:col-span-2">
+      <h2 class="eyebrow">{f.studio}</h2>
       <ul class="mt-5 space-y-3 text-sm">
-        <li><a href="/about/" class="link-underline">About</a></li>
-        <li><a href="/blog/" class="link-underline">Blog</a></li>
-        <li><a href="/#process" class="link-underline">Process</a></li>
-        <li><a href="/contact/" class="link-underline">Start a Project</a></li>
+        <li><a href="/about/" class="link-underline">{t.nav.about}</a></li>
+        <li><a href="/blog/" class="link-underline">{t.nav.blog}</a></li>
+        <li><a href="/#process" class="link-underline">{t.nav.process}</a></li>
+        <li><a href="/contact/" class="link-underline">{t.startProject}</a></li>
       </ul>
 
-      <h2 class="eyebrow mt-10">Legal</h2>
+      <h2 class="eyebrow mt-10">{f.legal}</h2>
       <ul class="mt-5 space-y-3 text-sm">
-        <li><a href="/privacy/" class="link-underline">Privacy Policy</a></li>
-        <li><a href="/terms/" class="link-underline">Terms &amp; Conditions</a></li>
+        <li><a href="/privacy/" class="link-underline">{f.privacy}</a></li>
+        <li><a href="/terms/" class="link-underline">{f.terms}</a></li>
       </ul>
     </nav>
   </div>
 
   <div class="container-x flex flex-col gap-3 border-t border-line py-6 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between">
-    <p>© {year} {site.person} · {site.brand}. All rights reserved.</p>
+    <p>© {year} {site.person} · {site.brand}. {f.rights}</p>
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-      <a href="/privacy/" class="link-underline text-ink-soft hover:text-ink">Privacy Policy</a>
-      <a href="/terms/" class="link-underline text-ink-soft hover:text-ink">Terms &amp; Conditions</a>
+      <a href="/privacy/" class="link-underline text-ink-soft hover:text-ink">{f.privacy}</a>
+      <a href="/terms/" class="link-underline text-ink-soft hover:text-ink">{f.terms}</a>
       <span>{site.contact.location}</span>
     </div>
   </div>

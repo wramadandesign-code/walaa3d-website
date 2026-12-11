@@ -5,38 +5,111 @@ import SectionHeader from '@/components/SectionHeader.astro';
 import VideoLoop from '@/components/VideoLoop.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import { site } from '@/config/site';
-
-const values = [
-  { title: 'Accuracy first', text: 'Your product is modeled from CAD or references and checked against them — proportions, materials and details stay true to the real thing.' },
-  { title: 'Story over spectacle', text: 'Every camera move has a job: to show a feature, explain a mechanism or build desire. Beautiful, but always purposeful.' },
-  { title: 'Made for real channels', text: 'Deliverables are planned for where they will live — website hero, product page, Reels, trade-show screen or pitch deck.' },
-];
-const origin = originOf(Astro.site!);
-const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: `About ${site.person}`, url: `${origin}/about/`, mainEntity: { '@id': `${origin}/#person` } }];
 import Testimonials from '@/components/Testimonials.astro';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    values: [{"title": "الدقة أولًا", "text": "يُنمذج منتجك من ملفات CAD أو المراجع ويُراجع مقابلها — فتبقى النِّسب والخامات والتفاصيل وفية للمنتج الحقيقي."}, {"title": "القصة قبل الإبهار", "text": "لكل حركة كاميرا مهمة: إظهار ميزة، أو شرح آلية، أو صنع رغبة. جميلة، لكن هادفة دائمًا."}, {"title": "مصمّم لقنوات حقيقية", "text": "تُخطَّط المخرجات حسب مكان عرضها — واجهة الموقع، صفحة المنتج، الريلز، شاشة المعرض أو عرض المستثمرين."}],
+    about: "من أنا",
+    aboutPerson: "عن ولاء رمضان",
+    desc: "ولاء رمضان أخصائية تصوّر المنتجات ثلاثي الأبعاد والأنيميشن التقني، بخبرة في التصميم الصناعي والهندسة الميكانيكية.",
+    h1: "مرحبًا، أنا ولاء. أبعث الحياة في المنتجات بتقنية ثلاثية الأبعاد.",
+    p1: "أنا أخصائية تصوّر المنتجات ثلاثي الأبعاد والأنيميشن التقني، بخبرة في التصميم الصناعي والهندسة الميكانيكية. أصنع تصوّرات واقعية للمنتجات وأنيميشن منتجات سينمائيًا ودقيقًا تقنيًا للعلامات التجارية والشركات الناشئة والمصنّعين.",
+    p2: "لأنني آتية من التصميم الصناعي والهندسة الميكانيكية، لا أكتفي بجعل المنتجات تبدو جميلة — بل أفهم كيف تُبنى وكيف تعمل، وما الذي يميّزها، وأي التفاصيل يحتاج عملاؤك أن يروها. أجمع بين التصميم ثلاثي الأبعاد والتصوّر وسير العمل بمساعدة الذكاء الاصطناعي لصنع محتوى منتجات جذاب بكفاءة.",
+    start: "ابدأ مشروعك",
+    person: "ولاء رمضان",
+    photoAlt: "ولاء رمضان، أخصائية تصوّر المنتجات ثلاثي الأبعاد والأنيميشن التقني",
+    byWalaa: "أنيميشن منظر مفكك من ولاء",
+    roleShort: "تصوّر ثلاثي الأبعاد وأنيميشن تقني",
+    howEyebrow: "طريقتي في العمل",
+    howTitle: "مبادئ وراء كل مشروع",
+    glance: "لمحة سريعة",
+    facts: "حقائق سريعة",
+    who: "من",
+    studio: "الاستوديو",
+    clients: "العملاء",
+    mainService: "الخدمة الرئيسية",
+    also: "أيضًا",
+    input: "المدخلات",
+    delivery: "التسليم",
+    contact: "التواصل",
+    roleFull: "أخصائية تصوّر المنتجات ثلاثي الأبعاد والأنيميشن التقني بخبرة في التصميم الصناعي والهندسة الميكانيكية",
+    basedIn: "، ومقره القاهرة، مصر",
+    clientsV: "علامات تجارية وشركات ناشئة ومصنّعون حول العالم (تعاون عن بُعد بالعربية أو الإنجليزية)",
+    mainV: "أنيميشن المنتجات ثلاثي الأبعاد: إعلانات، كشف المنتجات، مناظر مفككة، أنيميشن آليات وفيديوهات إطلاق",
+    alsoV: "تصوّر واقعي للمنتجات ودعم تصميم المنتجات والتصميم الصناعي",
+    inputV: "ملفات CAD (STEP وIGES وSolidWorks وRhino وOBJ وFBX) أو صور ورسومات",
+    deliveryV: "MP4 بمقاسات 16:9 و9:16 و1:1 و4:5 حتى دقة 4K، إلى جانب صور ثابتة",
+    industries: "القطاعات",
+    love: "منتجات أحب تحريكها",
+    pills: [["الروبوتات", "/industries/robotics-animation/"], ["الإلكترونيات الاستهلاكية", "/industries/consumer-electronics-animation/"], ["أجهزة المنزل الذكي"], ["الأجهزة الطبية", "/industries/medical-device-animation/"], ["الأجهزة المنزلية", "/industries/home-appliance-visualization/"], ["المجوهرات", "/industries/jewelry-3d-animation/"], ["المعدات الصناعية"], ["الأجهزة القابلة للارتداء", "/industries/consumer-electronics-animation/"], ["الشركات الناشئة في الأجهزة"]],
+  }
+  : {
+    values: [{"title": "Accuracy first", "text": "Your product is modeled from CAD or references and checked against them — proportions, materials and details stay true to the real thing."}, {"title": "Story over spectacle", "text": "Every camera move has a job: to show a feature, explain a mechanism or build desire. Beautiful, but always purposeful."}, {"title": "Made for real channels", "text": "Deliverables are planned for where they will live — website hero, product page, Reels, trade-show screen or pitch deck."}],
+    about: "About",
+    aboutPerson: "About Walaa Ramadan",
+    desc: "Walaa Ramadan is a 3D product visualization and technical animation specialist with industrial design and mechanical engineering expertise.",
+    h1: "Hi, I'm Walaa. I bring products to life in 3D.",
+    p1: "I'm a 3D Product Visualization & Technical Animation Specialist with industrial design and mechanical engineering expertise. I create photoreal product visualizations and cinematic, technically accurate product animations for brands, startups and manufacturers.",
+    p2: "Because I come from industrial design and mechanical engineering, I don't just make things look good — I understand how they are built and how they work, what makes them different and which details your customers need to see. I combine 3D design, visualization and AI-assisted workflows to create engaging product content, efficiently.",
+    start: "Start a Project",
+    person: "Walaa Ramadan",
+    photoAlt: "Walaa Ramadan, 3D product visualization and technical animation specialist",
+    byWalaa: "Exploded view animation by Walaa",
+    roleShort: "3D Visualization & Technical Animation",
+    howEyebrow: "How I work",
+    howTitle: "Principles behind every project",
+    glance: "At a glance",
+    facts: "Quick facts",
+    who: "Who",
+    studio: "Studio",
+    clients: "Clients",
+    mainService: "Main service",
+    also: "Also",
+    input: "Input",
+    delivery: "Delivery",
+    contact: "Contact",
+    roleFull: "3D Product Visualization & Technical Animation Specialist with Industrial Design and Mechanical Engineering expertise",
+    basedIn: ", based in Cairo, Egypt",
+    clientsV: "Brands, startups and manufacturers worldwide (remote collaboration in English)",
+    mainV: "3D product animation: commercials, reveals, exploded views, mechanism and launch videos",
+    alsoV: "Photoreal product visualization and product & industrial design support",
+    inputV: "CAD files (STEP, IGES, SolidWorks, Rhino, OBJ, FBX) or photos and sketches",
+    deliveryV: "MP4 in 16:9, 9:16, 1:1 and 4:5, up to 4K, plus still renders",
+    industries: "Industries",
+    love: "Products I love to animate",
+    pills: [["Robotics", "/industries/robotics-animation/"], ["Consumer electronics", "/industries/consumer-electronics-animation/"], ["Smart home devices"], ["Medical devices", "/industries/medical-device-animation/"], ["Home appliances", "/industries/home-appliance-visualization/"], ["Jewelry", "/industries/jewelry-3d-animation/"], ["Industrial equipment"], ["Wearables", "/industries/consumer-electronics-animation/"], ["Hardware startups"]],
+  };
+
+const values = T.values;
+const pre = ar ? '/ar' : '';
+const origin = originOf(Astro.site!);
+const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: T.aboutPerson, url: `${origin}${pre}/about/`, mainEntity: { '@id': `${origin}/#person` } }];
 ---
 
 <BaseLayout
-  title={`About ${site.person}`}
-  description={`${site.person} is a 3D product visualization and technical animation specialist with industrial design and mechanical engineering expertise.`}
-  breadcrumbs={[{ name: 'About', href: '/about/' }]}
+  title={T.aboutPerson}
+  description={T.desc}
+  breadcrumbs={[{ name: T.about, href: '/about/' }]}
   schema={schema}
 >
   <section class="container-x grid gap-14 pb-20 pt-36 sm:pt-44 lg:grid-cols-12 lg:items-center">
     <div class="lg:col-span-6">
-      <SectionHeader as="h1" eyebrow="About" title="Hi, I'm Walaa. I bring products to life in 3D." />
+      <SectionHeader as="h1" eyebrow={T.about} title={T.h1} />
       <div class="mt-8 space-y-5" data-reveal>
-        <p class="prose-body">I'm a 3D Product Visualization &amp; Technical Animation Specialist with industrial design and mechanical engineering expertise. I create photoreal product visualizations and cinematic, technically accurate product animations for brands, startups and manufacturers.</p>
-        <p class="prose-body">Because I come from industrial design and mechanical engineering, I don't just make things look good — I understand how they are built and how they work, what makes them different and which details your customers need to see. I combine 3D design, visualization and AI-assisted workflows to create engaging product content, efficiently.</p>
+        <p class="prose-body">{T.p1}</p>
+        <p class="prose-body">{T.p2}</p>
       </div>
-      <a href="/contact/" class="btn btn-gold mt-10" data-reveal>Start a Project</a>
+      <a href="/contact/" class="btn btn-gold mt-10" data-reveal>{T.start}</a>
     </div>
     <figure class="relative lg:col-span-5 lg:col-start-8" data-reveal>
       <picture>
         <source srcset="/media/about/walaa-ramadan.webp" type="image/webp" />
         <img
           src="/media/about/walaa-ramadan.jpg"
-          alt={`${site.person}, 3D product visualization and technical animation specialist`}
+          alt={T.photoAlt}
           width="800"
           height="800"
           fetchpriority="high"
@@ -44,13 +117,13 @@ import Testimonials from '@/components/Testimonials.astro';
           class="aspect-square w-full rounded-[1.75rem] bg-mist object-cover ring-1 ring-line"
         />
       </picture>
-      <figcaption class="absolute -bottom-6 left-6 right-6 flex items-center gap-4 rounded-2xl bg-surface/95 p-4 shadow-xl ring-1 ring-line backdrop-blur sm:left-auto sm:-right-6 sm:max-w-xs">
+      <figcaption class="absolute -bottom-6 inset-x-6 flex items-center gap-4 rounded-2xl bg-surface/95 p-4 shadow-xl ring-1 ring-line backdrop-blur sm:start-auto sm:-end-6 sm:max-w-xs">
         <div class="size-14 shrink-0 overflow-hidden rounded-xl bg-night">
-          <VideoLoop name="handheld-device" label="Exploded view animation by Walaa" width={1080} height={1920} />
+          <VideoLoop name="handheld-device" label={T.byWalaa} width={1080} height={1920} />
         </div>
         <div>
-          <p class="font-display text-lg font-medium leading-tight">{site.person}</p>
-          <p class="mt-0.5 text-xs uppercase tracking-[0.14em] text-ink-soft">3D Visualization &amp; Technical Animation</p>
+          <p class="font-display text-lg font-medium leading-tight">{T.person}</p>
+          <p class="mt-0.5 text-xs uppercase tracking-[0.14em] text-ink-soft">{T.roleShort}</p>
         </div>
       </figcaption>
     </figure>
@@ -58,7 +131,7 @@ import Testimonials from '@/components/Testimonials.astro';
 
   <section class="border-y border-line bg-mist/60 py-24 sm:py-28" aria-labelledby="values-title">
     <div class="container-x">
-      <SectionHeader eyebrow="How I work" title="Principles behind every project" id="values-title" />
+      <SectionHeader eyebrow={T.howEyebrow} title={T.howTitle} id="values-title" />
       <div class="mt-12 grid gap-5 md:grid-cols-3">
         {values.map((v, i) => (
           <div class="rounded-[1.5rem] bg-surface p-8 ring-1 ring-line" data-reveal style={`--reveal-delay:${i * 80}ms`}>
@@ -74,19 +147,19 @@ import Testimonials from '@/components/Testimonials.astro';
   <section class="container-x pt-24" aria-labelledby="facts-title">
     <div class="grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4" data-reveal>
-        <p class="eyebrow">At a glance</p>
-        <h2 id="facts-title" class="mt-5 font-display text-4xl font-medium">Quick facts</h2>
+        <p class="eyebrow">{T.glance}</p>
+        <h2 id="facts-title" class="mt-5 font-display text-4xl font-medium">{T.facts}</h2>
       </div>
       <dl class="grid gap-px overflow-hidden rounded-[1.5rem] bg-line ring-1 ring-line sm:grid-cols-2 lg:col-span-8" data-reveal>
         {[
-          ['Who', `${site.person} — ${site.role}`],
-          ['Studio', `${site.brand}, based in Cairo, Egypt`],
-          ['Clients', 'Brands, startups and manufacturers worldwide (remote collaboration in English)'],
-          ['Main service', '3D product animation: commercials, reveals, exploded views, mechanism and launch videos'],
-          ['Also', 'Photoreal product visualization and product & industrial design support'],
-          ['Input', 'CAD files (STEP, IGES, SolidWorks, Rhino, OBJ, FBX) or photos and sketches'],
-          ['Delivery', 'MP4 in 16:9, 9:16, 1:1 and 4:5, up to 4K, plus still renders'],
-          ['Contact', `${site.contact.email} · ${site.contact.phoneDisplay}`],
+          [T.who, `${T.person} — ${T.roleFull}`],
+          [T.studio, `${site.brand}${T.basedIn}`],
+          [T.clients, T.clientsV],
+          [T.mainService, T.mainV],
+          [T.also, T.alsoV],
+          [T.input, T.inputV],
+          [T.delivery, T.deliveryV],
+          [T.contact, `${site.contact.email} · ${site.contact.phoneDisplay}`],
         ].map(([k, v]) => (
           <div class="bg-surface p-6">
             <dt class="text-xs uppercase tracking-[0.14em] text-ink-faint">{k}</dt>
@@ -99,15 +172,11 @@ import Testimonials from '@/components/Testimonials.astro';
 
   <section class="container-x grid gap-10 py-24 lg:grid-cols-12" aria-labelledby="industries-title">
     <div class="lg:col-span-4">
-      <p class="eyebrow">Industries</p>
-      <h2 id="industries-title" class="mt-5 font-display text-4xl font-medium">Products I love to animate</h2>
+      <p class="eyebrow">{T.industries}</p>
+      <h2 id="industries-title" class="mt-5 font-display text-4xl font-medium">{T.love}</h2>
     </div>
     <ul class="flex flex-wrap content-start gap-3 lg:col-span-8">
-      {[
-        ['Robotics', '/industries/robotics-animation/'], ['Consumer electronics', '/industries/consumer-electronics-animation/'], ['Smart home devices'],
-        ['Medical devices', '/industries/medical-device-animation/'], ['Home appliances', '/industries/home-appliance-visualization/'], ['Jewelry', '/industries/jewelry-3d-animation/'],
-        ['Industrial equipment'], ['Wearables', '/industries/consumer-electronics-animation/'], ['Hardware startups'],
-      ].map(([x, href]) => (
+      {T.pills.map(([x, href]) => (
         <li>{href ? <a href={href} class="inline-block rounded-full bg-surface px-5 py-3 font-display text-lg ring-1 ring-line transition-all hover:ring-gold">{x}</a> : <span class="inline-block rounded-full bg-surface px-5 py-3 font-display text-lg ring-1 ring-line">{x}</span>}</li>
       ))}
     </ul>

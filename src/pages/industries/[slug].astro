@@ -7,15 +7,71 @@ import VideoLoop from '@/components/VideoLoop.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Faq from '@/components/Faq.astro';
 import Icon from '@/components/Icon.astro';
-import { industries, type Industry } from '@/data/industries';
-import { projects } from '@/data/projects';
-import { services, process } from '@/data/services';
+import { industries as industriesEn, industriesIn } from '@/data/industries';
+import { projectsIn } from '@/data/projects';
+import { servicesIn, processIn } from '@/data/services';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    serviceType: "أنيميشن وتصوّر المنتجات ثلاثي الأبعاد",
+    worldwide: "حول العالم",
+    companies: "",
+    companiesPre: "شركات ",
+    industries: "القطاعات",
+    start: "ابدأ مشروعك",
+    instant: "عرض سعر فوري",
+    create: "ما أصنعه",
+    visualsFor: "مواد بصرية لعلامات {x}",
+    selected: "أعمال مختارة",
+    projectsOf: "مشاريع {x}",
+    allWork: "كل الأعمال",
+    why: "لماذا تعمل معي",
+    eng: "مواد بصرية بعقلية هندسية",
+    services: "الخدمات",
+    see: "راجع ",
+    packages: "الباقات والأسعار",
+    orGet: " أو احصل على ",
+    estimate: "تقدير فوري",
+    faq: "الأسئلة الشائعة: أنيميشن {x} ثلاثي الأبعاد",
+    others: "قطاعات أخرى",
+  }
+  : {
+    serviceType: "3D product animation and visualization",
+    worldwide: "Worldwide",
+    companies: " companies",
+    companiesPre: "",
+    industries: "Industries",
+    start: "Start a Project",
+    instant: "Instant quote",
+    create: "What I create",
+    visualsFor: "Visuals for {x} brands",
+    selected: "Selected work",
+    projectsOf: "{x} projects",
+    allWork: "All work",
+    why: "Why work with me",
+    eng: "Engineering-minded visuals",
+    services: "Services",
+    see: "See ",
+    packages: "packages & prices",
+    orGet: " or get an ",
+    estimate: "instant estimate",
+    faq: "{x} 3D animation FAQ",
+    others: "Other industries",
+  };
 
 export function getStaticPaths() {
-  return industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
+  return industriesEn.map((industry) => ({ params: { slug: industry.slug } }));
 }
 
-const { industry } = Astro.props as { industry: Industry };
+const industries = industriesIn(lang);
+const projects = projectsIn(lang);
+const services = servicesIn(lang);
+const process = processIn(lang);
+const industry = industries.find((i) => i.slug === Astro.params.slug)!;
+const pre = ar ? '/ar' : '';
+const nameLower = ar ? industry.name : industry.name.toLowerCase();
 const origin = originOf(Astro.site!);
 const work = industry.projects.map((s) => projects.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
 const others = industries.filter((i) => i.slug !== industry.slug);
@@ -25,12 +81,12 @@ const schema = [
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: industry.h1.charAt(0).toUpperCase() + industry.h1.slice(1),
-    serviceType: '3D product animation and visualization',
+    serviceType: T.serviceType,
     description: industry.seoDescription,
-    url: `${origin}/industries/${industry.slug}/`,
+    url: `${origin}${pre}/industries/${industry.slug}/`,
     provider: { '@id': `${origin}/#business` },
-    areaServed: 'Worldwide',
-    audience: { '@type': 'BusinessAudience', name: `${industry.name} companies` },
+    areaServed: T.worldwide,
+    audience: { '@type': 'BusinessAudience', name: `${T.companiesPre}${industry.name}${T.companies}` },
   },
   {
     '@context': 'https://schema.org',
@@ -44,12 +100,12 @@ const schema = [
   title={industry.seoTitle}
   description={industry.seoDescription}
   image={`/media/posters/${industry.hero.name}.jpg`}
-  breadcrumbs={[{ name: 'Industries', href: '/industries/' }, { name: industry.name, href: `/industries/${industry.slug}/` }]}
+  breadcrumbs={[{ name: T.industries, href: '/industries/' }, { name: industry.name, href: `/industries/${industry.slug}/` }]}
   schema={schema}
 >
   <section class="container-x pt-32 sm:pt-40">
     <nav aria-label="Breadcrumb" class="text-sm text-ink-soft" data-reveal>
-      <a href="/industries/" class="link-underline">Industries</a> <span class="mx-2 text-ink-faint">/</span> <span>{industry.name}</span>
+      <a href="/industries/" class="link-underline">{T.industries}</a> <span class="mx-2 text-ink-faint">/</span> <span>{industry.name}</span>
     </nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">
@@ -59,8 +115,8 @@ const schema = [
       <div class="lg:col-span-5" data-reveal>
         <p class="prose-body">{industry.intro}</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/contact/" class="btn btn-gold">Start a Project <Icon name="arrow" class="arrow size-4" /></a>
-          <a href="/quote/" class="btn btn-ghost">Instant quote</a>
+          <a href="/contact/" class="btn btn-gold">{T.start} <Icon name="arrow" class="arrow size-4" /></a>
+          <a href="/quote/" class="btn btn-ghost">{T.instant}</a>
         </div>
       </div>
     </div>
@@ -78,7 +134,7 @@ const schema = [
   </section>
 
   <section class="container-x py-20 sm:py-28" aria-labelledby="uses-title">
-    <SectionHeader eyebrow="What I create" title={`Visuals for ${industry.name.toLowerCase()} brands`} id="uses-title" />
+    <SectionHeader eyebrow={T.create} title={T.visualsFor.replace('{x}', nameLower)} id="uses-title" />
     <ul class="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
       {industry.useCases.map((u, i) => (
         <li class="bg-surface p-8 transition-colors duration-500 hover:bg-gold-pale" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
@@ -93,8 +149,8 @@ const schema = [
   <section class="border-y border-line bg-mist/60 py-20 sm:py-28" aria-labelledby="work-title">
     <div class="container-x">
       <div class="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeader eyebrow="Selected work" title={`${industry.name} projects`} id="work-title" />
-        <a href="/work/" class="btn btn-ghost">All work <Icon name="arrow" class="arrow size-4" /></a>
+        <SectionHeader eyebrow={T.selected} title={T.projectsOf.replace('{x}', industry.name)} id="work-title" />
+        <a href="/work/" class="btn btn-ghost">{T.allWork} <Icon name="arrow" class="arrow size-4" /></a>
       </div>
       <div class:list={['mt-12 grid gap-8 sm:grid-cols-2', work.length > 2 ? 'lg:grid-cols-3' : 'lg:max-w-4xl']}>
         {work.map((p) => <ProjectCard project={p} />)}
@@ -104,8 +160,8 @@ const schema = [
 
   <section class="container-x grid gap-10 py-20 sm:py-28 lg:grid-cols-12" aria-labelledby="why-title">
     <div class="lg:col-span-4" data-reveal>
-      <p class="eyebrow">Why work with me</p>
-      <h2 id="why-title" class="mt-5 font-display text-4xl font-medium leading-[1.05] sm:text-5xl">Engineering-minded visuals</h2>
+      <p class="eyebrow">{T.why}</p>
+      <h2 id="why-title" class="mt-5 font-display text-4xl font-medium leading-[1.05] sm:text-5xl">{T.eng}</h2>
     </div>
     <ol class="divide-y divide-line border-y border-line lg:col-span-7 lg:col-start-6">
       {industry.why.map((w, i) => (
@@ -121,7 +177,7 @@ const schema = [
   </section>
 
   <section class="container-x pb-8" aria-labelledby="ind-services-title">
-    <h2 id="ind-services-title" class="eyebrow">Services</h2>
+    <h2 id="ind-services-title" class="eyebrow">{T.services}</h2>
     <div class="mt-8 grid gap-5 md:grid-cols-3">
       {services.map((s) => (
         <a href={`/services/${s.slug}/`} class="group flex items-center justify-between gap-6 rounded-[1.25rem] bg-surface p-7 ring-1 ring-line transition-all hover:ring-gold">
@@ -141,13 +197,13 @@ const schema = [
         </li>
       ))}
     </ol>
-    <p class="mt-6 text-sm text-ink-soft">See <a href="/pricing/" class="text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">packages &amp; prices</a> or get an <a href="/quote/" class="text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">instant estimate</a>.</p>
+    <p class="mt-6 text-sm text-ink-soft">{T.see}<a href="/pricing/" class="text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">{T.packages}</a>{T.orGet}<a href="/quote/" class="text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">{T.estimate}</a>.</p>
   </section>
 
-  <Faq items={industry.faqs} title={`${industry.name} 3D animation FAQ`} />
+  <Faq items={industry.faqs} title={T.faq.replace('{x}', industry.name)} />
 
   <section class="container-x" aria-labelledby="other-ind-title">
-    <h2 id="other-ind-title" class="eyebrow">Other industries</h2>
+    <h2 id="other-ind-title" class="eyebrow">{T.others}</h2>
     <ul class="mt-8 flex flex-wrap gap-3">
       {others.map((o) => (
         <li><a href={`/industries/${o.slug}/`} class="inline-flex items-center gap-2 rounded-full bg-surface px-5 py-3 font-display text-lg ring-1 ring-line transition-all hover:ring-gold">{o.name} <Icon name="arrow-up-right" class="size-4" /></a></li>

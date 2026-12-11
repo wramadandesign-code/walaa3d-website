@@ -2,15 +2,27 @@
 /** Client quotes from src/data/testimonials.ts. Renders nothing while the list is empty. */
 import SectionHeader from './SectionHeader.astro';
 import { testimonials } from '@/data/testimonials';
-import { projects } from '@/data/projects';
+import { projectsIn } from '@/data/projects';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    eyebrow: "كلمات العملاء",
+    title: "ماذا يقول العملاء",
+  }
+  : {
+    eyebrow: "Client words",
+    title: "What clients say",
+  };
 ---
 
 {testimonials.length > 0 && (
   <section class="container-x py-20 sm:py-28" aria-labelledby="testimonials-title">
-    <SectionHeader eyebrow="Client words" title="What clients say" id="testimonials-title" />
+    <SectionHeader eyebrow={T.eyebrow} title={T.title} id="testimonials-title" />
     <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {testimonials.map((t, i) => {
-        const p = t.project ? projects.find((x) => x.slug === t.project) : undefined;
+        const p = t.project ? projectsIn(lang).find((x) => x.slug === t.project) : undefined;
         return (
           <figure class="flex flex-col rounded-[1.5rem] bg-surface p-8 ring-1 ring-line" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
             <span class="font-display text-5xl leading-none text-gold" aria-hidden="true">“</span>

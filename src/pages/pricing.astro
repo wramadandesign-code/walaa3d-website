@@ -6,15 +6,48 @@ import PricingTables from '@/components/PricingTables.astro';
 import QuoteCalculator from '@/components/QuoteCalculator.astro';
 import Faq from '@/components/Faq.astro';
 import CtaBand from '@/components/CtaBand.astro';
-import { pricingTabs, pricingFaqs } from '@/data/pricing';
+import { pricingTabsIn, pricingFaqsIn } from '@/data/pricing';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    catalog: "باقات أنيميشن وتصوّر وتصميم المنتجات ثلاثي الأبعاد",
+    title: "أسعار الأنيميشن والصور ثلاثية الأبعاد",
+    desc: "أسعار واضحة تبدأ منها خدمات أنيميشن المنتجات ثلاثي الأبعاد وصور المنتجات والتصميم الصناعي، مع حاسبة أسعار فورية. بدون عربون — تدفع عندما تكون راضيًا.",
+    pricing: "الأسعار",
+    h1: "باقات واضحة. بلا مفاجآت.",
+    intro: "أسعار تبدأ منها أكثر المشاريع شيوعًا. كل منتج مختلف، لذا أرسل لي ملخص مشروعك وسأؤكد لك سعرًا ثابتًا خلال 24–48 ساعة.",
+    packages: "باقات الأسعار",
+    instant: "عرض سعر فوري",
+    calcTitle: "احسب تكلفة مشروعك في أقل من دقيقة",
+    calcIntro: "اختر خدمة أو أكثر وشاهد السعر يتحدث أثناء الاختيار. وعندما تكون جاهزًا، أرسل لي الطلب وسأؤكده خلال 24–48 ساعة.",
+    faq: "أسئلة عن الأسعار",
+  }
+  : {
+    catalog: "3D product animation, visualization and design packages",
+    title: "3D Animation & Render Pricing",
+    desc: "Clear starting prices for 3D product animation, product renders and industrial design, plus an instant quote calculator. No deposit — pay when you're happy.",
+    pricing: "Pricing",
+    h1: "Clear packages. No surprises.",
+    intro: "Starting prices for the most common projects. Every product is different, so send me your brief and I'll confirm a fixed quote within 24–48 hours.",
+    packages: "Pricing packages",
+    instant: "Instant quote",
+    calcTitle: "Estimate your project in under a minute",
+    calcIntro: "Choose one or more services and see the price update as you go. When you're ready, send me the quote and I'll confirm it within 24–48 hours.",
+    faq: "Pricing questions",
+  };
 
+const pricingTabs = pricingTabsIn(lang);
+const pricingFaqs = pricingFaqsIn(lang);
+const pre = ar ? '/ar' : '';
 const origin = originOf(Astro.site!);
 const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
-    name: '3D product animation, visualization and design packages',
-    url: `${origin}/pricing/`,
+    name: T.catalog,
+    url: `${origin}${pre}/pricing/`,
     itemListElement: pricingTabs.flatMap((t) =>
       t.packages
         .filter((p) => typeof p.price === 'number')
@@ -22,7 +55,7 @@ const schema = [
           '@type': 'Offer',
           name: `${t.label} — ${p.name}`,
           description: p.for,
-          url: `${origin}/pricing/`,
+          url: `${origin}${pre}/pricing/`,
           seller: { '@id': `${origin}/#business` },
           priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price, priceCurrency: 'USD' },
         })),
@@ -37,31 +70,31 @@ const schema = [
 ---
 
 <BaseLayout
-  title="3D Animation & Render Pricing"
-  description="Clear starting prices for 3D product animation, product renders and industrial design, plus an instant quote calculator. No deposit — pay when you're happy."
-  breadcrumbs={[{ name: 'Pricing', href: '/pricing/' }]}
+  title={T.title}
+  description={T.desc}
+  breadcrumbs={[{ name: T.pricing, href: '/pricing/' }]}
   schema={schema}
 >
   <section class="container-x pb-12 pt-36 sm:pt-44">
     <SectionHeader
       as="h1"
-      eyebrow="Pricing"
-      title="Clear packages. No surprises."
-      intro="Starting prices for the most common projects. Every product is different, so send me your brief and I'll confirm a fixed quote within 24–48 hours."
+      eyebrow={T.pricing}
+      title={T.h1}
+      intro={T.intro}
     />
   </section>
 
-  <section class="container-x pb-24 sm:pb-28" aria-label="Pricing packages">
+  <section class="container-x pb-24 sm:pb-28" aria-label={T.packages}>
     <PricingTables />
   </section>
 
   <section class="bg-mist py-24 sm:py-32" aria-labelledby="calc-title">
     <div class="container-x">
       <SectionHeader
-        eyebrow="Instant quote"
+        eyebrow={T.instant}
         id="calc-title"
-        title="Estimate your project in under a minute"
-        intro="Choose one or more services and see the price update as you go. When you're ready, send me the quote and I'll confirm it within 24–48 hours."
+        title={T.calcTitle}
+        intro={T.calcIntro}
       />
       <div class="mt-12">
         <QuoteCalculator />
@@ -69,7 +102,7 @@ const schema = [
     </div>
   </section>
 
-  <Faq items={pricingFaqs} title="Pricing questions" />
+  <Faq items={pricingFaqs} title={T.faq} />
 
   <CtaBand />
 </BaseLayout>

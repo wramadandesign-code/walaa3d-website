@@ -3,6 +3,9 @@
 import PostCard from './PostCard.astro';
 import BlogTopics from './BlogTopics.astro';
 import type { Post } from '@/lib/blog';
+import { getLang } from '@/i18n';
+import { ui } from '@/i18n/ui';
+const t = ui(getLang(Astro.url));
 
 interface Props { all: Post[]; posts: Post[]; active?: string }
 const { all, posts, active } = Astro.props;
@@ -18,7 +21,7 @@ const { all, posts, active } = Astro.props;
         {posts.map((post, i) => <PostCard post={post} featured={i === 0} />)}
       </div>
     ) : (
-      <p class="prose-body">New articles on this topic are coming soon.</p>
+      <p class="prose-body">{t.blog.soon}</p>
     )}
   </div>
 </section>

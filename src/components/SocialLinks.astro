@@ -1,5 +1,8 @@
 ---
 import { site } from '@/config/site';
+import { getLang } from '@/i18n';
+import { ui } from '@/i18n/ui';
+const t = ui(getLang(Astro.url));
 
 interface Props {
   class?: string;
@@ -39,7 +42,7 @@ const links = site.socialButtons
           href={url}
           target="_blank"
           rel="noopener me"
-          aria-label={`${site.person} on ${labels[key]}`}
+          aria-label={t.social(site.person, labels[key])}
           title={labels[key]}
           class:list={[
             'grid place-items-center transition-colors duration-300',

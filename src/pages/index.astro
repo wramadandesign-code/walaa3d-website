@@ -11,24 +11,119 @@ import QuoteCalculator from '@/components/QuoteCalculator.astro';
 import Icon from '@/components/Icon.astro';
 import PostCard from '@/components/PostCard.astro';
 import { getPosts } from '@/lib/blog';
-import { projects } from '@/data/projects';
-import { gallery } from '@/data/gallery';
-import { services, process, generalFaqs } from '@/data/services';
+import { projectsIn } from '@/data/projects';
+import { galleryIn } from '@/data/gallery';
+import { servicesIn, processIn, generalFaqsIn } from '@/data/services';
 import { site } from '@/config/site';
+import Testimonials from '@/components/Testimonials.astro';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    capabilities: ["إعلانات المنتجات", "كشف المنتجات", "المناظر المفككة", "أنيميشن الآليات", "أنيميشن المزايا", "فيديوهات السوشيال ميديا", "أفلام الإطلاق", "صور واقعية"],
+    pillars: [{"title": "فهم المنتج", "text": "خلفيتي في التصميم الصناعي والهندسة الميكانيكية تعني أنني أقرأ ملفات CAD والخامات والآليات كمصممة — فتكون كل لقطة دقيقة وتُبرز ما يهم."}, {"title": "التصوّر ثلاثي الأبعاد", "text": "يبدأ كل فيلم من نموذج ثلاثي الأبعاد دقيق بخامات وإضاءة واقعية. والنموذج نفسه يُستخدم في الأنيميشن والصور والنسخ المختلفة."}, {"title": "عمل بمساعدة الذكاء الاصطناعي", "text": "أدوات ذكاء اصطناعي مختارة بعناية تسرّع الأنيميشن والتركيب — تسليم أسرع دون المساس بالمنتج نفسه."}],
+    eyebrow: "أنيميشن وتصوّر المنتجات ثلاثي الأبعاد",
+    h1a: "أعِد ",
+    h1b: "الحياة",
+    h1c: " إلى منتجك بتقنية ثلاثية الأبعاد",
+    heroText: "أنيميشن منتجات ثلاثي الأبعاد سينمائي وتصوّر منتجات واقعي للإطلاقات والتسويق والسوشيال ميديا والحملات الرقمية — للعلامات التجارية والشركات الناشئة والمصنّعين.",
+    explore: "استكشف الأعمال",
+    start: "ابدأ مشروعك",
+    showreel: "عرض أنيميشن منتج ثلاثي الأبعاد",
+    featured: "مميز",
+    capLabel: "الخدمات",
+    introEyebrow: "استوديو أنيميشن المنتجات",
+    introA: "يصعب شرح المنتجات في صورة. ",
+    introB: "أما في الحركة فهي تبيع نفسها — كل سطح وميزة وآلية، تمامًا كما صُمّمت.",
+    intro1: "أصنع أنيميشن منتجات ثلاثي الأبعاد سينمائيًا وتصوّرًا واقعيًا للمنتجات للعلامات التجارية والشركات الناشئة والمصنّعين — من مقطع تشويقي قصير للسوشيال إلى فيلم إطلاق منتج كامل.",
+    intro2: "أرسل ملف CAD أو صورًا أو حتى رسومات. لا حاجة لعينة فعلية: يمكن أن يظهر منتجك على الشاشة قبل أن يصل إلى الرف.",
+    quoteEyebrow: "عرض سعر فوري",
+    quoteTitle: "احسب تكلفة مشروعك في أقل من دقيقة",
+    quoteIntro: "اختر خدمة أو أكثر وشاهد السعر يتحدث أثناء الاختيار. لا دفعة مقدمة ولا عربون — تدفع فقط عندما تكون راضيًا عن النتيجة.",
+    allPackages: "كل الباقات",
+    workEyebrow: "أعمال مختارة",
+    workTitle: "منتجات نابضة بالحياة",
+    allWork: "كل الأعمال",
+    servicesEyebrow: "الخدمات",
+    servicesTitle: "ما أصنعه لمنتجك",
+    servicesIntro: "أنيميشن المنتجات ثلاثي الأبعاد في قلب كل شيء — يدعمه التصوّر الواقعي وخلفية في التصميم الصناعي والهندسة الميكانيكية.",
+    learnMore: "اعرف المزيد",
+    explodedLabel: "منظر مفكك لجهاز ذكي — أنيميشن منتج ثلاثي الأبعاد",
+    person: "ولاء رمضان",
+    card: "تصوّر ثلاثي الأبعاد وأنيميشن تقني · تصميم صناعي وهندسة ميكانيكية",
+    whyEyebrow: "لماذا تعمل معي",
+    whyTitle: "أكثر من مجرد أنيميشن. أنا أفهم المنتجات.",
+    whyIntro: "بخبرتي في التصميم الصناعي والهندسة الميكانيكية، أتعامل مع تصوّر المنتجات وتحريكها من منظور بصري وهندسي معًا. أجمع بين التصميم ثلاثي الأبعاد والتصوّر وسير العمل بمساعدة الذكاء الاصطناعي لصنع محتوى منتجات جذاب.",
+    processEyebrow: "طريقة العمل",
+    processTitle: "من ملف CAD إلى الفيلم النهائي",
+    processIntro: "عملية واضحة وتشاركية — تعرف دائمًا ما الخطوة التالية.",
+    insightsEyebrow: "مقالات",
+    insightsTitle: "أدلة لإطلاق المنتجات بتقنية ثلاثية الأبعاد",
+    allArticles: "كل المقالات",
+    listName: "مشاريع مختارة لأنيميشن المنتجات ثلاثي الأبعاد",
+    galleryName: "صور من الاستوديو — تصوّر المنتجات ثلاثي الأبعاد",
+  }
+  : {
+    capabilities: ["Product Commercials", "Product Reveals", "Exploded Views", "Mechanism Animation", "Feature Animation", "Social-Media Videos", "Launch Films", "Photoreal Renders"],
+    pillars: [{"title": "Product understanding", "text": "An industrial-design background means I read CAD, materials and mechanisms like a designer — so every shot is accurate and highlights what matters."}, {"title": "3D visualization", "text": "Every film starts from a precise 3D model with real-world materials and lighting. The same model powers animations, stills and variants."}, {"title": "AI-assisted workflow", "text": "Carefully selected AI tools speed up animation and compositing — faster turnarounds without compromising the product itself."}],
+    eyebrow: "3D Product Animation & Visualization",
+    h1a: "Bring Your Product ",
+    h1b: "to Life",
+    h1c: " in 3D",
+    heroText: "Cinematic 3D product animation and product visualization for launches, marketing, social media and digital campaigns — for brands, startups and manufacturers.",
+    explore: "Explore Projects",
+    start: "Start a Project",
+    showreel: "3D product animation showreel",
+    featured: "Featured",
+    capLabel: "Capabilities",
+    introEyebrow: "Product animation studio",
+    introA: "Products are hard to explain in a photo. ",
+    introB: "In motion, they sell themselves — every surface, feature and mechanism, exactly as designed.",
+    intro1: "I create cinematic 3D product animations and product visualizations for brands, startups and manufacturers — from a short social teaser to a full product launch film.",
+    intro2: "Send a CAD file, photos or even sketches. No physical sample needed: your product can be on screen before it is on the shelf.",
+    quoteEyebrow: "Instant quote",
+    quoteTitle: "Estimate your project in under a minute",
+    quoteIntro: "Choose one or more services and see the price update as you go. No upfront payment or deposit — you pay only when you're happy with the result.",
+    allPackages: "See all packages",
+    workEyebrow: "Selected work",
+    workTitle: "Products brought to life",
+    allWork: "View all work",
+    servicesEyebrow: "Services",
+    servicesTitle: "What I create for your product",
+    servicesIntro: "3D product animation is at the heart of everything — supported by photoreal visualization and a background in industrial design.",
+    learnMore: "Learn more",
+    explodedLabel: "Exploded view of a smart device — 3D product animation",
+    person: "Walaa Ramadan",
+    card: "3D visualization & technical animation · industrial design & mechanical engineering",
+    whyEyebrow: "Why work with me",
+    whyTitle: "More than animation. I understand products.",
+    whyIntro: "With industrial design and mechanical engineering expertise, I approach product visualization and animation from both a visual and an engineering perspective. I combine 3D design, visualization and AI-assisted workflows to create engaging product content.",
+    processEyebrow: "Process",
+    processTitle: "From CAD file to final film",
+    processIntro: "A clear, collaborative process — you always know what happens next.",
+    insightsEyebrow: "Insights",
+    insightsTitle: "Guides for launching products in 3D",
+    allArticles: "All articles",
+    listName: "Selected 3D product animation projects",
+    galleryName: "Renders from the studio — 3D product visualization",
+  };
 
-const latestPosts = (await getPosts()).slice(0, 2);
+const projects = projectsIn(lang);
+const gallery = galleryIn(lang);
+const services = servicesIn(lang);
+const process = processIn(lang);
+const generalFaqs = generalFaqsIn(lang);
+const latestPosts = (await getPosts(lang)).slice(0, 2);
+const pre = ar ? '/ar' : '';
 
 const [p1, , p3, p4, p5, p6, p7, p8] = projects;
 const hero = p1.media[0];
 const origin = originOf(Astro.site!);
 
-const capabilities = ['Product Commercials', 'Product Reveals', 'Exploded Views', 'Mechanism Animation', 'Feature Animation', 'Social-Media Videos', 'Launch Films', 'Photoreal Renders'];
+const capabilities = T.capabilities;
 
-const pillars = [
-  { title: 'Product understanding', text: 'An industrial-design background means I read CAD, materials and mechanisms like a designer — so every shot is accurate and highlights what matters.' },
-  { title: '3D visualization', text: 'Every film starts from a precise 3D model with real-world materials and lighting. The same model powers animations, stills and variants.' },
-  { title: 'AI-assisted workflow', text: 'Carefully selected AI tools speed up animation and compositing — faster turnarounds without compromising the product itself.' },
-];
+const pillars = T.pillars;
 
 const schema = [
   {
@@ -42,14 +137,14 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Selected 3D product animation projects',
-    itemListElement: projects.map((pr, i) => ({ '@type': 'ListItem', position: i + 1, url: `${origin}/work/${pr.slug}/`, name: pr.title })),
+    name: T.listName,
+    itemListElement: projects.map((pr, i) => ({ '@type': 'ListItem', position: i + 1, url: `${origin}${pre}/work/${pr.slug}/`, name: pr.title })),
   },
   {
     '@context': 'https://schema.org',
     '@type': 'ImageGallery',
-    name: 'Renders from the studio — 3D product visualization',
-    url: `${origin}/#renders`,
+    name: T.galleryName,
+    url: `${origin}${pre}/#renders`,
     creator: { '@id': `${origin}/#person` },
     associatedMedia: gallery.map((g) => ({
       '@type': 'ImageObject',
@@ -58,7 +153,7 @@ const schema = [
       caption: g.alt,
       creator: { '@id': `${origin}/#person` },
       copyrightNotice: `© ${site.brand}`,
-      ...(g.project ? { isPartOf: { '@type': 'CreativeWork', url: `${origin}/work/${g.project}/` } } : {}),
+      ...(g.project ? { isPartOf: { '@type': 'CreativeWork', url: `${origin}${pre}/work/${g.project}/` } } : {}),
     })),
   },
   {
@@ -67,7 +162,6 @@ const schema = [
     mainEntity: generalFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
-import Testimonials from '@/components/Testimonials.astro';
 ---
 
 <BaseLayout schema={schema}>
@@ -77,29 +171,29 @@ import Testimonials from '@/components/Testimonials.astro';
   <section class="container-x pt-32 sm:pt-40" aria-labelledby="hero-title">
     <div class="grid items-end gap-10 lg:grid-cols-12">
       <div class="lg:col-span-8">
-        <p class="eyebrow" data-reveal>3D Product Animation &amp; Visualization</p>
+        <p class="eyebrow" data-reveal>{T.eyebrow}</p>
         <h1 id="hero-title" class="mt-6 font-display text-[clamp(3rem,9vw,8.5rem)] font-medium leading-[0.92] tracking-[-0.035em]" data-reveal style="--reveal-delay:80ms">
-          Bring Your Product <span class="italic font-light text-gold-deep">to Life</span> in 3D
+          {T.h1a}<span class="italic font-light text-gold-deep">{T.h1b}</span>{T.h1c}
         </h1>
       </div>
       <div class="lg:col-span-4 lg:pb-3" data-reveal style="--reveal-delay:180ms">
         <p class="prose-body">
-          Cinematic 3D product animation and product visualization for launches, marketing, social media and digital campaigns — for brands, startups and manufacturers.
+          {T.heroText}
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/work/" class="btn btn-gold">Explore Projects <Icon name="arrow" class="arrow size-4" /></a>
-          <a href="/contact/" class="btn btn-ghost">Start a Project</a>
+          <a href="/work/" class="btn btn-gold">{T.explore} <Icon name="arrow" class="arrow size-4" /></a>
+          <a href="/contact/" class="btn btn-ghost">{T.start}</a>
         </div>
       </div>
     </div>
 
     <div class="relative mt-12 overflow-hidden rounded-[1.75rem] bg-night sm:mt-16" data-reveal style="--reveal-delay:260ms">
       <div class="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
-        <VideoLoop name={hero.name} label={`${p1.title} — 3D product animation showreel`} eager width={hero.width} height={hero.height} />
+        <VideoLoop name={hero.name} label={`${p1.title} — ${T.showreel}`} eager width={hero.width} height={hero.height} />
       </div>
-      <a href={`/work/${p1.slug}/`} class="group absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 rounded-2xl bg-canvas/85 p-3 pl-5 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-auto sm:min-w-[22rem]">
+      <a href={`/work/${p1.slug}/`} class="group absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl bg-canvas/85 p-3 ps-5 backdrop-blur-md sm:bottom-6 sm:start-6 sm:end-auto sm:min-w-[22rem]">
         <span>
-          <span class="block text-[0.7rem] uppercase tracking-[0.16em] text-ink-soft">Featured · {p1.type}</span>
+          <span class="block text-[0.7rem] uppercase tracking-[0.16em] text-ink-soft">{T.featured} · {p1.type}</span>
           <span class="font-display text-lg font-medium">{p1.title}</span>
         </span>
         <span class="grid size-10 place-items-center rounded-full bg-gold transition-transform duration-500 ease-out-expo group-hover:rotate-45"><Icon name="arrow-up-right" class="size-5" /></span>
@@ -108,7 +202,7 @@ import Testimonials from '@/components/Testimonials.astro';
   </section>
 
   <!-- CAPABILITIES MARQUEE -->
-  <div class="marquee mt-16 overflow-hidden border-y border-line py-6 sm:mt-24" aria-label="Capabilities">
+  <div class="marquee mt-16 overflow-hidden border-y border-line py-6 sm:mt-24" aria-label={T.capLabel}>
     <div class="marquee-track flex w-max gap-12 whitespace-nowrap">
       {[...capabilities, ...capabilities].map((c, i) => (
         <span class="flex items-center gap-12 font-display text-2xl font-light text-ink-soft sm:text-3xl" aria-hidden={i >= capabilities.length ? 'true' : undefined}>
@@ -120,14 +214,14 @@ import Testimonials from '@/components/Testimonials.astro';
 
   <!-- INTRO STATEMENT -->
   <section class="container-x grid gap-10 py-24 sm:py-32 lg:grid-cols-12" aria-labelledby="intro-title">
-    <p class="eyebrow lg:col-span-3" data-reveal>Product animation studio</p>
+    <p class="eyebrow lg:col-span-3" data-reveal>{T.introEyebrow}</p>
     <div class="lg:col-span-9">
       <h2 id="intro-title" class="font-display text-3xl font-normal leading-[1.15] sm:text-5xl" data-reveal>
-        Products are hard to explain in a photo. <span class="text-ink-faint">In motion, they sell themselves — every surface, feature and mechanism, exactly as designed.</span>
+        {T.introA}<span class="text-ink-faint">{T.introB}</span>
       </h2>
       <div class="mt-10 grid gap-8 sm:grid-cols-2" data-reveal>
-        <p class="prose-body">I create cinematic 3D product animations and product visualizations for brands, startups and manufacturers — from a short social teaser to a full product launch film.</p>
-        <p class="prose-body">Send a CAD file, photos or even sketches. No physical sample needed: your product can be on screen before it is on the shelf.</p>
+        <p class="prose-body">{T.intro1}</p>
+        <p class="prose-body">{T.intro2}</p>
       </div>
     </div>
   </section>
@@ -135,8 +229,8 @@ import Testimonials from '@/components/Testimonials.astro';
   <!-- INSTANT QUOTE CALCULATOR (right after the intro statement) -->
   <section id="quote" class="container-x pb-24 sm:pb-32" aria-labelledby="quote-title">
     <div class="flex flex-wrap items-end justify-between gap-6">
-      <SectionHeader eyebrow="Instant quote" title="Estimate your project in under a minute" id="quote-title" intro="Choose one or more services and see the price update as you go. No upfront payment or deposit — you pay only when you're happy with the result." />
-      <a href="/pricing/" class="btn btn-ghost" data-reveal>See all packages <Icon name="arrow" class="arrow size-4" /></a>
+      <SectionHeader eyebrow={T.quoteEyebrow} title={T.quoteTitle} id="quote-title" intro={T.quoteIntro} />
+      <a href="/pricing/" class="btn btn-ghost" data-reveal>{T.allPackages} <Icon name="arrow" class="arrow size-4" /></a>
     </div>
     <div class="mt-12" data-reveal>
       <QuoteCalculator />
@@ -146,8 +240,8 @@ import Testimonials from '@/components/Testimonials.astro';
   <!-- SELECTED WORK -->
   <section id="work" class="container-x pb-12" aria-labelledby="work-title">
     <div class="flex flex-wrap items-end justify-between gap-6">
-      <SectionHeader eyebrow="Selected work" title="Products brought to life" id="work-title" />
-      <a href="/work/" class="btn btn-ghost" data-reveal>View all work <Icon name="arrow" class="arrow size-4" /></a>
+      <SectionHeader eyebrow={T.workEyebrow} title={T.workTitle} id="work-title" />
+      <a href="/work/" class="btn btn-ghost" data-reveal>{T.allWork} <Icon name="arrow" class="arrow size-4" /></a>
     </div>
 
     <div class="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-12">
@@ -167,7 +261,7 @@ import Testimonials from '@/components/Testimonials.astro';
   <!-- SERVICES -->
   <section id="services" class="mt-20 bg-mist/60 py-24 sm:py-32" aria-labelledby="services-title">
     <div class="container-x">
-      <SectionHeader eyebrow="Services" title="What I create for your product" id="services-title" intro="3D product animation is at the heart of everything — supported by photoreal visualization and a background in industrial design." />
+      <SectionHeader eyebrow={T.servicesEyebrow} title={T.servicesTitle} id="services-title" intro={T.servicesIntro} />
 
       <div class="mt-14 grid gap-5 lg:grid-cols-12">
         {services.map((s, i) => (
@@ -196,7 +290,7 @@ import Testimonials from '@/components/Testimonials.astro';
               </ul>
             )}
             <span class:list={['mt-auto inline-flex items-center gap-2 pt-10 text-sm font-medium', s.primary ? 'text-gold' : 'text-ink']}>
-              Learn more <Icon name="arrow" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+              {T.learnMore} <Icon name="arrow" class="arrow size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
             </span>
           </a>
         ))}
@@ -208,21 +302,21 @@ import Testimonials from '@/components/Testimonials.astro';
   <section class="container-x grid gap-14 py-24 sm:py-32 lg:grid-cols-12 lg:items-center" aria-labelledby="why-title">
     <div class="relative lg:col-span-5" data-reveal>
       <div class="aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-night">
-        <VideoLoop name={p3.media[0].name} label="Exploded view of a smart device — 3D product animation" width={1080} height={1920} />
+        <VideoLoop name={p3.media[0].name} label={T.explodedLabel} width={1080} height={1920} />
       </div>
-      <a href="/about/" class="group absolute -bottom-6 -right-2 flex max-w-[18rem] items-center gap-4 rounded-2xl bg-surface p-4 shadow-xl ring-1 ring-line transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:-right-6">
+      <a href="/about/" class="group absolute -bottom-6 -end-2 flex max-w-[18rem] items-center gap-4 rounded-2xl bg-surface p-4 shadow-xl ring-1 ring-line transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:-end-6">
         <picture class="shrink-0">
           <source srcset="/media/about/walaa-ramadan.webp" type="image/webp" />
-          <img src="/media/about/walaa-ramadan.jpg" alt={site.person} width="64" height="64" loading="lazy" decoding="async" class="size-16 rounded-xl object-cover" />
+          <img src="/media/about/walaa-ramadan.jpg" alt={T.person} width="64" height="64" loading="lazy" decoding="async" class="size-16 rounded-xl object-cover" />
         </picture>
         <span>
-          <span class="block font-display text-lg font-medium leading-tight">{site.person}</span>
-          <span class="mt-1 block text-xs leading-snug text-ink-soft">3D visualization &amp; technical animation · industrial design &amp; mechanical engineering</span>
+          <span class="block font-display text-lg font-medium leading-tight">{T.person}</span>
+          <span class="mt-1 block text-xs leading-snug text-ink-soft">{T.card}</span>
         </span>
       </a>
     </div>
     <div class="lg:col-span-6 lg:col-start-7">
-      <SectionHeader eyebrow="Why work with me" title="More than animation. I understand products." id="why-title" intro="With industrial design and mechanical engineering expertise, I approach product visualization and animation from both a visual and an engineering perspective. I combine 3D design, visualization and AI-assisted workflows to create engaging product content." />
+      <SectionHeader eyebrow={T.whyEyebrow} title={T.whyTitle} id="why-title" intro={T.whyIntro} />
       <ol class="mt-10 divide-y divide-line border-y border-line">
         {pillars.map((pl, i) => (
           <li class="grid gap-2 py-6 sm:grid-cols-[3rem_1fr]" data-reveal style={`--reveal-delay:${i * 80}ms`}>
@@ -240,7 +334,7 @@ import Testimonials from '@/components/Testimonials.astro';
   <!-- PROCESS -->
   <section id="process" class="border-t border-line bg-surface py-24 sm:py-32" aria-labelledby="process-title">
     <div class="container-x">
-      <SectionHeader eyebrow="Process" title="From CAD file to final film" id="process-title" intro="A clear, collaborative process — you always know what happens next." />
+      <SectionHeader eyebrow={T.processEyebrow} title={T.processTitle} id="process-title" intro={T.processIntro} />
       <ol class="mt-16 grid gap-px overflow-hidden rounded-[1.5rem] bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-5">
         {process.map((st, i) => (
           <li class="flex flex-col bg-surface p-7 transition-colors duration-500 hover:bg-gold-pale" data-reveal style={`--reveal-delay:${i * 70}ms`}>
@@ -256,8 +350,8 @@ import Testimonials from '@/components/Testimonials.astro';
   {latestPosts.length > 0 && (
     <section class="container-x pt-24 sm:pt-32" aria-labelledby="insights-title">
       <div class="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeader eyebrow="Insights" title="Guides for launching products in 3D" id="insights-title" />
-        <a href="/blog/" class="btn btn-ghost" data-reveal>All articles <Icon name="arrow" class="arrow size-4" /></a>
+        <SectionHeader eyebrow={T.insightsEyebrow} title={T.insightsTitle} id="insights-title" />
+        <a href="/blog/" class="btn btn-ghost" data-reveal>{T.allArticles} <Icon name="arrow" class="arrow size-4" /></a>
       </div>
       <div class="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2">
         {latestPosts.map((p, i) => <PostCard post={p} headingLevel="h3" featured={latestPosts.length === 1 && i === 0} />)}

@@ -8,9 +8,7 @@ import { z } from 'astro/zod';
  * and llms.txt, so write them as clear, self-contained answers (that's what search engines
  * and AI assistants quote).
  */
-const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  schema: z.object({
+const postSchema = z.object({
     title: z.string().max(70),
     /** <title> override (≤ 60 chars incl. the " | Walaa 3D Animation" suffix budget ~40) */
     seoTitle: z.string().optional(),
@@ -29,7 +27,8 @@ const blog = defineCollection({
     /** project slugs to feature at the end */
     related: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
-  }),
-});
+  });
+
+const blog = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/blog' }), schema: postSchema });
 
 export const collections = { blog };

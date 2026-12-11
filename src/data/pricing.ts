@@ -1,3 +1,6 @@
+import type { Lang } from '@/i18n';
+import { tabsAr, addOnsAr, pricingFaqsAr, calcWordsAr, promoAr } from './pricing.ar';
+
 /**
  * Pricing — single source of truth for the /pricing/ page (package cards, add-ons)
  * and the instant-quote calculator. All prices in USD. Edit numbers here only.
@@ -187,3 +190,13 @@ export const pricingFaqs = [
     a: 'Yes. The same 3D model is reused across services, so you never pay for modeling twice — choose several services in the calculator to see the combined estimate.',
   },
 ];
+
+/** Words in the page language (numbers always from above). Arabic text in pricing.ar.ts. */
+export const pricingTabsIn = (lang: Lang): PriceTab[] =>
+  lang === 'ar'
+    ? pricingTabs.map((t) => ({ ...t, label: tabsAr[t.key].label, packages: t.packages.map((p, i) => ({ ...p, ...tabsAr[t.key].packages[i] })) }))
+    : pricingTabs;
+export const addOnsIn = (lang: Lang) => (lang === 'ar' ? addOnsAr : addOns);
+export const pricingFaqsIn = (lang: Lang) => (lang === 'ar' ? pricingFaqsAr : pricingFaqs);
+export const calcPricesIn = (lang: Lang) => (lang === 'ar' ? { ...calcPrices, ...calcWordsAr } : calcPrices);
+export const promoIn = (lang: Lang) => (promo && lang === 'ar' ? { ...promo, ...promoAr } : promo);

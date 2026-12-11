@@ -1,0 +1,7 @@
+---
+/** Arabic version: same page component, language comes from the /ar/ URL (see src/i18n). */
+import Page from '../../industries/[slug].astro';
+import { industries } from '@/data/industries';
+export const getStaticPaths = () => industries.map((i) => ({ params: { slug: i.slug } }));
+---
+<Page />

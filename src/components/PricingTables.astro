@@ -4,20 +4,45 @@
  * Data: src/data/pricing.ts
  */
 import Icon from './Icon.astro';
-import { pricingTabs, addOns, packageId, promo, promoActive, salePrice } from '@/data/pricing';
+import { pricingTabs as tabsEn, pricingTabsIn, addOnsIn, packageId, promoIn, promoActive, salePrice } from '@/data/pricing';
 import { whatsappUrl } from '@/config/site';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const pricingTabs = pricingTabsIn(lang);
+const addOns = addOnsIn(lang);
+const promo = promoIn(lang);
+// package ids always come from the English names (used by /contact/?package=…)
+const idOf = (tabKey: string, i: number) => packageId(tabsEn.find((t) => t.key === tabKey)!.packages[i].name);
+const T = {
+  en: {
+    off: 'off', banner: (pc: number, label: string, ends: string) => `${pc}% off every package and add-on for projects confirmed by ${ends}. Package prices below already include it; add-ons get it on your final quote.`,
+    pricing: 'pricing', popular: 'Most popular', from: 'Starting from', regular: 'regular price', start: 'Start a project', wa: 'Send quote on WhatsApp',
+    addOns: 'Add-ons', addOnsText: 'Extras you can add to any package.',
+    note: 'Prices in USD. Final price depends on product complexity, length, number of shots and deadline. Got a CAD file? Modeling is included.',
+    noDeposit: 'No upfront payment or deposit', noDepositText: " — you pay only when you're happy with the result.", see: 'See the', terms: 'Terms', seeAfter: 'for payment, revisions and usage rights.', estimate: 'Estimate your project →',
+    waMsg: (name: string, service: string, price: string, meta: string) => `Hi Walaa, I'm interested in the ${name} package (${service}, ${price} · ${meta}).\n\nHere are some details about my product:\n`,
+    fromPrice: (sale: string, pc: number, label: string, reg: string) => `from ${sale} with the ${pc}% ${label.toLowerCase()}, regular ${reg}`, fromOnly: (p: string) => `from ${p}`,
+  },
+  ar: {
+    off: 'خصم', banner: (pc: number, _label: string, ends: string) => `خصم ${pc}% على كل الباقات والإضافات للمشاريع المؤكدة حتى ${ends}. أسعار الباقات أدناه تشمل الخصم بالفعل، والإضافات يُطبَّق عليها في عرض السعر النهائي.`,
+    pricing: 'الأسعار', popular: 'الأكثر طلبًا', from: 'يبدأ من', regular: 'السعر الأصلي', start: 'ابدأ مشروعك', wa: 'أرسل الطلب عبر واتساب',
+    addOns: 'الإضافات', addOnsText: 'إضافات يمكنك إضافتها إلى أي باقة.',
+    note: 'الأسعار بالدولار الأمريكي. يعتمد السعر النهائي على تعقيد المنتج والمدة وعدد اللقطات والموعد النهائي. لديك ملف CAD؟ النمذجة مشمولة.',
+    noDeposit: 'لا دفعة مقدمة ولا عربون', noDepositText: ' — تدفع فقط عندما تكون راضيًا عن النتيجة.', see: 'راجع', terms: 'الشروط', seeAfter: 'للدفع والتعديلات وحقوق الاستخدام.', estimate: '← احسب تكلفة مشروعك',
+    waMsg: (name: string, service: string, price: string, meta: string) => `مرحبًا ولاء، أنا مهتم بباقة «${name}» (${service}، ${price} · ${meta}).\n\nهذه بعض التفاصيل عن منتجي:\n`,
+    fromPrice: (sale: string, pc: number, _label: string, reg: string) => `من ${sale} بخصم عرض نهاية العام ${pc}%، السعر الأصلي ${reg}`, fromOnly: (p: string) => `من ${p}`,
+  },
+}[lang];
 const usd = (n: number) => '$' + n.toLocaleString('en-US');
 const waFor = (service: string, name: string, price: number | string, meta: string) =>
-  whatsappUrl(
-    `Hi Walaa, I'm interested in the ${name} package (${service}, ${typeof price === 'number' ? `from ${usd(price)}` : price} · ${meta}).\n\nHere are some details about my product:\n`,
-  );
+  whatsappUrl(T.waMsg(name, service, typeof price === 'number' ? (promoActive ? T.fromPrice(usd(salePrice(price)), promo!.percent, promo!.label, usd(price)) : T.fromOnly(usd(price))) : price, meta));
 ---
 
 <div class="pricing">
   {promoActive && (
     <div class="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-gold-pale px-5 py-4 ring-1 ring-gold/50" data-promo data-reveal>
-      <span class="rounded-full bg-ink px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gold">{promo!.percent}% off</span>
-      <p class="text-sm text-ink"><b class="font-semibold">{promo!.label}:</b> {promo!.percent}% off every package and add-on for projects confirmed by {promo!.endsText}. Package prices below already include it; add-ons get it on your final quote.</p>
+      <span class="rounded-full bg-ink px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gold">{promo!.percent}% {T.off}</span>
+      <p class="text-sm text-ink"><b class="font-semibold">{promo!.label}:</b> {T.banner(promo!.percent, promo!.label, promo!.endsText)}</p>
     </div>
   )}
   {pricingTabs.map((t, i) => <input type="radio" name="price-tab" id={`pt-${t.key}`} class="sr-only" checked={i === 0} />)}
@@ -31,19 +56,19 @@ const waFor = (service: string, name: string, price: number | string, meta: stri
   </div>
 
   {pricingTabs.map((t) => (
-    <div class="panel grid gap-5 lg:grid-cols-3" data-panel={t.key} aria-label={`${t.label} pricing`}>
-      {t.packages.map((p) => (
+    <div class="panel grid gap-5 lg:grid-cols-3" data-panel={t.key} aria-label={`${t.label} — ${T.pricing}`}>
+      {t.packages.map((p, pi) => (
         <article class:list={['relative flex flex-col rounded-[1.5rem] p-8 ring-1 sm:p-9', p.popular ? 'bg-ink text-canvas ring-ink' : 'bg-surface ring-line']}>
-          {p.popular && <span class="absolute -top-3 left-8 rounded-full bg-gold px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-ink">Most popular</span>}
-          {promoActive && typeof p.price === 'number' && <span class="absolute -top-3 right-8 rounded-full bg-ink px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-gold ring-1 ring-gold/60" data-promo>−{promo!.percent}%</span>}
+          {p.popular && <span class="absolute -top-3 start-8 rounded-full bg-gold px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-ink">{T.popular}</span>}
+          {promoActive && typeof p.price === 'number' && <span class="absolute -top-3 end-8 rounded-full bg-ink px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-gold ring-1 ring-gold/60" data-promo>−{promo!.percent}%</span>}
           <h3 class="font-display text-2xl font-medium">{p.name}</h3>
           <p class:list={['mt-2 text-sm leading-relaxed lg:min-h-[2.75rem]', p.popular ? 'text-canvas/70' : 'text-ink-soft']}>{p.for}</p>
-          <p class:list={['mt-7 text-xs uppercase tracking-[0.14em]', p.popular ? 'text-gold' : 'text-ink-soft', typeof p.price !== 'number' && 'invisible']}>Starting from</p>
+          <p class:list={['mt-7 text-xs uppercase tracking-[0.14em]', p.popular ? 'text-gold' : 'text-ink-soft', typeof p.price !== 'number' && 'invisible']}>{T.from}</p>
           {typeof p.price === 'number' && promoActive ? (
             <>
               <p class="mt-1 flex flex-wrap items-baseline gap-x-3 font-display text-5xl font-medium tracking-tight" data-promo>
                 {usd(salePrice(p.price))}
-                <s class:list={['text-2xl font-normal', p.popular ? 'text-canvas/50' : 'text-ink-soft']} aria-label={`regular price ${usd(p.price)}`}>{usd(p.price)}</s>
+                <s class:list={['text-2xl font-normal', p.popular ? 'text-canvas/50' : 'text-ink-soft']} aria-label={`${T.regular} ${usd(p.price)}`}>{usd(p.price)}</s>
               </p>
               <p class="mt-1 font-display text-5xl font-medium tracking-tight" data-promo-alt>{usd(p.price)}</p>
             </>
@@ -58,8 +83,8 @@ const waFor = (service: string, name: string, price: number | string, meta: stri
               </li>
             ))}
           </ul>
-          <a href={`/contact/?package=${packageId(p.name)}`} class:list={['btn mt-8 w-full', p.popular ? 'btn-gold' : 'btn-ghost']}>
-            {p.cta ?? 'Start a project'} <Icon name="arrow" class="arrow size-4" />
+          <a href={`/contact/?package=${idOf(t.key, pi)}`} class:list={['btn mt-8 w-full', p.popular ? 'btn-gold' : 'btn-ghost']}>
+            {p.cta ?? T.start} <Icon name="arrow" class="arrow size-4" />
           </a>
           <a
             href={waFor(t.label, p.name, p.price, p.meta)}
@@ -67,7 +92,7 @@ const waFor = (service: string, name: string, price: number | string, meta: stri
             rel="noopener"
             class:list={['btn mt-3 w-full !py-3', p.popular ? 'border border-canvas/25 text-canvas hover:border-canvas hover:bg-canvas hover:text-ink' : 'border border-transparent bg-ink/[0.04] text-ink hover:bg-ink hover:text-canvas']}
           >
-            <Icon name="whatsapp" class="size-4" /> Send quote on WhatsApp
+            <Icon name="whatsapp" class="size-4" /> {T.wa}
           </a>
         </article>
       ))}
@@ -76,8 +101,8 @@ const waFor = (service: string, name: string, price: number | string, meta: stri
 
   <div class="mt-16 grid gap-8 border-t border-line pt-12 lg:grid-cols-12" data-reveal>
     <div class="lg:col-span-4">
-      <h3 class="font-display text-3xl font-medium">Add-ons</h3>
-      <p class="mt-3 text-sm leading-relaxed text-ink-soft">Extras you can add to any package.</p>
+      <h3 class="font-display text-3xl font-medium">{T.addOns}</h3>
+      <p class="mt-3 text-sm leading-relaxed text-ink-soft">{T.addOnsText}</p>
     </div>
     <dl class="divide-y divide-line border-y border-line lg:col-span-7 lg:col-start-6">
       {addOns.map((a) => (
@@ -90,10 +115,10 @@ const waFor = (service: string, name: string, price: number | string, meta: stri
   </div>
 
   <p class="mt-10 max-w-3xl text-sm leading-relaxed text-ink-soft">
-    Prices in USD. Final price depends on product complexity, length, number of shots and deadline. Got a CAD file? Modeling is included.
-    <strong class="font-semibold text-ink">No upfront payment or deposit</strong> — you pay only when you're happy with the result.
-    See the <a href="/terms/" class="text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">Terms</a> for payment, revisions and usage rights.
-    <a href="#quote-calculator" class="font-medium text-ink underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-deep">Estimate your project →</a>
+    {T.note}
+    <strong class="font-semibold text-ink">{T.noDeposit}</strong>{T.noDepositText}
+    {T.see} <a href="/terms/" class="text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">{T.terms}</a> {T.seeAfter}
+    <a href="#quote-calculator" class="font-medium text-ink underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-deep">{T.estimate}</a>
   </p>
 </div>
 

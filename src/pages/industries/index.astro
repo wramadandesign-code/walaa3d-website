@@ -5,47 +5,79 @@ import SectionHeader from '@/components/SectionHeader.astro';
 import VideoLoop from '@/components/VideoLoop.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
-import { industries } from '@/data/industries';
+import { industriesIn } from '@/data/industries';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    cname: "القطاعات — Walaa 3D Animation",
+    title: "القطاعات: أنيميشن ثلاثي الأبعاد حسب القطاع",
+    desc: "أنيميشن وتصوّر المنتجات ثلاثي الأبعاد للروبوتات والأجهزة الطبية والإلكترونيات الاستهلاكية والأجهزة المنزلية والمجوهرات — من مهندسة ومصممة صناعية.",
+    industries: "القطاعات",
+    h1: "أنيميشن ثلاثي الأبعاد للمنتجات التقنية",
+    intro: "لكل قطاع مشتروه وتفاصيله وأسئلته. هذه هي القطاعات التي صمّمت وحرّكت منتجات لها — كل صفحة تعرض الأعمال ذات الصلة وما يمكنني صنعه لك.",
+    view: "عرض",
+    project: "مشروع",
+    projects: "مشاريع",
+    notListed: "قطاعك غير مذكور؟ أعمل أيضًا على المعدات الصناعية وأجهزة المنزل الذكي والشركات الناشئة في الأجهزة. ",
+    tell: "حدّثني عن منتجك",
+  }
+  : {
+    cname: "Industries — Walaa 3D Animation",
+    title: "Industries: 3D Animation by Sector",
+    desc: "3D product animation and visualization for robotics, medical devices, consumer electronics, home appliances and jewelry — by an engineer and industrial designer.",
+    industries: "Industries",
+    h1: "3D animation for technical products",
+    intro: "Every industry has its own buyers, details and questions. These are the sectors I have designed and animated products for — each page shows the related work and what I can create for you.",
+    view: "View",
+    project: "project",
+    projects: "projects",
+    notListed: "Your industry is not listed? I also work on industrial equipment, smart-home devices and hardware startups. ",
+    tell: "Tell me about your product",
+  };
 
+const industries = industriesIn(lang);
+const pre = ar ? '/ar' : '';
 const origin = originOf(Astro.site!);
 const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Industries — Walaa 3D Animation',
-    url: `${origin}/industries/`,
-    hasPart: industries.map((i) => ({ '@type': 'WebPage', name: i.h1, url: `${origin}/industries/${i.slug}/` })),
+    name: T.cname,
+    url: `${origin}${pre}/industries/`,
+    hasPart: industries.map((i) => ({ '@type': 'WebPage', name: i.h1, url: `${origin}${pre}/industries/${i.slug}/` })),
   },
 ];
 ---
 
 <BaseLayout
-  title="Industries: 3D Animation by Sector"
-  description="3D product animation and visualization for robotics, medical devices, consumer electronics, home appliances and jewelry — by an engineer and industrial designer."
-  breadcrumbs={[{ name: 'Industries', href: '/industries/' }]}
+  title={T.title}
+  description={T.desc}
+  breadcrumbs={[{ name: T.industries, href: '/industries/' }]}
   schema={schema}
 >
   <section class="container-x pb-12 pt-36 sm:pt-44">
-    <SectionHeader as="h1" eyebrow="Industries" title="3D animation for technical products" intro="Every industry has its own buyers, details and questions. These are the sectors I have designed and animated products for — each page shows the related work and what I can create for you." />
+    <SectionHeader as="h1" eyebrow={T.industries} title={T.h1} intro={T.intro} />
   </section>
 
-  <section class="container-x grid gap-8 sm:grid-cols-2 lg:grid-cols-3" aria-label="Industries">
+  <section class="container-x grid gap-8 sm:grid-cols-2 lg:grid-cols-3" aria-label={T.industries}>
     {industries.map((ind, i) => (
-      <a href={`/industries/${ind.slug}/`} class="group block" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`} data-cursor="View">
+      <a href={`/industries/${ind.slug}/`} class="group block" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`} data-cursor={T.view}>
         <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-night" data-tilt="6">
           <VideoLoop name={ind.hero.name} label={ind.hero.label} width={ind.hero.width} height={ind.hero.height} class="transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]" />
-          <span class="absolute bottom-4 right-4 grid size-11 place-items-center rounded-full bg-gold text-ink opacity-0 transition-all duration-500 group-hover:opacity-100"><Icon name="arrow-up-right" class="size-5" /></span>
+          <span class="absolute bottom-4 end-4 grid size-11 place-items-center rounded-full bg-gold text-ink opacity-0 transition-all duration-500 group-hover:opacity-100"><Icon name="arrow-up-right" class="size-5" /></span>
         </div>
         <div class="mt-4 flex items-baseline justify-between gap-4 border-b border-line pb-4">
           <h2 class="font-display text-2xl font-medium">{ind.name}</h2>
-          <span class="text-xs text-ink-soft">{ind.projects.length} project{ind.projects.length > 1 ? 's' : ''}</span>
+          <span class="text-xs text-ink-soft">{ind.projects.length} {ind.projects.length > 1 ? T.projects : T.project}</span>
         </div>
       </a>
     ))}
   </section>
 
   <section class="container-x pt-20">
-    <p class="prose-body max-w-2xl">Your industry is not listed? I also work on industrial equipment, smart-home devices and hardware startups. <a href="/contact/" class="text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">Tell me about your product</a>.</p>
+    <p class="prose-body max-w-2xl">{T.notListed}<a href="/contact/" class="text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">{T.tell}</a>.</p>
   </section>
 
   <CtaBand />

@@ -1,6 +1,8 @@
 ---
 /** Shared shell for /privacy/ and /terms/: page header + article typography. */
 import BaseLayout from './BaseLayout.astro';
+import { getLang } from '@/i18n';
+const ar = getLang(Astro.url) === 'ar';
 
 interface Props {
   title: string;
@@ -16,10 +18,10 @@ const { title, heading, description, href, updated, intro } = Astro.props;
 <BaseLayout title={title} description={description} breadcrumbs={[{ name: heading, href }]}>
   <section class="container-x pb-10 pt-36 sm:pt-44">
     <div class="max-w-3xl" data-reveal>
-      <p class="eyebrow">Legal</p>
+      <p class="eyebrow">{ar ? 'قانوني' : 'Legal'}</p>
       <h1 class="mt-5 font-display text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-6xl">{heading}</h1>
       <p class="prose-body mt-6 max-w-2xl">{intro}</p>
-      <p class="mt-4 text-sm text-ink-soft">Last updated: {updated}</p>
+      <p class="mt-4 text-sm text-ink-soft">{ar ? 'آخر تحديث' : 'Last updated'}: {updated}</p>
     </div>
   </section>
 

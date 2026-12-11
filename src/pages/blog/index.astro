@@ -6,24 +6,47 @@ import CtaBand from '@/components/CtaBand.astro';
 import { getPosts } from '@/lib/blog';
 import { originOf } from '@/config/urls';
 import { site } from '@/config/site';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    insights: "مقالات",
+    bdesc: "أدلة ومقالات عن أنيميشن المنتجات ثلاثي الأبعاد وتصوّر المنتجات وإطلاق المنتجات بالصور المولّدة حاسوبيًا.",
+    title: "مدونة وأدلة أنيميشن المنتجات ثلاثي الأبعاد",
+    desc: "أدلة عن أنيميشن المنتجات ثلاثي الأبعاد وتصوّرها: كيف يعمل، والتكاليف، والمدد، والمناظر المفككة، وتجهيز ملفات CAD، وإطلاق المنتجات بالصور المولّدة حاسوبيًا.",
+    blog: "المدونة",
+    h1: "مقالات عن أنيميشن المنتجات ثلاثي الأبعاد",
+    intro: "أدلة عملية للعلامات التجارية والشركات الناشئة والمصنّعين — كيف يعمل أنيميشن المنتجات ثلاثي الأبعاد، وكم يكلّف، وكيف تستخدمه لإطلاق المنتجات وبيعها.",
+  }
+  : {
+    insights: "Insights",
+    bdesc: "Guides and insights on 3D product animation, product visualization and launching products with CGI.",
+    title: "3D Product Animation Blog & Guides",
+    desc: "Guides on 3D product animation and product visualization: how it works, costs, timelines, exploded views, CAD preparation and launching products with CGI.",
+    blog: "Blog",
+    h1: "Insights on 3D product animation",
+    intro: "Practical guides for brands, startups and manufacturers — how 3D product animation works, what it costs, and how to use it to launch and sell products.",
+  };
 
-const posts = await getPosts();
+const posts = await getPosts(lang);
+const pre = ar ? '/ar' : '';
 const origin = originOf(Astro.site!);
 
 const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    '@id': `${origin}/blog/#blog`,
-    name: `${site.brand} — Insights`,
-    description: 'Guides and insights on 3D product animation, product visualization and launching products with CGI.',
-    url: `${origin}/blog/`,
-    inLanguage: 'en',
+    '@id': `${origin}${pre}/blog/#blog`,
+    name: `${site.brand} — ${T.insights}`,
+    description: T.bdesc,
+    url: `${origin}${pre}/blog/`,
+    inLanguage: lang,
     publisher: { '@id': `${origin}/#business` },
     blogPost: posts.map((p) => ({
       '@type': 'BlogPosting',
       headline: p.data.title,
-      url: `${origin}/blog/${p.id}/`,
+      url: `${origin}${pre}/blog/${p.id}/`,
       datePublished: p.data.pubDate.toISOString(),
       author: { '@id': `${origin}/#person` },
     })),
@@ -32,14 +55,15 @@ const schema = [
 ---
 
 <BaseLayout
-  title="3D Product Animation Blog & Guides"
-  description="Guides on 3D product animation and product visualization: how it works, costs, timelines, exploded views, CAD preparation and launching products with CGI."
-  breadcrumbs={[{ name: 'Blog', href: '/blog/' }]}
+  title={T.title}
+  description={T.desc}
+  breadcrumbs={[{ name: T.blog, href: '/blog/' }]}
+  noTranslation
   schema={schema}
 >
 
   <section class="container-x pb-12 pt-36 sm:pt-44">
-    <SectionHeader as="h1" eyebrow="Blog" title="Insights on 3D product animation" intro="Practical guides for brands, startups and manufacturers — how 3D product animation works, what it costs, and how to use it to launch and sell products." />
+    <SectionHeader as="h1" eyebrow={T.blog} title={T.h1} intro={T.intro} />
   </section>
 
   <BlogListing all={posts} posts={posts} />

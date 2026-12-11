@@ -3,19 +3,23 @@
  * Topic column for the blog (like a table of contents of categories).
  * Desktop: sticky vertical list on the left. Mobile: horizontal scrolling pills above the posts.
  */
-import { blogTopics, type Post } from '@/lib/blog';
+import { topicsIn, type Post } from '@/lib/blog';
+import { getLang } from '@/i18n';
+import { ui } from '@/i18n/ui';
 
 interface Props { posts: Post[]; active?: string }
 const { posts, active } = Astro.props;
+const lang = getLang(Astro.url);
+const t = ui(lang);
 const count = (key: string) => posts.filter((p) => p.data.category === key).length;
 const items = [
-  { label: 'All articles', href: '/blog/', n: posts.length, current: !active },
-  ...blogTopics.filter((t) => count(t.key)).map((t) => ({ label: t.label, href: `/blog/topic/${t.slug}/`, n: count(t.key), current: active === t.slug })),
+  { label: t.blog.all, href: '/blog/', n: posts.length, current: !active },
+  ...topicsIn(lang).filter((t) => count(t.key)).map((t) => ({ label: t.label, href: `/blog/topic/${t.slug}/`, n: count(t.key), current: active === t.slug })),
 ];
 ---
 
-<nav aria-label="Blog topics" class="blog-topics lg:sticky lg:top-28">
-  <p class="eyebrow hidden lg:flex">Topics</p>
+<nav aria-label={t.blog.blogTopics} class="blog-topics lg:sticky lg:top-28">
+  <p class="eyebrow hidden lg:flex">{t.blog.topics}</p>
   <ul class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:mt-6 lg:block lg:overflow-visible lg:p-0">
     {items.map((it) => (
       <li class="shrink-0">

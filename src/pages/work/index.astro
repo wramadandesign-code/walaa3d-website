@@ -5,8 +5,38 @@ import ProjectCard from '@/components/ProjectCard.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
-import { projects } from '@/data/projects';
+import { projectsIn } from '@/data/projects';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    title: "معرض أعمال أنيميشن المنتجات ثلاثي الأبعاد",
+    desc: "معرض أعمال أنيميشن المنتجات ثلاثي الأبعاد: إعلانات منتجات ومناظر مفككة وأنيميشن آليات للروبوتات والإلكترونيات والأجهزة الطبية والأجهزة المنزلية.",
+    work: "الأعمال",
+    h1: "معرض أعمال أنيميشن المنتجات ثلاثي الأبعاد",
+    intro: "مجموعة مختارة من إعلانات المنتجات ولقطات الكشف والمناظر المفككة وأنيميشن الآليات للروبوتات والإلكترونيات الاستهلاكية والأجهزة الطبية والأجهزة المنزلية والمجوهرات والأجهزة القابلة للارتداء.",
+    projects: "المشاريع",
+    yours: "منتجك",
+    next: "قد يكون التالي.",
+    send: "أرسل ملف CAD أو صورًا أو رسومات واحصل على عرض سعر واضح.",
+    start: "ابدأ مشروعك",
+  }
+  : {
+    title: "3D Product Animation Portfolio",
+    desc: "3D product animation portfolio: product commercials, exploded views and mechanism animations for robotics, electronics, medical devices and appliances.",
+    work: "Work",
+    h1: "3D product animation portfolio",
+    intro: "A selection of product commercials, reveals, exploded views and mechanism animations for robotics, consumer electronics, medical devices, home appliances, jewelry and wearables.",
+    projects: "Projects",
+    yours: "Your product",
+    next: "Could be next.",
+    send: "Send a CAD file, photos or sketches and get a clear quote.",
+    start: "Start a Project",
+  };
 
+const projects = projectsIn(lang);
+const pre = ar ? '/ar' : '';
 // Layout order: portrait cards fill single columns, landscape cards span two.
 const order = ['01', '07', '02', '08', '03', '09', '10', '05', '04', '06'].map((n) => projects.find((p) => p.number === n)!);
 
@@ -15,24 +45,24 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: '3D Product Animation Portfolio',
-    url: `${origin}/work/`,
-    hasPart: projects.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: `${origin}/work/${p.slug}/` })),
+    name: T.title,
+    url: `${origin}${pre}/work/`,
+    hasPart: projects.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: `${origin}${pre}/work/${p.slug}/` })),
   },
 ];
 ---
 
 <BaseLayout
-  title="3D Product Animation Portfolio"
-  description="3D product animation portfolio: product commercials, exploded views and mechanism animations for robotics, electronics, medical devices and appliances."
-  breadcrumbs={[{ name: 'Work', href: '/work/' }]}
+  title={T.title}
+  description={T.desc}
+  breadcrumbs={[{ name: T.work, href: '/work/' }]}
   schema={schema}
 >
   <section class="container-x pb-10 pt-36 sm:pt-44">
-    <SectionHeader as="h1" eyebrow="Work" title="3D product animation portfolio" intro="A selection of product commercials, reveals, exploded views and mechanism animations for robotics, consumer electronics, medical devices, home appliances, jewelry and wearables." />
+    <SectionHeader as="h1" eyebrow={T.work} title={T.h1} intro={T.intro} />
   </section>
 
-  <section class="container-x" aria-label="Projects">
+  <section class="container-x" aria-label={T.projects}>
     <div class="grid gap-x-8 gap-y-16 sm:grid-flow-row-dense sm:grid-cols-2 lg:grid-cols-3">
       {order.map((p) => {
         const idx = p.media.length > 1 ? 1 : 0;
@@ -42,11 +72,11 @@ const schema = [
         );
       })}
       <a href="/contact/" class="group flex aspect-[4/5] flex-col justify-between rounded-2xl bg-gold-pale p-8 ring-1 ring-gold-light transition-colors duration-500 hover:bg-gold-light" data-reveal>
-        <span class="eyebrow">Your product</span>
+        <span class="eyebrow">{T.yours}</span>
         <span>
-          <span class="block font-display text-4xl font-medium leading-tight">Could be next.</span>
-          <span class="mt-4 block text-ink-soft">Send a CAD file, photos or sketches and get a clear quote.</span>
-          <span class="btn btn-gold mt-8">Start a Project <Icon name="arrow" class="arrow size-4" /></span>
+          <span class="block font-display text-4xl font-medium leading-tight">{T.next}</span>
+          <span class="mt-4 block text-ink-soft">{T.send}</span>
+          <span class="btn btn-gold mt-8">{T.start} <Icon name="arrow" class="arrow size-4" /></span>
         </span>
       </a>
     </div>

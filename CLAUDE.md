@@ -19,7 +19,16 @@ The visual reference is danthree.studio (premium, editorial, video-led), recolou
 - **CTA everywhere:** "Have a product you want to bring to life? Let's create something remarkable." → Start a Project.
 - **Contact form fields:** Name, Company, Email, Product, Package (from `pricing.ts`), CAD file?, What do you need?, Approx. video length, Deadline, Budget range, Upload/reference link (+ message). Pricing cards link to `/contact/?package=<id>` (`packageId()`), which pre-selects the package, ticks its service and picks the matching budget range.
 - **Client names are NOT to be published** (no permission). Use generic product titles (e.g. "Surgical Operating Table", not the brand). Avoid posters/thumbnails where a client logo dominates the frame.
-- Language: **English only** for now. Do not invent testimonials, client logos, statistics or awards.
+- Languages: **English + Arabic** (Modern Standard Arabic, Dec 2026). The **blog stays English-only** (Walaa's decision). Do not invent testimonials, client logos, statistics or awards.
+
+## Arabic version (i18n, Dec 2026)
+
+- English at the root, Arabic under **`/ar/`** with the same slugs. `src/pages/ar/*` are thin wrappers that render the English page component; each page/component reads `getLang(Astro.url)` (`src/i18n/index.ts`) and picks text from a local `T` dict (`ar ? {...} : {...}`) or from `src/i18n/ui.ts` (shared nav/footer/CTA strings).
+- Data overlays: `src/data/*.ar.ts` + helpers `servicesIn`, `pricingTabsIn`, `calcPricesIn`, `promoIn`, `projectsIn`/`getProjectIn`, `galleryIn`, `industriesIn`/`getIndustryIn`. **When adding/changing English text or data, add the Arabic too** (dynamic routes: also add the slug to the `/ar/` wrapper's getStaticPaths source — they read the same data arrays).
+- `src/middleware.ts` rewrites root-relative links in Arabic HTML to `/ar/…` (skips assets, `/blog/…`, sitemap, llms, rss). Write `/~en/…` for a link that must stay English. Links set by JS are not rewritten — prefix with `/ar` yourself.
+- RTL: `<html lang="ar" dir="rtl">`, Cairo font (Fontsource), use logical Tailwind classes (`ms-/me-/ps-/pe-/start-/end-`, `border-s`); `.arrow` icons flip; `.ltr` for emails/phones/numbers; carousels, sliders and lightboxes are `dir="ltr"`.
+- Header has an EN/عربي switch; BaseLayout outputs hreflang en/ar/x-default; the sitemap has i18n alternates. Pages without a translation (the blog) pass `noTranslation` (no hreflang; switch goes to the other home page). On Arabic pages `getPosts('ar')` returns [] so blog sections hide.
+- Contact form in Arabic keeps English option values and adds a hidden `language` field, so Walaa's inquiry emails stay English. Legal pages: Arabic bodies in `src/components/legal/*Ar.astro` (translations; the English text prevails) — keep them in step with the English.
 
 ## Stack
 

@@ -2,9 +2,45 @@
 import Icon from './Icon.astro';
 import { site } from '@/config/site';
 import { abs } from '@/config/urls';
-import { pricingTabs, packageId } from '@/data/pricing';
+import { pricingTabs, pricingTabsIn, packageId } from '@/data/pricing';
+import { getLang } from '@/i18n';
 
-const thankYou = abs(Astro.site!, '/thank-you/');
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const thanksPath = ar ? '/ar/thank-you/' : '/thank-you/';
+const thankYou = abs(Astro.site!, thanksPath);
+const tabsLocal = pricingTabsIn(lang);
+// Option values stay in English (the inquiry email Walaa receives); only the visible text is translated.
+const A: Record<string, string> = ar
+  ? {
+      '3D Product Animation': 'أنيميشن المنتج ثلاثي الأبعاد', 'Product Renders': 'صور المنتج', 'Exploded View / Mechanism': 'منظر مفكك / آلية', '360° Turntable': 'دوران 360°',
+      '3D / CAD Modeling': 'نمذجة ثلاثية الأبعاد / CAD', 'Product & Industrial Design': 'تصميم المنتجات والتصميم الصناعي',
+      '15 seconds (reveal / social)': '15 ثانية (كشف / سوشيال)', '30 seconds (features)': '30 ثانية (المزايا)', '45 seconds': '45 ثانية', '60 seconds (commercial)': '60 ثانية (إعلان)',
+      'Longer than 60 seconds': 'أطول من 60 ثانية', 'No video — images or design only': 'بدون فيديو — صور أو تصميم فقط', 'Not sure yet': 'لم أحدد بعد',
+      'As soon as possible (rush)': 'في أقرب وقت (عاجل)', '2–3 weeks': '2–3 أسابيع', '3–5 weeks': '3–5 أسابيع', '1–2 months': '1–2 شهر', Flexible: 'مرن',
+      'Under $500': 'أقل من $500', 'Yes — STEP, STL, OBJ…': 'نعم — STEP أو STL أو OBJ…', 'No — needs 3D modeling (from $200)': 'لا — يحتاج نمذجة (من $200)', 'Not sure': 'لست متأكدًا',
+    }
+  : {};
+const tr = (v: string) => A[v] ?? v;
+const T = ar
+  ? {
+      name: 'الاسم', company: 'الشركة', email: 'البريد الإلكتروني', product: 'المنتج', productPh: 'مثال: جهاز منزل ذكي، روبوت، جهاز طبي',
+      package: 'الباقة', noPackage: 'لم أحدد بعد / مشروع خاص', from: 'من', compare: 'قارن الباقات في صفحة', pricing: 'الأسعار',
+      cad: 'هل لديك ملف CAD / ثلاثي الأبعاد؟', select: 'اختر…', need: 'ما الذي تحتاجه؟', length: 'مدة الفيديو التقريبية', deadline: 'الموعد النهائي', budget: 'نطاق الميزانية',
+      link: 'رابط الملفات / المراجع', linkPh: 'رابط Google Drive أو Dropbox أو WeTransfer أو فيديو مرجعي', linkHint: 'شارك ملفات CAD أو الصور أو المراجع عبر رابط.',
+      message: 'حدّثني عن مشروعك', messagePh: 'الأهداف، الجمهور، أين سيُستخدم الفيديو…', send: 'أرسل طلب المشروع', sending: 'جارٍ الإرسال…',
+      privacy1: 'تُستخدم بياناتك فقط للرد على طلبك — راجع', privacyLink: 'سياسة الخصوصية', privacy2: 'الملفات التي تشاركها تبقى سرية.',
+      error: `حدث خطأ. حاول مرة أخرى، أو راسلني على ${site.contact.email} / واتساب ${site.contact.phoneDisplay}.`,
+    }
+  : {
+      name: 'Name', company: 'Company', email: 'Email', product: 'Product', productPh: 'e.g. smart home device, robot, medical device',
+      package: 'Package', noPackage: 'Not sure yet / custom project', from: 'from', compare: 'Compare packages on the', pricing: 'Pricing',
+      cad: 'Do you have a CAD / 3D file?', select: 'Select…', need: 'What do you need?', length: 'Approx. video length', deadline: 'Deadline', budget: 'Budget range',
+      link: 'Upload / reference link', linkPh: 'Google Drive, Dropbox, WeTransfer or reference video link', linkHint: 'Share CAD files, photos or references via a link.',
+      message: 'Tell me about your project', messagePh: 'Goals, audience, where the video will be used…', send: 'Send Project Inquiry', sending: 'Sending…',
+      privacy1: 'Your details are used only to reply to your inquiry — see the', privacyLink: 'Privacy Policy', privacy2: 'Files you share are kept confidential.',
+      error: `Something went wrong. Please try again, or email ${site.contact.email} / WhatsApp ${site.contact.phoneDisplay}.`,
+    };
 // Options follow the packages and delivery times on /pricing/ (src/data/pricing.ts).
 const needOf: Record<string, string> = { animation: '3D Product Animation', visualization: 'Product Renders', design: 'Product & Industrial Design' };
 const needs = ['3D Product Animation', 'Product Renders', 'Exploded View / Mechanism', '360° Turntable', '3D / CAD Modeling', 'Product & Industrial Design'];
@@ -24,69 +60,68 @@ const endpoint = `https://formsubmit.co/${site.formTarget}`;
 const ajaxEndpoint = `https://formsubmit.co/ajax/${site.formTarget}`;
 ---
 
-<form action={endpoint} method="POST" class="grid gap-6" data-contact-form data-endpoint={ajaxEndpoint}>
+<form action={endpoint} method="POST" class="grid gap-6" data-contact-form data-endpoint={ajaxEndpoint} data-thanks={thanksPath} data-msg-sending={T.sending} data-msg-send={T.send} data-msg-error={T.error}>
   <!-- FormSubmit.co settings (used by the no-JS fallback; the JS path sends the same fields) -->
   <input type="hidden" name="_subject" value="New project inquiry — walaa3d.studio" />
   <input type="hidden" name="_template" value="table" />
   <input type="hidden" name="_captcha" value="false" />
   <input type="hidden" name="_next" value={thankYou} />
-  <input type="hidden" name="_autoresponse" value="Thank you for your project inquiry! I've received your details and will reply within 1–2 business days. — Walaa Ramadan, Walaa 3D Animation (walaa3d.studio)" />
+  <input type="hidden" name="_autoresponse" value={ar ? 'شكرًا لطلبك! استلمت تفاصيل مشروعك وسأرد عليك خلال 1–2 يوم عمل. — ولاء رمضان، Walaa 3D Animation (walaa3d.studio)' : "Thank you for your project inquiry! I've received your details and will reply within 1–2 business days. — Walaa Ramadan, Walaa 3D Animation (walaa3d.studio)"} />
+  <input type="hidden" name="language" value={ar ? 'Arabic' : 'English'} />
   <input type="text" name="_honey" class="hidden" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
   <div class="grid gap-6 sm:grid-cols-2">
     <div>
-      <label for="cf-name" class="field-label">Name <span class="text-gold-deep">*</span></label>
+      <label for="cf-name" class="field-label">{T.name} <span class="text-gold-deep">*</span></label>
       <input id="cf-name" name="name" type="text" required autocomplete="name" class="field" />
     </div>
     <div>
-      <label for="cf-company" class="field-label">Company</label>
+      <label for="cf-company" class="field-label">{T.company}</label>
       <input id="cf-company" name="company" type="text" autocomplete="organization" class="field" />
     </div>
     <div>
-      <label for="cf-email" class="field-label">Email <span class="text-gold-deep">*</span></label>
+      <label for="cf-email" class="field-label">{T.email} <span class="text-gold-deep">*</span></label>
       <input id="cf-email" name="email" type="email" required autocomplete="email" class="field" />
     </div>
     <div>
-      <label for="cf-product" class="field-label">Product <span class="text-gold-deep">*</span></label>
-      <input id="cf-product" name="product" type="text" required placeholder="e.g. smart home device, robot, medical device" class="field" />
+      <label for="cf-product" class="field-label">{T.product} <span class="text-gold-deep">*</span></label>
+      <input id="cf-product" name="product" type="text" required placeholder={T.productPh} class="field" />
     </div>
   </div>
 
   <div class="grid gap-6 sm:grid-cols-[1.6fr_1fr]">
     <div>
-      <label for="cf-package" class="field-label">Package</label>
+      <label for="cf-package" class="field-label">{T.package}</label>
       <select id="cf-package" name="package" class="field">
-        <option value="">Not sure yet / custom project</option>
-        {pricingTabs.map((t) => (
-          <optgroup label={t.label}>
-            {t.packages.map((p) => (
+        <option value="">{T.noPackage}</option>
+        {pricingTabs.map((t, ti) => (
+          <optgroup label={tabsLocal[ti].label}>
+            {t.packages.map((p, pi) => (
               <option value={`${t.label} — ${p.name}`} data-id={packageId(p.name)} data-need={packageId(p.name) === '3d-cad-modeling' ? '3D / CAD Modeling' : needOf[t.key]} data-price={typeof p.price === 'number' ? p.price : ''}>
-                {p.name} — {typeof p.price === 'number' ? `from ${usd(p.price)}` : p.price}
+                {tabsLocal[ti].packages[pi].name} — {typeof p.price === 'number' ? `${T.from} ${usd(p.price)}` : tabsLocal[ti].packages[pi].price}
               </option>
             ))}
           </optgroup>
         ))}
       </select>
-      <p class="mt-1.5 text-xs text-ink-faint">Compare packages on the <a href="/pricing/" class="underline decoration-gold underline-offset-2 hover:text-ink">Pricing</a> page.</p>
+      <p class="mt-1.5 text-xs text-ink-faint">{T.compare} <a href="/pricing/" class="underline decoration-gold underline-offset-2 hover:text-ink">{T.pricing}</a>{ar ? '' : ' page'}.</p>
     </div>
     <div>
-      <label for="cf-cad" class="field-label">Do you have a CAD / 3D file?</label>
+      <label for="cf-cad" class="field-label">{T.cad}</label>
       <select id="cf-cad" name="cad_file" class="field">
-        <option value="">Select…</option>
-        <option>Yes — STEP, STL, OBJ…</option>
-        <option>No — needs 3D modeling (from $200)</option>
-        <option>Not sure</option>
+        <option value="">{T.select}</option>
+        {['Yes — STEP, STL, OBJ…', 'No — needs 3D modeling (from $200)', 'Not sure'].map((o) => <option value={o}>{tr(o)}</option>)}
       </select>
     </div>
   </div>
 
   <fieldset>
-    <legend class="field-label">What do you need?</legend>
+    <legend class="field-label">{T.need}</legend>
     <div class="mt-1 flex flex-wrap gap-2">
       {needs.map((n) => (
         <label class="cursor-pointer">
           <input type="checkbox" name="needs[]" value={n} class="peer sr-only" />
-          <span class="inline-block rounded-full border border-line bg-surface px-4 py-2 text-sm transition-colors peer-checked:border-gold peer-checked:bg-gold peer-focus-visible:outline-2 peer-focus-visible:outline-gold-deep hover:border-ink/30">{n}</span>
+          <span class="inline-block rounded-full border border-line bg-surface px-4 py-2 text-sm transition-colors peer-checked:border-gold peer-checked:bg-gold peer-focus-visible:outline-2 peer-focus-visible:outline-gold-deep hover:border-ink/30">{tr(n)}</span>
         </label>
       ))}
     </div>
@@ -94,55 +129,53 @@ const ajaxEndpoint = `https://formsubmit.co/ajax/${site.formTarget}`;
 
   <div class="grid gap-6 sm:grid-cols-3">
     <div>
-      <label for="cf-length" class="field-label">Approx. video length</label>
+      <label for="cf-length" class="field-label">{T.length}</label>
       <select id="cf-length" name="video_length" class="field">
-        <option value="">Select…</option>
-        {lengths.map((o) => <option>{o}</option>)}
+        <option value="">{T.select}</option>
+        {lengths.map((o) => <option value={o}>{tr(o)}</option>)}
       </select>
     </div>
     <div>
-      <label for="cf-deadline" class="field-label">Deadline</label>
+      <label for="cf-deadline" class="field-label">{T.deadline}</label>
       <select id="cf-deadline" name="deadline" class="field">
-        <option value="">Select…</option>
-        {deadlines.map((o) => <option>{o}</option>)}
+        <option value="">{T.select}</option>
+        {deadlines.map((o) => <option value={o}>{tr(o)}</option>)}
       </select>
     </div>
     <div>
-      <label for="cf-budget" class="field-label">Budget range</label>
+      <label for="cf-budget" class="field-label">{T.budget}</label>
       <select id="cf-budget" name="budget" class="field">
-        <option value="">Select…</option>
-        {budgets.map(([o, min, max]) => <option data-min={min} data-max={max}>{o}</option>)}
-        <option>Not sure yet</option>
+        <option value="">{T.select}</option>
+        {budgets.map(([o, min, max]) => <option value={o} data-min={min} data-max={max}>{tr(o)}</option>)}
+        <option value="Not sure yet">{tr('Not sure yet')}</option>
       </select>
     </div>
   </div>
 
   <div>
-    <label for="cf-link" class="field-label">Upload / reference link</label>
-    <input id="cf-link" name="reference_link" type="url" inputmode="url" placeholder="Google Drive, Dropbox, WeTransfer or reference video link" class="field" />
-    <p class="mt-1.5 text-xs text-ink-faint">Share CAD files, photos or references via a link.</p>
+    <label for="cf-link" class="field-label">{T.link}</label>
+    <input id="cf-link" name="reference_link" type="url" inputmode="url" placeholder={T.linkPh} class="field" dir="ltr" />
+    <p class="mt-1.5 text-xs text-ink-faint">{T.linkHint}</p>
   </div>
 
   <div>
-    <label for="cf-message" class="field-label">Tell me about your project</label>
-    <textarea id="cf-message" name="message" rows="5" class="field resize-y" placeholder="Goals, audience, where the video will be used…"></textarea>
+    <label for="cf-message" class="field-label">{T.message}</label>
+    <textarea id="cf-message" name="message" rows="5" class="field resize-y" placeholder={T.messagePh}></textarea>
   </div>
 
   <div class="flex flex-wrap items-center gap-4">
     <button type="submit" class="btn btn-gold disabled:opacity-60">
-      <span data-label>Send Project Inquiry</span> <Icon name="arrow" class="arrow size-4" />
+      <span data-label>{T.send}</span> <Icon name="arrow" class="arrow size-4" />
     </button>
     <p class="text-sm text-ink-soft" role="status" aria-live="polite" data-status></p>
   </div>
   <p class="-mt-2 text-xs leading-relaxed text-ink-soft">
-    Your details are used only to reply to your inquiry — see the <a href="/privacy/" class="underline decoration-gold underline-offset-2 hover:text-ink">Privacy Policy</a>.
-    Files you share are kept confidential.
+    {T.privacy1} <a href="/privacy/" class="underline decoration-gold underline-offset-2 hover:text-ink">{T.privacyLink}</a>.
+    {T.privacy2}
   </p>
 </form>
 
 <script>
-  import { site } from '@/config/site';
-
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = form?.querySelector<HTMLElement>('[data-status]');
   const label = form?.querySelector<HTMLElement>('[data-label]');
@@ -184,7 +217,7 @@ const ajaxEndpoint = `https://formsubmit.co/ajax/${site.formTarget}`;
     data.set('_replyto', String(data.get('email') || ''));
 
     button.disabled = true;
-    label.textContent = 'Sending…';
+    label.textContent = form.dataset.msgSending!;
     status.textContent = '';
     try {
       const res = await fetch(form.dataset.endpoint!, {
@@ -195,16 +228,16 @@ const ajaxEndpoint = `https://formsubmit.co/ajax/${site.formTarget}`;
       const json = await res.json();
       if (String(json.success) !== 'true') throw new Error(json.message);
       // Analytics lead event; redirect once it's sent (or after 1s if GA is blocked/absent).
-      const go = () => (window.location.href = '/thank-you/');
+      const go = () => (window.location.href = import.meta.env.BASE_URL.replace(/\/$/, '') + form.dataset.thanks!);
       const gtag = (window as any).gtag;
       if (gtag) {
         const timer = setTimeout(go, 1000);
         gtag('event', 'generate_lead', { method: 'contact_form', needs, package: data.get('package') || 'unspecified', budget: data.get('budget') || 'unspecified', event_callback: () => { clearTimeout(timer); go(); } });
       } else go();
     } catch {
-      status.textContent = `Something went wrong. Please try again, or email ${site.contact.email} / WhatsApp ${site.contact.phoneDisplay}.`;
+      status.textContent = form.dataset.msgError!;
       button.disabled = false;
-      label.textContent = 'Send Project Inquiry';
+      label.textContent = form.dataset.msgSend!;
     }
   });
 </script>

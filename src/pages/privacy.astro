@@ -1,9 +1,24 @@
 ---
 import LegalLayout from '@/layouts/LegalLayout.astro';
 import { site } from '@/config/site';
+import PrivacyAr from '@/components/legal/PrivacyAr.astro';
+import { getLang } from '@/i18n';
+const ar = getLang(Astro.url) === 'ar';
 const mail = site.contact.email;
 ---
 
+{ar ? (
+<LegalLayout
+  title="سياسة الخصوصية"
+  heading="سياسة الخصوصية"
+  href="/privacy/"
+  updated="2 ديسمبر 2026"
+  description="كيف يجمع Walaa 3D Animation البيانات الشخصية لزوار الموقع وطلبات المشاريع وحاسبة الأسعار وGoogle Analytics ويستخدمها ويحميها."
+  intro="توضح هذه السياسة البيانات الشخصية التي يجمعها هذا الموقع، ولماذا، ومع من تُشارك، والخيارات المتاحة لك. باختصار: أجمع فقط ما أحتاجه للرد على طلبك وفهم كيفية استخدام الموقع، ولا أبيع بياناتك أبدًا."
+>
+  <PrivacyAr />
+</LegalLayout>
+) : (
 <LegalLayout
   title="Privacy Policy"
   heading="Privacy Policy"
@@ -107,3 +122,4 @@ const mail = site.contact.email;
     Questions? Email <a href={`mailto:${mail}`}>{mail}</a>.
   </p>
 </LegalLayout>
+)}

@@ -4,18 +4,71 @@
  * The estimate can be sent on WhatsApp or by email (both counted as GA leads by scripts/site.ts).
  */
 import Icon from './Icon.astro';
-import { calcPrices, promo, promoActive, promoEndsAt } from '@/data/pricing';
+import { calcPricesIn, promoIn, promoActive, promoEndsAt } from '@/data/pricing';
 import { site } from '@/config/site';
+import { getLang } from '@/i18n';
 
+const lang = getLang(Astro.url);
+const promo = promoIn(lang);
 const config = {
-  ...calcPrices,
+  ...calcPricesIn(lang),
+  lang,
   whatsapp: site.contact.whatsapp,
   email: site.contact.email,
   // time-limited offer: applied in the browser only until promoEndsAt
   promo: promoActive ? { label: promo!.label, pct: promo!.percent / 100, endsAt: promoEndsAt } : null,
 };
 
-const opt = 'calc-opt rounded-xl border border-line bg-canvas/40 px-4 py-3 text-left transition-colors hover:border-ink';
+const opt = 'calc-opt rounded-xl border border-line bg-canvas/40 px-4 py-3 text-start transition-colors hover:border-ink';
+const ar = lang === 'ar';
+const T = ar
+  ? {
+      need: 'ما الذي تحتاجه؟', needHint: 'اختر خدمة أو أكثر.',
+      anim: ['أنيميشن ثلاثي الأبعاد', 'فيديو المنتج'], viz: ['صور المنتج', 'صور واقعية'], design: ['تصميم المنتج', 'CAD وأفكار'],
+      about: 'عن منتجك', aboutHint: 'ما مدى تعقيده؟',
+      cx1: ['بسيط', 'زجاجة، سماعة، أجزاء قليلة'], cx2: ['متوسط', 'جهاز منزلي، جهاز إلكتروني، عدة أجزاء'], cx3: ['معقد', 'روبوت، معدات، جهاز طبي'],
+      products: 'عدد المنتجات', productsHint: 'يُسعَّر كل منتج على حدة', fewerProducts: 'منتجات أقل', moreProducts: 'منتجات أكثر',
+      cad: 'لدي ملف CAD / ثلاثي الأبعاد', cadHint: 'STEP أو STL أو OBJ… بدون ملف؟ تبدأ النمذجة من $200',
+      animTag: 'أنيميشن', length: 'مدة الفيديو', lengthHint: 'أطول من 60 ثانية؟ اختر 60 ثانية واذكر ذلك في رسالتك.',
+      l15: ['15 ثانية', 'كشف / سوشيال'], l30: ['30 ثانية', 'المزايا'], l45: ['45 ثانية', 'موسّع'], l60: ['60 ثانية', 'إعلان'],
+      vo: 'تعليق صوتي احترافي', voHint: '+$150', cuts: 'مقاس إضافي / نسخة مختصرة للسوشيال', cutsHint: '$100 لكل نسخة', fewerCuts: 'نسخ أقل', moreCuts: 'نسخ أكثر',
+      vizTag: 'صور', imgs: 'الصور لكل منتج', imgsHint: 'استوديو = خلفية نظيفة. مشهد = بيئة حياة يومية مصمّمة. 10 صور فأكثر تحصل على خصم 10%.',
+      studio: 'صور استوديو', studioHint: '$80 للصورة', fewerStudio: 'صور استوديو أقل', moreStudio: 'صور استوديو أكثر',
+      scene: 'مشاهد حياة يومية', sceneHint: '$150 للمشهد', fewerScene: 'مشاهد أقل', moreScene: 'مشاهد أكثر',
+      spin: 'فيديو دوران 360°', spinHint: '+$250 لكل منتج', vars: 'ألوان / تشطيبات إضافية', varsHint: '$50 لكل نسخة', fewerVars: 'نسخ أقل', moreVars: 'نسخ أكثر',
+      designTag: 'تصميم', dtype: 'نوع عمل التصميم', dtypeHint: 'يُعاد استخدام النموذج ثلاثي الأبعاد من التصميم في الصور والأنيميشن، فلا تدفع ثمن النمذجة مرتين.',
+      dcad: ['نموذج ثلاثي الأبعاد / CAD', 'من رسومات أو مخططات'], dconcept: ['تصميم الفكرة / تصميم صناعي', '3 اتجاهات + نموذج'], dfull: ['تطوير كامل', 'من الفكرة إلى التصنيع'],
+      revs: 'جولات تعديل إضافية', revsRow: 'إضافة إلى الجولات المشمولة', revsHint: '$100 للجولة', fewerRevs: 'جولات أقل', moreRevs: 'جولات أكثر',
+      estimate: 'تقديرك', shared: 'هذا التقدير أُعدّ لك.', sharedText: 'غيّر أي خيار لمقارنة الأسعار، ثم أرسله عبر واتساب أو البريد.',
+      applied: 'مُطبَّق', until: 'حتى', total: 'الإجمالي التقديري', noDeposit: 'لا دفعة مقدمة ولا عربون.', noDepositText: 'تدفع فقط عندما تكون راضيًا عن النتيجة.',
+      wa: 'أرسل الطلب عبر واتساب', mail: 'أرسل بالبريد', mailApp: 'تطبيق البريد', copy: 'انسخ الطلب', sendTo: 'أرسل إلى',
+      share: 'شارك هذا العرض', shareText: 'أرسل هذا التقدير نفسه لشخص آخر — يفتح الرابط الحاسبة بالخيارات والإجمالي نفسه.', copyLink: 'انسخ الرابط',
+      fine: 'التقديرات بالدولار الأمريكي. يُؤكَّد السعر النهائي بعد مراجعة الملخص والملفات.', terms: 'الشروط', privacy: 'الخصوصية',
+    }
+  : {
+      need: 'What do you need?', needHint: 'Choose one or more services.',
+      anim: ['3D Animation', 'Product video'], viz: ['Product Renders', 'Photoreal images'], design: ['Product Design', 'CAD & concepts'],
+      about: 'About your product', aboutHint: 'How complex is it?',
+      cx1: ['Simple', 'Bottle, speaker, few parts'], cx2: ['Medium', 'Appliance, device, several parts'], cx3: ['Complex', 'Robot, machinery, medical'],
+      products: 'Number of products', productsHint: 'Each product is priced separately', fewerProducts: 'Fewer products', moreProducts: 'More products',
+      cad: 'I have a CAD / 3D file', cadHint: 'STEP, STL, OBJ… No file? 3D modeling starts at $200',
+      animTag: 'Animation', length: 'Video length', lengthHint: 'Longer than 60 seconds? Choose 60s and mention it in your message.',
+      l15: ['15 sec', 'Reveal / social'], l30: ['30 sec', 'Features'], l45: ['45 sec', 'Extended'], l60: ['60 sec', 'Commercial'],
+      vo: 'Professional voice-over', voHint: '+$150', cuts: 'Extra aspect ratio / social cut-down', cutsHint: '$100 each', fewerCuts: 'Fewer cut-downs', moreCuts: 'More cut-downs',
+      vizTag: 'Renders', imgs: 'Images per product', imgsHint: 'Studio = clean background. Scene = styled lifestyle environment. 10+ images get 10% off.',
+      studio: 'Studio renders', studioHint: '$80 each', fewerStudio: 'Fewer studio renders', moreStudio: 'More studio renders',
+      scene: 'Lifestyle scenes', sceneHint: '$150 each', fewerScene: 'Fewer lifestyle scenes', moreScene: 'More lifestyle scenes',
+      spin: '360° turntable video', spinHint: '+$250 per product', vars: 'Colour / finish variations', varsHint: '$50 per variation', fewerVars: 'Fewer variations', moreVars: 'More variations',
+      designTag: 'Design', dtype: 'Type of design work', dtypeHint: "The 3D model from design work is reused for your renders and animation, so you don't pay for modeling twice.",
+      dcad: ['3D / CAD model', 'From sketches or drawings'], dconcept: ['Concept / industrial design', '3 directions + model'], dfull: ['Full development', 'Idea to manufacturing'],
+      revs: 'Extra revision rounds', revsRow: 'Beyond the rounds already included', revsHint: '$100 each', fewerRevs: 'Fewer revisions', moreRevs: 'More revisions',
+      estimate: 'Your estimate', shared: 'This estimate was prepared for you.', sharedText: 'Change any option to compare prices, then send it back on WhatsApp or by email.',
+      applied: 'applied', until: 'until', total: 'Estimated total', noDeposit: 'No upfront payment or deposit.', noDepositText: "You pay only when you're happy with the result.",
+      wa: 'Send quote on WhatsApp', mail: 'Send by email', mailApp: 'Mail app', copy: 'Copy quote', sendTo: 'Send to',
+      share: 'Share this quote', shareText: 'Send this exact estimate to someone — the link opens the calculator with the same options and total.', copyLink: 'Copy link',
+      fine: 'Estimates in USD. Final price is confirmed after I review your brief and files.', terms: 'Terms', privacy: 'Privacy',
+    };
+const until = ar ? '31 ديسمبر' : promo?.endsText.replace(/ \d{4}$/, '');
 const num = (key: string, min: number, max: number, start: number) => ({ key, min, max, start });
 ---
 
@@ -23,31 +76,31 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
   <div class="rounded-[1.5rem] bg-surface p-6 ring-1 ring-line sm:p-9 lg:col-span-7">
     <!-- 1. Services -->
     <div class="step">
-      <p class="step-q"><span class="step-n">01</span>What do you need?</p>
-      <p class="step-hint">Choose one or more services.</p>
+      <p class="step-q"><span class="step-n">01</span>{T.need}</p>
+      <p class="step-hint">{T.needHint}</p>
       <div class="opts" data-multi="services">
-        <button type="button" class={opt} data-val="anim"><b>3D Animation</b><small>Product video</small></button>
-        <button type="button" class={opt} data-val="viz"><b>Product Renders</b><small>Photoreal images</small></button>
-        <button type="button" class={opt} data-val="design"><b>Product Design</b><small>CAD &amp; concepts</small></button>
+        <button type="button" class={opt} data-val="anim"><b>{T.anim[0]}</b><small>{T.anim[1]}</small></button>
+        <button type="button" class={opt} data-val="viz"><b>{T.viz[0]}</b><small>{T.viz[1]}</small></button>
+        <button type="button" class={opt} data-val="design"><b>{T.design[0]}</b><small>{T.design[1]}</small></button>
       </div>
     </div>
 
     <!-- 2. Product -->
     <div class="step" data-show="product">
-      <p class="step-q"><span class="step-n">02</span>About your product</p>
-      <p class="step-hint">How complex is it?</p>
+      <p class="step-q"><span class="step-n">02</span>{T.about}</p>
+      <p class="step-hint">{T.aboutHint}</p>
       <div class="opts" data-group="cx">
-        <button type="button" class={opt} data-val="1"><b>Simple</b><small>Bottle, speaker, few parts</small></button>
-        <button type="button" class={opt} data-val="2"><b>Medium</b><small>Appliance, device, several parts</small></button>
-        <button type="button" class={opt} data-val="3"><b>Complex</b><small>Robot, machinery, medical</small></button>
+        <button type="button" class={opt} data-val="1"><b>{T.cx1[0]}</b><small>{T.cx1[1]}</small></button>
+        <button type="button" class={opt} data-val="2"><b>{T.cx2[0]}</b><small>{T.cx2[1]}</small></button>
+        <button type="button" class={opt} data-val="3"><b>{T.cx3[0]}</b><small>{T.cx3[1]}</small></button>
       </div>
       <div class="mt-4">
         <div class="row">
-          <span class="row-l">Number of products<small>Each product is priced separately</small></span>
-          <div class="stepper" data-num="products" data-min="1" data-max="10"><button type="button" data-d="-1" aria-label="Fewer products">−</button><output>1</output><button type="button" data-d="1" aria-label="More products">+</button></div>
+          <span class="row-l">{T.products}<small>{T.productsHint}</small></span>
+          <div class="stepper" data-num="products" data-min="1" data-max="10"><button type="button" data-d="-1" aria-label={T.fewerProducts}>−</button><output>1</output><button type="button" data-d="1" aria-label={T.moreProducts}>+</button></div>
         </div>
         <div class="row" data-show="files">
-          <label class="row-l" for="calc-cad">I have a CAD / 3D file<small>STEP, STL, OBJ… No file? 3D modeling starts at $200</small></label>
+          <label class="row-l" for="calc-cad">{T.cad}<small>{T.cadHint}</small></label>
           <span class="switch"><input id="calc-cad" type="checkbox" data-chk="cad" checked /><i></i></span>
         </div>
       </div>
@@ -55,120 +108,120 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
 
     <!-- Animation -->
     <div class="step" data-show="anim">
-      <p class="step-q"><span class="step-tag">Animation</span>Video length</p>
-      <p class="step-hint">Longer than 60 seconds? Choose 60s and mention it in your message.</p>
+      <p class="step-q"><span class="step-tag">{T.animTag}</span>{T.length}</p>
+      <p class="step-hint">{T.lengthHint}</p>
       <div class="opts" data-group="length">
-        <button type="button" class={opt} data-val="15"><b>15 sec</b><small>Reveal / social</small></button>
-        <button type="button" class={opt} data-val="30"><b>30 sec</b><small>Features</small></button>
-        <button type="button" class={opt} data-val="45"><b>45 sec</b><small>Extended</small></button>
-        <button type="button" class={opt} data-val="60"><b>60 sec</b><small>Commercial</small></button>
+        <button type="button" class={opt} data-val="15"><b>{T.l15[0]}</b><small>{T.l15[1]}</small></button>
+        <button type="button" class={opt} data-val="30"><b>{T.l30[0]}</b><small>{T.l30[1]}</small></button>
+        <button type="button" class={opt} data-val="45"><b>{T.l45[0]}</b><small>{T.l45[1]}</small></button>
+        <button type="button" class={opt} data-val="60"><b>{T.l60[0]}</b><small>{T.l60[1]}</small></button>
       </div>
       <div class="mt-4">
         <div class="row">
-          <label class="row-l" for="calc-vo">Professional voice-over<small>+$150</small></label>
+          <label class="row-l" for="calc-vo">{T.vo}<small class="ltr">{T.voHint}</small></label>
           <span class="switch"><input id="calc-vo" type="checkbox" data-chk="vo" /><i></i></span>
         </div>
         <div class="row">
-          <span class="row-l">Extra aspect ratio / social cut-down<small>$100 each</small></span>
-          <div class="stepper" data-num="cuts" data-min="0" data-max="6"><button type="button" data-d="-1" aria-label="Fewer cut-downs">−</button><output>0</output><button type="button" data-d="1" aria-label="More cut-downs">+</button></div>
+          <span class="row-l">{T.cuts}<small>{T.cutsHint}</small></span>
+          <div class="stepper" data-num="cuts" data-min="0" data-max="6"><button type="button" data-d="-1" aria-label={T.fewerCuts}>−</button><output>0</output><button type="button" data-d="1" aria-label={T.moreCuts}>+</button></div>
         </div>
       </div>
     </div>
 
     <!-- Renders -->
     <div class="step" data-show="viz">
-      <p class="step-q"><span class="step-tag">Renders</span>Images per product</p>
-      <p class="step-hint">Studio = clean background. Scene = styled lifestyle environment. 10+ images get 10% off.</p>
+      <p class="step-q"><span class="step-tag">{T.vizTag}</span>{T.imgs}</p>
+      <p class="step-hint">{T.imgsHint}</p>
       <div class="row">
-        <span class="row-l">Studio renders<small>$80 each</small></span>
-        <div class="stepper" data-num="studio" data-min="0" data-max="50"><button type="button" data-d="-1" aria-label="Fewer studio renders">−</button><output>3</output><button type="button" data-d="1" aria-label="More studio renders">+</button></div>
+        <span class="row-l">{T.studio}<small>{T.studioHint}</small></span>
+        <div class="stepper" data-num="studio" data-min="0" data-max="50"><button type="button" data-d="-1" aria-label={T.fewerStudio}>−</button><output>3</output><button type="button" data-d="1" aria-label={T.moreStudio}>+</button></div>
       </div>
       <div class="row">
-        <span class="row-l">Lifestyle scenes<small>$150 each</small></span>
-        <div class="stepper" data-num="scene" data-min="0" data-max="30"><button type="button" data-d="-1" aria-label="Fewer lifestyle scenes">−</button><output>0</output><button type="button" data-d="1" aria-label="More lifestyle scenes">+</button></div>
+        <span class="row-l">{T.scene}<small>{T.sceneHint}</small></span>
+        <div class="stepper" data-num="scene" data-min="0" data-max="30"><button type="button" data-d="-1" aria-label={T.fewerScene}>−</button><output>0</output><button type="button" data-d="1" aria-label={T.moreScene}>+</button></div>
       </div>
       <div class="row">
-        <label class="row-l" for="calc-spin">360° turntable video<small>+$250 per product</small></label>
+        <label class="row-l" for="calc-spin">{T.spin}<small>{T.spinHint}</small></label>
         <span class="switch"><input id="calc-spin" type="checkbox" data-chk="spin" /><i></i></span>
       </div>
       <div class="row">
-        <span class="row-l">Colour / finish variations<small>$50 per variation</small></span>
-        <div class="stepper" data-num="vars" data-min="0" data-max="20"><button type="button" data-d="-1" aria-label="Fewer variations">−</button><output>0</output><button type="button" data-d="1" aria-label="More variations">+</button></div>
+        <span class="row-l">{T.vars}<small>{T.varsHint}</small></span>
+        <div class="stepper" data-num="vars" data-min="0" data-max="20"><button type="button" data-d="-1" aria-label={T.fewerVars}>−</button><output>0</output><button type="button" data-d="1" aria-label={T.moreVars}>+</button></div>
       </div>
     </div>
 
     <!-- Design -->
     <div class="step" data-show="design">
-      <p class="step-q"><span class="step-tag">Design</span>Type of design work</p>
-      <p class="step-hint">The 3D model from design work is reused for your renders and animation, so you don't pay for modeling twice.</p>
+      <p class="step-q"><span class="step-tag">{T.designTag}</span>{T.dtype}</p>
+      <p class="step-hint">{T.dtypeHint}</p>
       <div class="opts" data-group="dtype">
-        <button type="button" class={opt} data-val="cad"><b>3D / CAD model</b><small>From sketches or drawings</small></button>
-        <button type="button" class={opt} data-val="concept"><b>Concept / industrial design</b><small>3 directions + model</small></button>
-        <button type="button" class={opt} data-val="full"><b>Full development</b><small>Idea to manufacturing</small></button>
+        <button type="button" class={opt} data-val="cad"><b>{T.dcad[0]}</b><small>{T.dcad[1]}</small></button>
+        <button type="button" class={opt} data-val="concept"><b>{T.dconcept[0]}</b><small>{T.dconcept[1]}</small></button>
+        <button type="button" class={opt} data-val="full"><b>{T.dfull[0]}</b><small>{T.dfull[1]}</small></button>
       </div>
     </div>
 
     <!-- Revisions -->
     <div class="step" data-show="revs">
-      <p class="step-q"><span class="step-n">+</span>Extra revision rounds</p>
+      <p class="step-q"><span class="step-n">+</span>{T.revs}</p>
       <div class="row">
-        <span class="row-l">Beyond the rounds already included<small>$100 each</small></span>
-        <div class="stepper" data-num="revs" data-min="0" data-max="5"><button type="button" data-d="-1" aria-label="Fewer revisions">−</button><output>0</output><button type="button" data-d="1" aria-label="More revisions">+</button></div>
+        <span class="row-l">{T.revsRow}<small>{T.revsHint}</small></span>
+        <div class="stepper" data-num="revs" data-min="0" data-max="5"><button type="button" data-d="-1" aria-label={T.fewerRevs}>−</button><output>0</output><button type="button" data-d="1" aria-label={T.moreRevs}>+</button></div>
       </div>
     </div>
   </div>
 
   <!-- Summary -->
-  <aside class="rounded-[1.5rem] bg-ink p-7 text-canvas sm:p-9 lg:sticky lg:top-28 lg:col-span-5" aria-live="polite" aria-label="Your estimate">
+  <aside class="rounded-[1.5rem] bg-ink p-7 text-canvas sm:p-9 lg:sticky lg:top-28 lg:col-span-5" aria-live="polite" aria-label={T.estimate}>
     <p data-out="shared" hidden class="mb-5 rounded-xl bg-gold/15 px-4 py-3 text-sm text-canvas/90">
-      <b class="font-semibold text-gold">This estimate was prepared for you.</b> Change any option to compare prices, then send it back on WhatsApp or by email.
+      <b class="font-semibold text-gold">{T.shared}</b> {T.sharedText}
     </p>
-    <p class="text-xs uppercase tracking-[0.16em] text-gold">Your estimate</p>
+    <p class="text-xs uppercase tracking-[0.16em] text-gold">{T.estimate}</p>
     {promoActive && (
       <p class="mt-4 flex items-center gap-2.5 rounded-xl bg-gold px-4 py-2.5 text-sm text-ink" data-promo>
         <b class="rounded-full bg-ink px-2 py-0.5 text-xs font-semibold text-gold">−{promo!.percent}%</b>
-        <span><b class="font-semibold">{promo!.label}</b> applied · until {promo!.endsText.replace(/ \d{4}$/, '')}</span>
+        <span><b class="font-semibold">{promo!.label}</b> {T.applied} · {T.until} {until}</span>
       </p>
     )}
     <ul class="mt-5 text-sm" data-out="lines"></ul>
-    <p class="mt-6 text-sm text-canvas/60">Estimated total</p>
+    <p class="mt-6 text-sm text-canvas/60">{T.total}</p>
     <p class="mt-1 flex flex-wrap items-baseline gap-x-3">
-      <span class="font-display text-5xl font-medium tracking-tight" data-out="total">$0</span>
-      <s class="font-display text-2xl text-canvas/45" data-out="regular" hidden></s>
+      <span class="ltr font-display text-5xl font-medium tracking-tight" data-out="total">$0</span>
+      <s class="ltr font-display text-2xl text-canvas/45" data-out="regular" hidden></s>
     </p>
     <p class="mt-2 text-sm text-canvas/60" data-out="time"></p>
     <p class="mt-6 rounded-xl bg-canvas/[0.06] px-4 py-3 text-sm text-canvas/85">
-      <b class="font-semibold text-canvas">No upfront payment or deposit.</b> You pay only when you're happy with the result.
+      <b class="font-semibold text-canvas">{T.noDeposit}</b> {T.noDepositText}
     </p>
     <div class="mt-6 grid gap-3">
-      <a class="btn btn-gold w-full" data-out="wa" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" class="size-4" /> Send quote on WhatsApp</a>
+      <a class="btn btn-gold w-full" data-out="wa" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" class="size-4" /> {T.wa}</a>
       <details class="mail-menu group">
         <summary class="btn w-full cursor-pointer border border-canvas/25 text-canvas hover:border-canvas group-open:border-canvas" data-magnetic="0">
-          <Icon name="mail" class="size-4" /> Send by email
+          <Icon name="mail" class="size-4" /> {T.mail}
         </summary>
         <div class="mt-2 grid grid-cols-2 gap-2 text-sm">
           <a class="mail-opt" data-out="gmail" href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a>
           <a class="mail-opt" data-out="outlook" href="https://outlook.live.com/" target="_blank" rel="noopener">Outlook</a>
-          <a class="mail-opt" data-out="mail" href={`mailto:${site.contact.email}`}>Mail app</a>
-          <button type="button" class="mail-opt" data-out="copy">Copy quote</button>
+          <a class="mail-opt" data-out="mail" href={`mailto:${site.contact.email}`}>{T.mailApp}</a>
+          <button type="button" class="mail-opt" data-out="copy">{T.copy}</button>
         </div>
-        <p class="mt-2 text-xs text-canvas/50">Send to <span class="select-all text-canvas/80">{site.contact.email}</span></p>
+        <p class="mt-2 text-xs text-canvas/50">{T.sendTo} <span class="ltr select-all text-canvas/80">{site.contact.email}</span></p>
       </details>
     </div>
 
     <!-- Share: send this exact estimate to someone else (e.g. Walaa → client). The link restores every option. -->
     <div class="mt-6 border-t border-canvas/10 pt-5">
-      <p class="text-xs uppercase tracking-[0.16em] text-canvas/60">Share this quote</p>
-      <p class="mt-1 text-xs leading-relaxed text-canvas/50">Send this exact estimate to someone — the link opens the calculator with the same options and total.</p>
+      <p class="text-xs uppercase tracking-[0.16em] text-canvas/60">{T.share}</p>
+      <p class="mt-1 text-xs leading-relaxed text-canvas/50">{T.shareText}</p>
       <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
         <a class="mail-opt gap-2" data-share="wa" data-no-lead href="https://api.whatsapp.com/send" target="_blank" rel="noopener"><Icon name="whatsapp" class="size-4" /> WhatsApp</a>
         <a class="mail-opt" data-share="gmail" data-no-lead href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a>
         <a class="mail-opt" data-share="outlook" data-no-lead href="https://outlook.live.com/" target="_blank" rel="noopener">Outlook</a>
-        <a class="mail-opt" data-share="mail" data-no-lead href="mailto:">Mail app</a>
-        <button type="button" class="mail-opt col-span-2" data-share="copy">Copy link</button>
+        <a class="mail-opt" data-share="mail" data-no-lead href="mailto:">{T.mailApp}</a>
+        <button type="button" class="mail-opt col-span-2" data-share="copy">{T.copyLink}</button>
       </div>
     </div>
-    <p class="mt-4 text-xs leading-relaxed text-canvas/50">Estimates in USD. Final price is confirmed after I review your brief and files. <a href="/terms/" class="underline underline-offset-2 hover:text-canvas">Terms</a> · <a href="/privacy/" class="underline underline-offset-2 hover:text-canvas">Privacy</a></p>
+    <p class="mt-4 text-xs leading-relaxed text-canvas/50">{T.fine} <a href="/terms/" class="underline underline-offset-2 hover:text-canvas">{T.terms}</a> · <a href="/privacy/" class="underline underline-offset-2 hover:text-canvas">{T.privacy}</a></p>
   </aside>
 </div>
 
@@ -198,9 +251,9 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
   .switch { position: relative; width: 2.9rem; height: 1.65rem; flex-shrink: 0; }
   .switch input { position: relative; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .switch i { position: absolute; inset: 0; border-radius: 999px; background: var(--color-line); transition: background-color 0.2s; }
-  .switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: calc(1.65rem - 6px); height: calc(1.65rem - 6px); border-radius: 50%; background: #fff; transition: left 0.2s var(--ease-out-expo); }
+  .switch i::after { content: ''; position: absolute; top: 3px; inset-inline-start: 3px; width: calc(1.65rem - 6px); height: calc(1.65rem - 6px); border-radius: 50%; background: #fff; transition: inset-inline-start 0.2s var(--ease-out-expo); }
   .switch input:checked + i { background: var(--color-gold-deep); }
-  .switch input:checked + i::after { left: calc(100% - 1.65rem + 3px); }
+  .switch input:checked + i::after { inset-inline-start: calc(100% - 1.65rem + 3px); }
   .switch input:focus-visible + i { outline: 2px solid var(--color-gold-deep); outline-offset: 3px; }
 
   .calc [hidden] { display: none !important; }
@@ -232,7 +285,47 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
     const r50 = (n: number) => Math.round(n / 50) * 50;
     const has = (k: string) => S.services.includes(k);
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-    const WEEKS: Record<string, number> = { '10–14 days': 2, '2–3 weeks': 3, '3–4 weeks': 4, '3–5 weeks': 5, 'Scoped per project': 9 };
+    const AR = P.lang === 'ar';
+    // all words used by the script, in the page language
+    const W = AR
+      ? {
+          design: 'تصميم المنتج', anim: 'أنيميشن ثلاثي الأبعاد', viz: 'صور المنتج', shared: 'مشترك', bundle: 'باقة', offer: 'العرض',
+          cad: (n: number, c: string) => `نموذج ثلاثي الأبعاد / CAD ×${n} · ${c}`, concept: (c: string) => `تصميم الفكرة / تصميم صناعي · ${c}`,
+          full: 'تطوير منتج كامل', custom: 'حسب المشروع', plusCustom: '+ حسب المشروع', customQuote: 'عرض سعر خاص',
+          animLine: (l: string, c: string) => `أنيميشن ${l} ثانية · ${c}`, extraProducts: (n: number) => `منتجات إضافية: ${n}`,
+          voice: 'تعليق صوتي', cuts: (n: number) => `نسخ مختصرة إضافية: ${n}`, renders: (n: number, c: string) => `${n} صورة · ${c}`,
+          volume: (p: number) => `خصم الكمية (${p}%)`, addOne: 'أضف صورة واحدة على الأقل', spin: (n: number) => `دوران 360° ×${n}`,
+          vars: (n: number) => `ألوان / تشطيبات: ${n}`, modeling: (n: number, both: boolean) => `نمذجة ثلاثية الأبعاد ×${n}${both ? ' (للخدمتين)' : ''}`,
+          revs: (n: number) => `جولات تعديل إضافية: ${n}`, multi: (p: number) => `خصم الخدمات المتعددة (${p}%)`, promo: (l: string, p: number) => `${l} (خصم ${p}%)`,
+          t14: '10–14 يومًا', t3w: '2–3 أسابيع', scoped: 'يُحدَّد حسب المشروع',
+          regular: 'السعر الأصلي', delivery: 'مدة التسليم التقديرية', parallel: ' (الخدمات تُنفَّذ بالتوازي)',
+          msgHi: 'مرحبًا ولاء، استخدمت حاسبة الأسعار على موقعك:\n', totalL: 'الإجمالي التقديري', deliveryL: 'التسليم', link: 'رابط العرض',
+          details: 'هذه بعض التفاصيل عن مشروعي:', shareHi: 'مرحبًا، هذا تقدير مشروعك من Walaa 3D Animation:\n',
+          shareOpen: 'افتح العرض كاملًا (يمكنك تعديل الخيارات)', noDeposit: 'لا دفعة مقدمة ولا عربون — تدفع فقط عندما تكون راضيًا عن النتيجة.',
+          shareSubject: 'تقدير مشروعك — Walaa 3D Animation', subject: 'طلب عرض سعر لمشروع', to: 'إلى', subj: 'الموضوع',
+          copied: 'تم النسخ ✓', copyFail: 'تعذّر النسخ', copyQuote: 'انسخ الطلب', linkCopied: 'تم نسخ الرابط ✓', copyThis: 'انسخ هذا الرابط:', copyLink: 'انسخ الرابط',
+        }
+      : {
+          design: 'Product design', anim: '3D animation', viz: 'Product renders', shared: 'Shared', bundle: 'Bundle', offer: 'Offer',
+          cad: (n: number, c: string) => `3D / CAD model ×${n} · ${c}`, concept: (c: string) => `Concept / industrial design · ${c}`,
+          full: 'Full product development', custom: 'Custom', plusCustom: '+ custom', customQuote: 'Custom quote',
+          animLine: (l: string, c: string) => `${l}s animation · ${c}`, extraProducts: (n: number) => `${n} extra product${n > 1 ? 's' : ''}`,
+          voice: 'Voice-over', cuts: (n: number) => `${n} extra cut-down${n > 1 ? 's' : ''}`, renders: (n: number, c: string) => `${n} render${n > 1 ? 's' : ''} · ${c}`,
+          volume: (p: number) => `Volume discount (${p}%)`, addOne: 'Add at least one image', spin: (n: number) => `360° turntable ×${n}`,
+          vars: (n: number) => `${n} colour variation${n > 1 ? 's' : ''}`, modeling: (n: number, both: boolean) => `3D modeling ×${n}${both ? ' (used for both)' : ''}`,
+          revs: (n: number) => `${n} extra revision${n > 1 ? 's' : ''}`, multi: (p: number) => `Multi-service discount (${p}%)`, promo: (l: string, p: number) => `${l} (${p}% off)`,
+          t14: '10–14 days', t3w: '2–3 weeks', scoped: 'Scoped per project',
+          regular: 'regular price', delivery: 'Estimated delivery', parallel: ' (services run in parallel)',
+          msgHi: 'Hi Walaa, I used the quote calculator on your website:\n', totalL: 'Estimated total', deliveryL: 'Delivery', link: 'Quote link',
+          details: 'Here are some details about my project:', shareHi: "Hi, here's the estimate for your project from Walaa 3D Animation:\n",
+          shareOpen: 'Open the full quote (you can adjust the options)', noDeposit: "No upfront payment or deposit — you pay only when you're happy with the result.",
+          shareSubject: 'Your project estimate — Walaa 3D Animation', subject: 'Project quote request', to: 'To', subj: 'Subject',
+          copied: 'Copied ✓', copyFail: 'Copy failed', copyQuote: 'Copy quote', linkCopied: 'Link copied ✓', copyThis: 'Copy this link:', copyLink: 'Copy link',
+        };
+    const WEEKS: Record<string, number> = {
+      '10–14 days': 2, '2–3 weeks': 3, '3–4 weeks': 4, '3–5 weeks': 5, 'Scoped per project': 9,
+      '10–14 يومًا': 2, '2–3 أسابيع': 3, '3–4 أسابيع': 4, '3–5 أسابيع': 5, 'يُحدَّد حسب المشروع': 9,
+    };
 
     $$('[data-group]').forEach((g) =>
       g.addEventListener('click', (e) => {
@@ -273,48 +366,48 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
 
       // Design first (its model feeds the other services)
       if (F.design) {
-        hd('Product design');
-        if (S.dtype === 'cad') { add(`3D / CAD model ×${N} · ${cxn}`, r50(P.cad * m) * N); times.push('10–14 days'); }
-        else if (S.dtype === 'concept') { add(`Concept / industrial design · ${cxn}`, r50(P.concept * m)); times.push('2–3 weeks'); }
-        else { custom = true; L.push(['Full product development', 'Custom', '']); times.push('Scoped per project'); }
+        hd(W.design);
+        if (S.dtype === 'cad') { add(W.cad(N, cxn), r50(P.cad * m) * N); times.push(W.t14); }
+        else if (S.dtype === 'concept') { add(W.concept(cxn), r50(P.concept * m)); times.push(W.t3w); }
+        else { custom = true; L.push([W.full, W.custom, '']); times.push(W.scoped); }
       }
       // Modeling for animation / renders: once, shared, only if needed
       const needModel = (F.anim || F.viz) && !F.design && !S.cad;
       if (F.anim) {
-        hd('3D animation');
+        hd(W.anim);
         const base = r50(P.anim[S.length] * m);
-        add(`${S.length}s animation · ${cxn}`, base);
-        if (N > 1) add(`${N - 1} extra product${N > 2 ? 's' : ''}`, r50(base * P.extraProduct) * (N - 1));
-        if (S.vo) add('Voice-over', P.voice);
-        if (S.cuts) add(`${S.cuts} extra cut-down${S.cuts > 1 ? 's' : ''}`, P.cut * S.cuts);
+        add(W.animLine(S.length, cxn), base);
+        if (N > 1) add(W.extraProducts(N - 1), r50(base * P.extraProduct) * (N - 1));
+        if (S.vo) add(W.voice, P.voice);
+        if (S.cuts) add(W.cuts(S.cuts), P.cut * S.cuts);
         times.push(P.animTime[S.length]);
       }
       if (F.viz) {
-        hd('Product renders');
+        hd(W.viz);
         const imgs = (S.studio + S.scene) * N;
         let sub = (S.studio * P.studio + S.scene * P.scene) * m * N;
         if (imgs) {
           sub = Math.max(P.vizMin, r50(sub));
-          add(`${imgs} render${imgs > 1 ? 's' : ''} · ${cxn}`, sub);
-          if (imgs >= P.vizDiscountAt) add(`Volume discount (${Math.round(P.vizDiscount * 100)}%)`, -r50(sub * P.vizDiscount), 'save');
-        } else L.push(['Add at least one image', '—', '']);
-        if (S.spin) add(`360° turntable ×${N}`, P.spin * N);
-        if (S.vars) add(`${S.vars} colour variation${S.vars > 1 ? 's' : ''}`, P.variation * S.vars);
-        times.push(imgs <= 6 ? '10–14 days' : '2–3 weeks');
+          add(W.renders(imgs, cxn), sub);
+          if (imgs >= P.vizDiscountAt) add(W.volume(Math.round(P.vizDiscount * 100)), -r50(sub * P.vizDiscount), 'save');
+        } else L.push([W.addOne, '—', '']);
+        if (S.spin) add(W.spin(N), P.spin * N);
+        if (S.vars) add(W.vars(S.vars), P.variation * S.vars);
+        times.push(imgs <= 6 ? W.t14 : W.t3w);
       }
-      if (needModel || (F.revs && S.revs)) hd('Shared');
-      if (needModel) add(`3D modeling ×${N}${F.anim && F.viz ? ' (used for both)' : ''}`, P.modeling[cx] * N);
-      if (F.revs && S.revs) add(`${S.revs} extra revision${S.revs > 1 ? 's' : ''}`, P.revision * S.revs);
+      if (needModel || (F.revs && S.revs)) hd(W.shared);
+      if (needModel) add(W.modeling(N, F.anim && F.viz), P.modeling[cx] * N);
+      if (F.revs && S.revs) add(W.revs(S.revs), P.revision * S.revs);
 
       const nPaid = (F.anim ? 1 : 0) + (F.viz ? 1 : 0) + (F.design && !custom ? 1 : 0);
       if (P.bundleDiscount && nPaid >= 2) {
-        hd('Bundle');
-        add(`Multi-service discount (${Math.round(P.bundleDiscount * 100)}%)`, -r50(total * P.bundleDiscount), 'save');
+        hd(W.bundle);
+        add(W.multi(Math.round(P.bundleDiscount * 100)), -r50(total * P.bundleDiscount), 'save');
       }
       const regular = total;
       if (P.promo && Date.now() <= P.promo.endsAt && total > 0) {
-        hd('Offer');
-        add(`${P.promo.label} (${Math.round(P.promo.pct * 100)}% off)`, -Math.round((total * P.promo.pct) / 10) * 10, 'save');
+        hd(W.offer);
+        add(W.promo(P.promo.label, Math.round(P.promo.pct * 100)), -Math.round((total * P.promo.pct) / 10) * 10, 'save');
       }
       // delivery = longest item (services run in parallel)
       const time = times.sort((a, b) => (WEEKS[b] || 0) - (WEEKS[a] || 0))[0] || '';
@@ -335,36 +428,36 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
         .map(([label, v, cls]) => `<li class="ln ${cls}"><span>${esc(label)}</span><span>${v === null ? '' : typeof v === 'number' ? usd(v) : esc(v)}</span></li>`)
         .join('');
       const tot = $('[data-out=total]');
-      tot.textContent = r.custom ? (r.total ? `${usd(r.total)} + custom` : 'Custom quote') : usd(r.total);
+      tot.textContent = r.custom ? (r.total ? `${usd(r.total)} ${W.plusCustom}` : W.customQuote) : usd(r.total);
       const reg = $('[data-out=regular]');
       reg.hidden = !(r.regular > r.total);
-      reg.textContent = r.custom ? `${usd(r.regular)} + custom` : usd(r.regular);
-      reg.setAttribute('aria-label', `regular price ${reg.textContent}`);
-      const regNote = reg.hidden ? '' : ` (regular price ${reg.textContent})`;
+      reg.textContent = r.custom ? `${usd(r.regular)} ${W.plusCustom}` : usd(r.regular);
+      reg.setAttribute('aria-label', `${W.regular} ${reg.textContent}`);
+      const regNote = reg.hidden ? '' : ` (${W.regular} ${reg.textContent})`;
       tot.classList.toggle('text-3xl', r.custom);
       tot.classList.toggle('text-5xl', !r.custom);
-      $('[data-out=time]').textContent = `Estimated delivery: ${r.time}${r.multi ? ' (services run in parallel)' : ''}`;
+      $('[data-out=time]').textContent = `${W.delivery}: ${r.time}${r.multi ? W.parallel : ''}`;
 
       $$('[data-chk]').forEach((c) => { (c as HTMLInputElement).checked = !!S[c.dataset.chk!]; });
 
       const lineText = r.lines.map(([label, v]) => (v === null ? `\n${label.toUpperCase()}` : `• ${label}: ${typeof v === 'number' ? usd(v) : v}`)).join('\n');
       const url = shareUrl();
       const msg =
-        'Hi Walaa, I used the quote calculator on your website:\n' + lineText +
-        `\n\nEstimated total: ${tot.textContent}${regNote}\nDelivery: ${r.time}\nQuote link: ${url}\n\nHere are some details about my project:\n`;
+        W.msgHi + lineText +
+        `\n\n${W.totalL}: ${tot.textContent}${regNote}\n${W.deliveryL}: ${r.time}\n${W.link}: ${url}\n\n${W.details}\n`;
 
       // Share (Walaa → client): no recipient filled in, so you choose the contact / type the address
       shareMsg =
-        "Hi, here's the estimate for your project from Walaa 3D Animation:\n" + lineText +
-        `\n\nEstimated total: ${tot.textContent}${regNote}\nEstimated delivery: ${r.time}\n\nOpen the full quote (you can adjust the options): ${url}\n\nNo upfront payment or deposit — you pay only when you're happy with the result.`;
+        W.shareHi + lineText +
+        `\n\n${W.totalL}: ${tot.textContent}${regNote}\n${W.delivery}: ${r.time}\n\n${W.shareOpen}: ${url}\n\n${W.noDeposit}`;
       shareLink = url;
-      const ssu = encodeURIComponent('Your project estimate — Walaa 3D Animation'), sbody = encodeURIComponent(shareMsg);
+      const ssu = encodeURIComponent(W.shareSubject), sbody = encodeURIComponent(shareMsg);
       ($('[data-share=wa]') as HTMLAnchorElement).href = `https://api.whatsapp.com/send?text=${sbody}`;
       ($('[data-share=gmail]') as HTMLAnchorElement).href = `https://mail.google.com/mail/?view=cm&fs=1&su=${ssu}&body=${sbody}`;
       ($('[data-share=outlook]') as HTMLAnchorElement).href = `https://outlook.live.com/mail/0/deeplink/compose?subject=${ssu}&body=${sbody}`;
       ($('[data-share=mail]') as HTMLAnchorElement).href = `mailto:?subject=${ssu}&body=${sbody}`;
       ($('[data-out=wa]') as HTMLAnchorElement).href = `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(msg)}`;
-      const to = encodeURIComponent(P.email), su = encodeURIComponent('Project quote request'), body = encodeURIComponent(msg);
+      const to = encodeURIComponent(P.email), su = encodeURIComponent(W.subject), body = encodeURIComponent(msg);
       ($('[data-out=mail]') as HTMLAnchorElement).href = `mailto:${P.email}?subject=${su}&body=${body}`;
       ($('[data-out=gmail]') as HTMLAnchorElement).href = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`;
       ($('[data-out=outlook]') as HTMLAnchorElement).href = `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${su}&body=${body}`;
@@ -376,12 +469,12 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
     const copyBtn = $('[data-out=copy]');
     copyBtn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(`To: ${P.email}\nSubject: Project quote request\n\n${lastMsg}`);
-        copyBtn.textContent = 'Copied ✓';
+        await navigator.clipboard.writeText(`${W.to}: ${P.email}\n${W.subj}: ${W.subject}\n\n${lastMsg}`);
+        copyBtn.textContent = W.copied;
       } catch {
-        copyBtn.textContent = 'Copy failed';
+        copyBtn.textContent = W.copyFail;
       }
-      setTimeout(() => (copyBtn.textContent = 'Copy quote'), 2000);
+      setTimeout(() => (copyBtn.textContent = W.copyQuote), 2000);
       track('email_copy');
     });
     // Gmail / Outlook web links aren't mailto:, so count them as email leads here (mailto + WhatsApp are counted in site.ts)
@@ -398,7 +491,7 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
     }
     function shareUrl() {
       const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-      return new URL(`${base}quote/?q=${encodeState()}`, location.origin).href;
+      return new URL(`${base}${AR ? 'ar/' : ''}quote/?q=${encodeState()}`, location.origin).href;
     }
     function decodeState(q: string) {
       const p = q.split('-');
@@ -419,11 +512,11 @@ const num = (key: string, min: number, max: number, start: number) => ({ key, mi
     shareCopy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(shareLink);
-        shareCopy.textContent = 'Link copied ✓';
+        shareCopy.textContent = W.linkCopied;
       } catch {
-        prompt('Copy this link:', shareLink);
+        prompt(W.copyThis, shareLink);
       }
-      setTimeout(() => (shareCopy.textContent = 'Copy link'), 2000);
+      setTimeout(() => (shareCopy.textContent = W.copyLink), 2000);
     });
 
     const q = new URLSearchParams(location.search).get('q');

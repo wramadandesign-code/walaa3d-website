@@ -6,24 +6,50 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import QuoteCalculator from '@/components/QuoteCalculator.astro';
 import Icon from '@/components/Icon.astro';
+import { getLang } from '@/i18n';
+const lang = getLang(Astro.url);
+const ar = lang === 'ar';
+const T = ar
+  ? {
+    title: "حاسبة الأسعار الفورية",
+    desc: "احسب سعر أنيميشن منتجك ثلاثي الأبعاد أو صور المنتج أو تصميمه في أقل من دقيقة. بدون دفعة مقدمة أو عربون — عرض سعر ثابت خلال 24–48 ساعة.",
+    instant: "عرض سعر فوري",
+    h1: "احسب تكلفة مشروعك في أقل من دقيقة",
+    p1: "اختر خدمة أو أكثر وشاهد السعر يتحدث أثناء الاختيار. وعندما تكون جاهزًا، أرسل لي الطلب عبر واتساب أو البريد وسأؤكد سعرًا ثابتًا خلال 24–48 ساعة.",
+    p2: "لا دفعة مقدمة ولا عربون — تدفع فقط عندما تكون راضيًا عن النتيجة.",
+    all: "كل الباقات",
+    prefer: "تفضّل وصف مشروعك بالتفصيل؟ ",
+    form: "← استخدم نموذج المشروع",
+  }
+  : {
+    title: "Instant Quote Calculator",
+    desc: "Estimate the price of your 3D product animation, product renders or product design in under a minute. No upfront payment or deposit — fixed quote in 24–48 h.",
+    instant: "Instant quote",
+    h1: "Estimate your project in under a minute",
+    p1: "Choose one or more services and see the price update as you go. When you're ready, send me the quote on WhatsApp or by email and I'll confirm a fixed price within 24–48 hours.",
+    p2: "No upfront payment or deposit — you pay only when you're happy with the result.",
+    all: "See all packages",
+    prefer: "Prefer to describe your project in detail? ",
+    form: "Use the project form →",
+  };
 ---
 
 <BaseLayout
-  title="Instant Quote Calculator"
-  description="Estimate the price of your 3D product animation, product renders or product design in under a minute. No upfront payment or deposit — fixed quote in 24–48 h."
-  breadcrumbs={[{ name: 'Instant quote', href: '/quote/' }]}
+  title={T.title}
+  description={T.desc}
+  breadcrumbs={[{ name: T.instant, href: '/quote/' }]}
 >
   <section class="container-x pb-24 pt-32 sm:pb-32 sm:pt-40" aria-labelledby="quote-title">
     <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
       <div class="max-w-3xl">
-        <p class="eyebrow">Instant quote</p>
-        <h1 id="quote-title" class="mt-5 font-display text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-6xl">Estimate your project in under a minute</h1>
+        <p class="eyebrow">{T.instant}</p>
+        <h1 id="quote-title" class="mt-5 font-display text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-6xl">{T.h1}</h1>
         <p class="prose-body mt-6 max-w-2xl">
-          Choose one or more services and see the price update as you go. When you're ready, send me the quote on WhatsApp or by email and I'll confirm a fixed price within 24–48 hours.
-          No upfront payment or deposit — you pay only when you're happy with the result.
+          {T.p1}
+          {T.p2}
         </p>
       </div>
-      <a href="/pricing/" class="btn btn-ghost">See all packages <Icon name="arrow" class="arrow size-4" /></a>
+      <a href="/pricing/" class="btn btn-ghost">{T.all} <Icon name="arrow" class="arrow size-4" /></a>
     </div>
 
     <div class="mt-12" data-reveal style="--reveal-delay:120ms">
@@ -31,7 +57,7 @@ import Icon from '@/components/Icon.astro';
     </div>
 
     <p class="mt-10 text-sm text-ink-soft">
-      Prefer to describe your project in detail? <a href="/contact/" class="font-medium text-ink underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-deep">Use the project form →</a>
+      {T.prefer}<a href="/contact/" class="font-medium text-ink underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-deep">{T.form}</a>
     </p>
   </section>
 </BaseLayout>

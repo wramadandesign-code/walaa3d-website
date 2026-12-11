@@ -3,7 +3,7 @@ interface Props { class?: string; tagline?: boolean }
 const { class: cls = '', tagline = true } = Astro.props;
 ---
 
-<span class:list={['inline-flex items-center gap-3', cls]}>
+<span class:list={['ltr inline-flex items-center gap-3', cls]}>
   <svg viewBox="0 0 48 48" fill="none" class="size-9 shrink-0" aria-hidden="true">
     <path d="M24 3 42 13.5 24 24 6 13.5Z" class="fill-gold" />
     <path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
