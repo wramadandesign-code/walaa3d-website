@@ -120,7 +120,7 @@ export const pricingTabs: PriceTab[] = [
  */
 export const promo: { label: string; percent: number; ends: string; endsText: string } | null = {
   label: 'End-of-year offer',
-  percent: 30,
+  percent: 40,
   ends: '2026-12-31',
   endsText: '31 December 2026',
 };
