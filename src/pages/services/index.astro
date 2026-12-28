@@ -6,6 +6,7 @@ import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import VideoLoop from '@/components/VideoLoop.astro';
 import { servicesIn, processIn } from '@/data/services';
+import { showPrices } from '@/data/pricing';
 import { getLang } from '@/i18n';
 const lang = getLang(Astro.url);
 const ar = lang === 'ar';
@@ -17,7 +18,7 @@ const T = ar
     h1: "خدمات لمنتجات تستحق أن تُرى",
     intro: "كل شيء يبدأ من نموذج ثلاثي الأبعاد دقيق لمنتجك — ثم يصبح أنيميشن أو صورًا أو دعمًا للتصميم، حسب ما تحتاجه.",
     explore: "استكشف",
-    seePricing: "الأسعار",
+    seePricing: showPrices ? "الأسعار" : "الباقات",
     example: "مثال",
     agencies: "للوكالات",
     agenciesT: "شريك أنيميشن ثلاثي الأبعاد بعلامتك",
@@ -36,7 +37,7 @@ const T = ar
     h1: "Services for products that deserve to be seen",
     intro: "Everything starts from an accurate 3D model of your product — then becomes animation, imagery or design support, depending on what you need.",
     explore: "Explore",
-    seePricing: "See pricing",
+    seePricing: showPrices ? "See pricing" : "See packages",
     example: "example",
     agencies: "For agencies",
     agenciesT: "White-label 3D animation partner",

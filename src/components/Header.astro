@@ -23,9 +23,9 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
       <Logo />
     </a>
 
-    <nav aria-label="Main" class="hidden items-center gap-6 md:flex lg:gap-9">
+    <nav aria-label="Main" class="hidden items-center gap-3 md:flex min-[900px]:gap-6 min-[1180px]:gap-7 min-[1400px]:gap-9">
       {nav.map((item) => (
-        <a href={item.href} class:list={['link-underline whitespace-nowrap text-sm font-medium transition-colors hover:text-ink', isActive(item.href) ? 'text-ink' : 'text-ink-soft']} aria-current={isActive(item.href) ? 'page' : undefined}>
+        <a href={item.href} class:list={['link-underline whitespace-nowrap text-[0.8rem] font-medium transition-colors hover:text-ink min-[900px]:text-sm', isActive(item.href) ? 'text-ink' : 'text-ink-soft']} aria-current={isActive(item.href) ? 'page' : undefined}>
           {label(item.href)}
         </a>
       ))}
@@ -34,7 +34,7 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
     <div class="flex items-center gap-3">
       <SocialLinks class="hidden border-e border-line pe-3 xl:flex" />
       <a href={switchHref} hreflang={lang === 'ar' ? 'en' : 'ar'} lang={lang === 'ar' ? 'en' : 'ar'} title={t.otherLangLabel} class="grid h-11 min-w-11 place-items-center rounded-full border border-ink/15 px-3 text-sm font-semibold transition-colors hover:border-ink" data-lang-switch>{t.otherLang}</a>
-      <a href="/contact/" class="btn btn-gold hidden whitespace-nowrap !py-2.5 sm:inline-flex md:hidden lg:inline-flex">
+      <a href="/contact/" class="btn btn-gold hidden whitespace-nowrap !py-2.5 sm:inline-flex md:hidden min-[1180px]:inline-flex">
         {t.startProject} <Icon name="arrow" class="arrow size-4" />
       </a>
       <button type="button" class="group relative z-10 grid size-11 place-items-center rounded-full border border-ink/15 md:hidden" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label={t.openMenu}>

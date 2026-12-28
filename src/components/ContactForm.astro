@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { site } from '@/config/site';
 import { abs } from '@/config/urls';
-import { pricingTabs, pricingTabsIn, packageId } from '@/data/pricing';
+import { pricingTabs, pricingTabsIn, packageId, showPrices } from '@/data/pricing';
 import { getLang } from '@/i18n';
 
 const lang = getLang(Astro.url);
@@ -18,7 +18,7 @@ const A: Record<string, string> = ar
       '15 seconds (reveal / social)': '15 ثانية (كشف / سوشيال)', '30 seconds (features)': '30 ثانية (المزايا)', '45 seconds': '45 ثانية', '60 seconds (commercial)': '60 ثانية (إعلان)',
       'Longer than 60 seconds': 'أطول من 60 ثانية', 'No video — images or design only': 'بدون فيديو — صور أو تصميم فقط', 'Not sure yet': 'لم أحدد بعد',
       'As soon as possible (rush)': 'في أقرب وقت (عاجل)', '2–3 weeks': '2–3 أسابيع', '3–5 weeks': '3–5 أسابيع', '1–2 months': '1–2 شهر', Flexible: 'مرن',
-      'Under $500': 'أقل من $500', 'Yes — STEP, STL, OBJ…': 'نعم — STEP أو STL أو OBJ…', 'No — needs 3D modeling (from $200)': 'لا — يحتاج نمذجة (من $200)', 'Not sure': 'لست متأكدًا',
+      'Under $500': 'أقل من $500', 'Yes — STEP, STL, OBJ…': 'نعم — STEP أو STL أو OBJ…', 'No — needs 3D modeling (from $200)': 'لا — يحتاج نمذجة (من $200)', 'No — needs 3D modeling': 'لا — يحتاج نمذجة', 'Not sure': 'لست متأكدًا',
     }
   : {};
 const tr = (v: string) => A[v] ?? v;
@@ -55,6 +55,9 @@ const budgets: [string, number, number][] = [
   ['$3,500 – $6,000', 3500, 5999],
   ['$6,000+', 6000, 1e9],
 ];
+// prices hidden: no "from $200" in the CAD option, no numbers in the package list
+const cadOptions = ['Yes — STEP, STL, OBJ…', showPrices ? 'No — needs 3D modeling (from $200)' : 'No — needs 3D modeling', 'Not sure'];
+if (!showPrices) T.pricing = ar ? 'الباقات' : 'Packages';
 const usd = (n: number) => '$' + n.toLocaleString('en-US');
 const endpoint = `https://formsubmit.co/${site.formTarget}`;
 const ajaxEndpoint = `https://formsubmit.co/ajax/${site.formTarget}`;
@@ -97,8 +100,8 @@ const ajaxEndpoint = `https://formsubmit.co/ajax/${site.formTarget}`;
         {pricingTabs.map((t, ti) => (
           <optgroup label={tabsLocal[ti].label}>
             {t.packages.map((p, pi) => (
-              <option value={`${t.label} — ${p.name}`} data-id={packageId(p.name)} data-need={packageId(p.name) === '3d-cad-modeling' ? '3D / CAD Modeling' : needOf[t.key]} data-price={typeof p.price === 'number' ? p.price : ''}>
-                {tabsLocal[ti].packages[pi].name} — {typeof p.price === 'number' ? `${T.from} ${usd(p.price)}` : tabsLocal[ti].packages[pi].price}
+              <option value={`${t.label} — ${p.name}`} data-id={packageId(p.name)} data-need={packageId(p.name) === '3d-cad-modeling' ? '3D / CAD Modeling' : needOf[t.key]} data-price={showPrices && typeof p.price === 'number' ? p.price : ''}>
+                {tabsLocal[ti].packages[pi].name}{showPrices && ` — ${typeof p.price === 'number' ? `${T.from} ${usd(p.price)}` : tabsLocal[ti].packages[pi].price}`}
               </option>
             ))}
           </optgroup>
@@ -110,7 +113,7 @@ const ajaxEndpoint = `https://formsubmit.co/ajax/${site.formTarget}`;
       <label for="cf-cad" class="field-label">{T.cad}</label>
       <select id="cf-cad" name="cad_file" class="field">
         <option value="">{T.select}</option>
-        {['Yes — STEP, STL, OBJ…', 'No — needs 3D modeling (from $200)', 'Not sure'].map((o) => <option value={o}>{tr(o)}</option>)}
+        {cadOptions.map((o) => <option value={o}>{tr(o)}</option>)}
       </select>
     </div>
   </div>

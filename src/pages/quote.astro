@@ -6,6 +6,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import QuoteCalculator from '@/components/QuoteCalculator.astro';
 import Icon from '@/components/Icon.astro';
+import { showPrices } from '@/data/pricing';
+import { whatsappUrl } from '@/config/site';
 import { getLang } from '@/i18n';
 const lang = getLang(Astro.url);
 const ar = lang === 'ar';
@@ -32,6 +34,23 @@ const T = ar
     prefer: "Prefer to describe your project in detail? ",
     form: "Use the project form →",
   };
+
+// Prices hidden (showPrices = false in pricing.ts): no calculator, the page asks for a brief instead.
+if (!showPrices) Object.assign(T, ar
+  ? {
+    title: 'اطلب عرض سعر',
+    desc: 'اطلب عرض سعر ثابت لأنيميشن منتجك ثلاثي الأبعاد أو صور المنتج أو تصميمه. الرد خلال 24–48 ساعة، بدون دفعة مقدمة أو عربون.',
+    instant: 'عرض سعر',
+    h1: 'احصل على سعر ثابت لمشروعك',
+    p1: 'أرسل لي نبذة قصيرة عن منتجك وما تحتاجه، مع ملف CAD أو صور إن وُجدت، وسأؤكد لك سعرًا ثابتًا وجدولًا زمنيًا خلال 24–48 ساعة.',
+  }
+  : {
+    title: 'Request a Quote',
+    desc: 'Request a fixed quote for your 3D product animation, product renders or product design. Reply within 24–48 hours, with no upfront payment or deposit.',
+    instant: 'Request a quote',
+    h1: 'Get a fixed quote for your project',
+    p1: "Send me a few lines about your product and what you need, plus a CAD file or photos if you have them, and I'll confirm a fixed price and timeline within 24–48 hours.",
+  });
 ---
 
 <BaseLayout
@@ -45,19 +64,26 @@ const T = ar
         <p class="eyebrow">{T.instant}</p>
         <h1 id="quote-title" class="mt-5 font-display text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-6xl">{T.h1}</h1>
         <p class="prose-body mt-6 max-w-2xl">
-          {T.p1}
+          {T.p1}{' '}
           {T.p2}
         </p>
       </div>
       <a href="/pricing/" class="btn btn-ghost">{T.all} <Icon name="arrow" class="arrow size-4" /></a>
     </div>
 
+    {showPrices ? (
     <div class="mt-12" data-reveal style="--reveal-delay:120ms">
       <QuoteCalculator />
     </div>
+    ) : (
+    <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--reveal-delay:120ms">
+      <a href="/contact/" class="btn btn-gold">{ar ? 'أرسل تفاصيل مشروعك' : 'Send your project details'} <Icon name="arrow" class="arrow size-4" /></a>
+      <a href={whatsappUrl(ar ? 'مرحبًا ولاء، أود الحصول على عرض سعر لمنتجي:\n' : "Hi Walaa, I'd like a quote for my product:\n")} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="whatsapp" class="size-4" /> {ar ? 'واتساب' : 'WhatsApp'}</a>
+    </div>
+    )}
 
-    <p class="mt-10 text-sm text-ink-soft">
+    {showPrices && <p class="mt-10 text-sm text-ink-soft">
       {T.prefer}<a href="/contact/" class="font-medium text-ink underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-deep">{T.form}</a>
-    </p>
+    </p>}
   </section>
 </BaseLayout>

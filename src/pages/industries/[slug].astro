@@ -10,6 +10,7 @@ import Icon from '@/components/Icon.astro';
 import { industries as industriesEn, industriesIn } from '@/data/industries';
 import { projectsIn } from '@/data/projects';
 import { servicesIn, processIn } from '@/data/services';
+import { showPrices } from '@/data/pricing';
 import { getLang } from '@/i18n';
 const lang = getLang(Astro.url);
 const ar = lang === 'ar';
@@ -31,9 +32,9 @@ const T = ar
     eng: "مواد بصرية بعقلية هندسية",
     services: "الخدمات",
     see: "راجع ",
-    packages: "الباقات والأسعار",
+    packages: showPrices ? "الباقات والأسعار" : "الباقات",
     orGet: " أو احصل على ",
-    estimate: "تقدير فوري",
+    estimate: showPrices ? "تقدير فوري" : "عرض سعر ثابت",
     faq: "الأسئلة الشائعة: أنيميشن {x} ثلاثي الأبعاد",
     others: "قطاعات أخرى",
   }
@@ -54,9 +55,9 @@ const T = ar
     eng: "Engineering-minded visuals",
     services: "Services",
     see: "See ",
-    packages: "packages & prices",
-    orGet: " or get an ",
-    estimate: "instant estimate",
+    packages: showPrices ? "packages & prices" : "packages",
+    orGet: showPrices ? " or get an " : " or get a ",
+    estimate: showPrices ? "instant estimate" : "fixed quote",
     faq: "{x} 3D animation FAQ",
     others: "Other industries",
   };
@@ -116,7 +117,7 @@ const schema = [
         <p class="prose-body">{industry.intro}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="/contact/" class="btn btn-gold">{T.start} <Icon name="arrow" class="arrow size-4" /></a>
-          <a href="/quote/" class="btn btn-ghost">{T.instant}</a>
+          {showPrices && <a href="/quote/" class="btn btn-ghost">{T.instant}</a>}
         </div>
       </div>
     </div>

@@ -1,10 +1,17 @@
 import type { Lang } from '@/i18n';
-import { tabsAr, addOnsAr, pricingFaqsAr, calcWordsAr, promoAr } from './pricing.ar';
+import { tabsAr, addOnsAr, pricingFaqsAr, packageFaqsAr, calcWordsAr, promoAr } from './pricing.ar';
 
 /**
  * Pricing — single source of truth for the /pricing/ page (package cards, add-ons)
  * and the instant-quote calculator. All prices in USD. Edit numbers here only.
  */
+
+/**
+ * MASTER SWITCH — false = no price, discount or calculator anywhere on the site (Walaa's request, 28 Dec 2026,
+ * until they ask to make prices public again). /pricing/ then lists the packages without numbers and /quote/ asks
+ * visitors to request a quote. Set to true to bring everything back; the numbers below stay as they are.
+ */
+export const showPrices: boolean = false;
 
 export interface PricePackage {
   name: string;
@@ -130,7 +137,7 @@ export const promo: { label: string; percent: number; ends: string; endsText: st
 /** Offer end as a timestamp (end of the `ends` day, Cairo = UTC+2). */
 export const promoEndsAt = promo ? Date.parse(`${promo.ends}T23:59:59+02:00`) : 0;
 /** Is the offer on at build time? */
-export const promoActive = !!promo && Date.now() <= promoEndsAt;
+export const promoActive = showPrices && !!promo && Date.now() <= promoEndsAt;
 /** Sale price, rounded to the nearest $10. */
 export const salePrice = (n: number) => (promo ? Math.round((n * (1 - promo.percent / 100)) / 10) * 10 : n);
 
@@ -191,12 +198,21 @@ export const pricingFaqs = [
   },
 ];
 
+/** Pricing-page FAQ while prices are hidden (no numbers, no calculator). */
+export const packageFaqs = [
+  { q: 'How do I get a price?', a: 'Send your brief and any files through the project form, WhatsApp or email. I confirm a fixed quote within 24–48 hours — the price you approve is the price you pay.' },
+  pricingFaqs[1],
+  { q: 'Is 3D modeling included?', a: 'If you have a CAD or 3D file (STEP, STL, OBJ…), preparing it is included. Without a file, I can model your product from sketches, photos or drawings and include it in your quote.' },
+  pricingFaqs[3],
+  { q: 'Can I combine animation and renders?', a: 'Yes. The same 3D model is reused across services, so you never pay for modeling twice. Tell me everything you need and I will quote it together.' },
+];
+
 /** Words in the page language (numbers always from above). Arabic text in pricing.ar.ts. */
 export const pricingTabsIn = (lang: Lang): PriceTab[] =>
   lang === 'ar'
     ? pricingTabs.map((t) => ({ ...t, label: tabsAr[t.key].label, packages: t.packages.map((p, i) => ({ ...p, ...tabsAr[t.key].packages[i] })) }))
     : pricingTabs;
 export const addOnsIn = (lang: Lang) => (lang === 'ar' ? addOnsAr : addOns);
-export const pricingFaqsIn = (lang: Lang) => (lang === 'ar' ? pricingFaqsAr : pricingFaqs);
+export const pricingFaqsIn = (lang: Lang) => (showPrices ? (lang === 'ar' ? pricingFaqsAr : pricingFaqs) : lang === 'ar' ? packageFaqsAr : packageFaqs);
 export const calcPricesIn = (lang: Lang) => (lang === 'ar' ? { ...calcPrices, ...calcWordsAr } : calcPrices);
 export const promoIn = (lang: Lang) => (promo && lang === 'ar' ? { ...promo, ...promoAr } : promo);

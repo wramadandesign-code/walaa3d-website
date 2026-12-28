@@ -5,7 +5,7 @@ import { services, process, generalFaqs } from '@/data/services';
 import { projects, fullType } from '@/data/projects';
 import { getPosts } from '@/lib/blog';
 import { industries } from '@/data/industries';
-import { pricingTabs, addOns, promo, promoActive } from '@/data/pricing';
+import { pricingTabs, addOns, promo, promoActive, showPrices } from '@/data/pricing';
 
 export async function buildLlms(origin: string, full: boolean) {
   const u = (p: string) => `${origin}${p}`;
@@ -22,7 +22,8 @@ export async function buildLlms(origin: string, full: boolean) {
   out.push('- Input accepted: CAD files (STEP, IGES, SolidWorks, Rhino, OBJ, FBX) or photos/sketches/drawings; no physical sample needed');
   out.push('- Deliverables: MP4 video in 16:9, 9:16, 1:1 and 4:5 up to 4K, plus still renders');
   out.push('- Typical timeline: about 1–3 weeks for a 15–30 second product animation');
-  out.push(`- Pricing: published starting prices (USD) at ${u('/pricing/')} — product animation from $900, product renders from $250, 3D/CAD modeling from $200; fixed quote confirmed within 24–48 hours; no upfront payment or deposit`);
+  if (!showPrices) out.push(`- Pricing: every project is quoted individually; packages are described at ${u('/pricing/')}; fixed quote confirmed within 24–48 hours; no upfront payment or deposit`);
+  else out.push(`- Pricing: published starting prices (USD) at ${u('/pricing/')} — product animation from $900, product renders from $250, 3D/CAD modeling from $200; fixed quote confirmed within 24–48 hours; no upfront payment or deposit`);
   out.push(`- Contact: ${site.contact.email} · phone/WhatsApp ${site.contact.phoneDisplay} · project form ${u('/contact/')}`);
   if (socials.length) out.push(`- Profiles: ${socials.join(' · ')}`);
   out.push('');
@@ -44,7 +45,7 @@ export async function buildLlms(origin: string, full: boolean) {
 
   out.push('## Studio', '');
   out.push(`- [About ${site.person}](${u('/about/')}): background in industrial design; approach and industries`);
-  out.push(`- [Pricing](${u('/pricing/')}): starting prices per package, add-ons and an instant quote calculator`);
+  out.push(showPrices ? `- [Pricing](${u('/pricing/')}): starting prices per package, add-ons and an instant quote calculator` : `- [Packages](${u('/pricing/')}): what each package and add-on includes; prices on request`);
   out.push(`- [For agencies](${u('/3d-animation-for-agencies/')}): white-label 3D product animation and renders for marketing and creative agencies (NDA, unbranded delivery)`);
   out.push(`- [Industries](${u('/industries/')}): ${industries.map((i) => `[${i.name}](${u(`/industries/${i.slug}/`)})`).join(', ')}`);
   out.push(`- [Start a project](${u('/contact/')}): project inquiry form, email, phone and WhatsApp`);
@@ -67,15 +68,15 @@ export async function buildLlms(origin: string, full: boolean) {
     for (const f of s.faqs) out.push(`Q: ${f.q}`, `A: ${f.a}`, '');
   }
 
-  out.push('# Pricing (USD, starting prices)', '', `URL: ${u('/pricing/')}`, '');
+  out.push(showPrices ? '# Pricing (USD, starting prices)' : '# Packages (prices on request)', '', `URL: ${u('/pricing/')}`, '');
   if (promoActive) out.push(`Current offer: ${promo!.label}, ${promo!.percent}% off all packages and add-ons for projects confirmed by ${promo!.endsText}. The prices below are the regular prices.`, '');
   for (const t of pricingTabs) {
     out.push(`## ${t.label}`);
-    for (const p of t.packages) out.push(`- ${p.name}: ${typeof p.price === 'number' ? `from $${p.price.toLocaleString('en-US')}` : p.price} (${p.meta}) — ${p.features.join('; ')}`);
+    for (const p of t.packages) out.push(`- ${p.name}${showPrices ? `: ${typeof p.price === 'number' ? `from $${p.price.toLocaleString('en-US')}` : p.price}` : ''} (${p.meta}) — ${p.features.join('; ')}`);
     out.push('');
   }
   out.push('Add-ons:');
-  for (const a of addOns) out.push(`- ${a.label}: ${a.price}`);
+  for (const a of addOns) out.push(showPrices ? `- ${a.label}: ${a.price}` : `- ${a.label}`);
   out.push('', 'Final price depends on product complexity, length, number of shots and deadline. No upfront payment or deposit.', '');
 
   out.push('# Process', '');

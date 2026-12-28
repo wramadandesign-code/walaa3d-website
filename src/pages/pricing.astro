@@ -6,7 +6,7 @@ import PricingTables from '@/components/PricingTables.astro';
 import QuoteCalculator from '@/components/QuoteCalculator.astro';
 import Faq from '@/components/Faq.astro';
 import CtaBand from '@/components/CtaBand.astro';
-import { pricingTabsIn, pricingFaqsIn } from '@/data/pricing';
+import { pricingTabsIn, pricingFaqsIn, showPrices } from '@/data/pricing';
 import { getLang } from '@/i18n';
 const lang = getLang(Astro.url);
 const ar = lang === 'ar';
@@ -38,6 +38,25 @@ const T = ar
     faq: "Pricing questions",
   };
 
+// Prices hidden (showPrices = false in pricing.ts): the page lists the packages without numbers.
+if (!showPrices) Object.assign(T, ar
+  ? {
+    title: 'باقات الأنيميشن وصور المنتجات',
+    desc: 'باقات أنيميشن المنتجات ثلاثي الأبعاد وصور المنتجات والتصميم الصناعي وما تشمله كل باقة. عرض سعر ثابت خلال 24–48 ساعة وبدون عربون.',
+    pricing: 'الباقات',
+    intro: 'هذه أكثر المشاريع شيوعًا وما تشمله كل باقة. كل منتج مختلف، لذا أرسل لي ملخص مشروعك وسأؤكد لك سعرًا ثابتًا خلال 24–48 ساعة.',
+    packages: 'الباقات',
+    faq: 'أسئلة عن الباقات',
+  }
+  : {
+    title: '3D Animation & Render Packages',
+    desc: "3D product animation, product render and industrial design packages, and what each one includes. Fixed quote within 24–48 hours. No deposit — pay when you're happy.",
+    pricing: 'Packages',
+    intro: "The most common projects and what each one includes. Every product is different, so send me your brief and I'll confirm a fixed quote within 24–48 hours.",
+    packages: 'Packages',
+    faq: 'Questions about packages',
+  });
+
 const pricingTabs = pricingTabsIn(lang);
 const pricingFaqs = pricingFaqsIn(lang);
 const pre = ar ? '/ar' : '';
@@ -57,7 +76,7 @@ const schema = [
           description: p.for,
           url: `${origin}${pre}/pricing/`,
           seller: { '@id': `${origin}/#business` },
-          priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price, priceCurrency: 'USD' },
+          ...(showPrices && { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price, priceCurrency: 'USD' } }),
         })),
     ),
   },
@@ -88,7 +107,7 @@ const schema = [
     <PricingTables />
   </section>
 
-  <section class="bg-mist py-24 sm:py-32" aria-labelledby="calc-title">
+  {showPrices && <section class="bg-mist py-24 sm:py-32" aria-labelledby="calc-title">
     <div class="container-x">
       <SectionHeader
         eyebrow={T.instant}
@@ -100,7 +119,7 @@ const schema = [
         <QuoteCalculator />
       </div>
     </div>
-  </section>
+  </section>}
 
   <Faq items={pricingFaqs} title={T.faq} />
 

@@ -11,6 +11,7 @@ import { projects as projectsEn, projectsIn, designCredit, fullType, type Projec
 import { getServiceIn } from '@/data/services';
 import { getPosts } from '@/lib/blog';
 import { industriesForIn } from '@/data/industries';
+import { showPrices } from '@/data/pricing';
 import { getLang } from '@/i18n';
 const lang = getLang(Astro.url);
 const ar = lang === 'ar';
@@ -31,7 +32,7 @@ const T = ar
     orSee: "، أو اطّلع على ",
     servicesSuffix: "",
     and: " و",
-    pricing: "الأسعار",
+    pricing: showPrices ? "الأسعار" : "الباقات",
     similar: "ابدأ مشروعًا مشابهًا",
     explore: "استكشف المنتج",
     cadToRender: "من نموذج CAD إلى الصورة النهائية",
@@ -71,7 +72,7 @@ const T = ar
     orSee: ", or see ",
     servicesSuffix: " services",
     and: " and ",
-    pricing: "pricing",
+    pricing: showPrices ? "pricing" : "packages",
     similar: "Start a similar project",
     explore: "Explore the product",
     cadToRender: "From CAD model to final render",

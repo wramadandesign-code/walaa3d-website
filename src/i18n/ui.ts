@@ -1,3 +1,4 @@
+import { showPrices } from '@/data/pricing';
 /**
  * Shared interface text in English and Arabic (Modern Standard Arabic).
  * Page-specific text lives next to each page/view; long data (projects, services…) in src/data/*.ar.ts.
@@ -10,7 +11,7 @@ const en = {
   otherLang: 'عربي',
   otherLangLabel: 'اقرأ الموقع بالعربية',
   skip: 'Skip to content',
-  nav: { work: 'Work', services: 'Services', industries: 'Industries', pricing: 'Pricing', process: 'Process', about: 'About', blog: 'Blog', home: 'Home', contact: 'Contact' },
+  nav: { work: 'Work', services: 'Services', industries: 'Industries', pricing: showPrices ? 'Pricing' : 'Packages', process: 'Process', about: 'About', blog: 'Blog', home: 'Home', contact: 'Contact' },
   startProject: 'Start a Project',
   openMenu: 'Open menu',
   logoTagline: 'Product Animation',
@@ -19,9 +20,9 @@ const en = {
     follow: 'Follow the work',
     services: 'Services',
     forAgencies: 'For agencies (white-label)',
-    pricing: 'Pricing',
-    packages: 'Packages & prices',
-    calculator: 'Instant quote calculator',
+    pricing: showPrices ? 'Pricing' : 'Packages',
+    packages: showPrices ? 'Packages & prices' : 'All packages',
+    calculator: showPrices ? 'Instant quote calculator' : 'Request a quote',
     work: 'Work',
     industries: 'Industries',
     studio: 'Studio',
@@ -52,7 +53,7 @@ const ar: Dict = {
   otherLang: 'English',
   otherLangLabel: 'Read this site in English',
   skip: 'انتقل إلى المحتوى',
-  nav: { work: 'الأعمال', services: 'الخدمات', industries: 'القطاعات', pricing: 'الأسعار', process: 'طريقة العمل', about: 'من أنا', blog: 'المدونة', home: 'الرئيسية', contact: 'تواصل' },
+  nav: { work: 'الأعمال', services: 'الخدمات', industries: 'القطاعات', pricing: showPrices ? 'الأسعار' : 'الباقات', process: 'طريقة العمل', about: 'من أنا', blog: 'المدونة', home: 'الرئيسية', contact: 'تواصل' },
   startProject: 'ابدأ مشروعك',
   openMenu: 'فتح القائمة',
   logoTagline: 'Product Animation',
@@ -61,9 +62,9 @@ const ar: Dict = {
     follow: 'تابع الأعمال',
     services: 'الخدمات',
     forAgencies: 'للوكالات (بدون علامتي)',
-    pricing: 'الأسعار',
-    packages: 'الباقات والأسعار',
-    calculator: 'حاسبة السعر الفورية',
+    pricing: showPrices ? 'الأسعار' : 'الباقات',
+    packages: showPrices ? 'الباقات والأسعار' : 'كل الباقات',
+    calculator: showPrices ? 'حاسبة السعر الفورية' : 'اطلب عرض سعر',
     work: 'الأعمال',
     industries: 'القطاعات',
     studio: 'الاستوديو',

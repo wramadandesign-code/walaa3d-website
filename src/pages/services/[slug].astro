@@ -8,7 +8,7 @@ import Faq from '@/components/Faq.astro';
 import Icon from '@/components/Icon.astro';
 import { services as servicesEn, servicesIn, processIn } from '@/data/services';
 import { projectsIn, designCredit } from '@/data/projects';
-import { pricingTabs, pricingTabsIn } from '@/data/pricing';
+import { pricingTabs, pricingTabsIn, showPrices } from '@/data/pricing';
 import { getPosts } from '@/lib/blog';
 import PostCard from '@/components/PostCard.astro';
 import { getLang } from '@/i18n';
@@ -75,7 +75,11 @@ const faqs = tab
       ...service.faqs,
       {
         q: ar ? `كم تكلفة ${service.title}؟` : `How much does ${lower(service.title)} cost?`,
-        a: ar
+        a: !showPrices
+          ? ar
+            ? `يُسعَّر كل مشروع على حدة. الباقات: ${tab.packages.map((p) => p.name).join('، ')}. يعتمد السعر على تعقيد المنتج وتوفر ملفات CAD والمدة والموعد النهائي. أرسل ملخص مشروعك وستحصل على سعر ثابت خلال 24–48 ساعة.`
+            : `Every project is quoted individually. Packages: ${tab.packages.map((p) => p.name).join(', ')}. The price depends on product complexity, CAD availability, length and deadline. Send your brief and you get a fixed quote within 24–48 hours.`
+          : ar
           ? `باقات ثابتة: ${tab.packages.map((p) => `${p.name} ${typeof p.price === 'number' ? `من ${money(p.price)}` : `— عرض سعر حسب المشروع`}`).join('، ')}. يعتمد السعر النهائي على تعقيد المنتج وتوفر ملفات CAD والمدة والموعد النهائي. راجع صفحة الأسعار أو استخدم حاسبة الأسعار الفورية لتقدير في أقل من دقيقة.`
           : `Fixed packages: ${tab.packages.map((p) => `${p.name} ${typeof p.price === 'number' ? `from ${money(p.price)}` : `— ${money(p.price)} quote`}`).join(', ')}. Final prices depend on product complexity, CAD availability, length and deadline. See the pricing page or use the instant quote calculator for an estimate in under a minute.`,
       },

@@ -8,6 +8,7 @@ import CtaBand from '@/components/CtaBand.astro';
 import Faq from '@/components/Faq.astro';
 import Gallery3D from '@/components/Gallery3D.astro';
 import QuoteCalculator from '@/components/QuoteCalculator.astro';
+import { showPrices } from '@/data/pricing';
 import Icon from '@/components/Icon.astro';
 import PostCard from '@/components/PostCard.astro';
 import { getPosts } from '@/lib/blog';
@@ -226,8 +227,8 @@ const schema = [
     </div>
   </section>
 
-  <!-- INSTANT QUOTE CALCULATOR (right after the intro statement) -->
-  <section id="quote" class="container-x pb-24 sm:pb-32" aria-labelledby="quote-title">
+  <!-- INSTANT QUOTE CALCULATOR (right after the intro statement; hidden while showPrices is false) -->
+  {showPrices && <section id="quote" class="container-x pb-24 sm:pb-32" aria-labelledby="quote-title">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <SectionHeader eyebrow={T.quoteEyebrow} title={T.quoteTitle} id="quote-title" intro={T.quoteIntro} />
       <a href="/pricing/" class="btn btn-ghost" data-reveal>{T.allPackages} <Icon name="arrow" class="arrow size-4" /></a>
@@ -235,7 +236,7 @@ const schema = [
     <div class="mt-12" data-reveal>
       <QuoteCalculator />
     </div>
-  </section>
+  </section>}
 
   <!-- SELECTED WORK -->
   <section id="work" class="container-x pb-12" aria-labelledby="work-title">

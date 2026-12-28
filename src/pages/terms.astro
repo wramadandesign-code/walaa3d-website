@@ -2,6 +2,7 @@
 import LegalLayout from '@/layouts/LegalLayout.astro';
 import { site } from '@/config/site';
 import TermsAr from '@/components/legal/TermsAr.astro';
+import { showPrices } from '@/data/pricing';
 import { getLang } from '@/i18n';
 const ar = getLang(Astro.url) === 'ar';
 const mail = site.contact.email;
@@ -12,7 +13,7 @@ const mail = site.contact.email;
   title="الشروط والأحكام"
   heading="الشروط والأحكام"
   href="/terms/"
-  updated="2 ديسمبر 2026"
+  updated="28 ديسمبر 2026"
   description="شروط مشاريع أنيميشن وتصوّر وتصميم المنتجات ثلاثي الأبعاد: عروض الأسعار والدفع والتعديلات والتسليم وحقوق الاستخدام والسرية."
   intro="تنطبق هذه الشروط على كل مشروع مع Walaa 3D Animation وعلى استخدام هذا الموقع، وهي مكتوبة لتكون واضحة وعادلة. وإذا ذكر عرض السعر أو الاتفاق المكتوب لمشروعك شيئًا مختلفًا، فالأولوية لعرض السعر أو الاتفاق."
 >
@@ -23,7 +24,7 @@ const mail = site.contact.email;
   title="Terms & Conditions"
   heading="Terms & Conditions"
   href="/terms/"
-  updated="2 December 2026"
+  updated="28 December 2026"
   description="Terms for 3D product animation, visualization and design projects: quotes, payment, revisions, delivery, usage rights and confidentiality."
   intro="These terms apply to every project with Walaa 3D Animation and to the use of this website. They are written to be clear and fair. If a written quote or agreement for your project says something different, the quote or agreement takes priority."
 >
@@ -42,7 +43,9 @@ const mail = site.contact.email;
 
   <h2 id="quotes">3. Prices, estimates and quotes</h2>
   <ul>
-    <li>Prices on the <a href="/pricing/">Pricing</a> page are <strong>starting prices in US dollars</strong>. Results from the quote calculator are estimates only.</li>
+    {showPrices
+      ? <li>Prices on the <a href="/pricing/">Pricing</a> page are <strong>starting prices in US dollars</strong>. Results from the quote calculator are estimates only.</li>
+      : <li>Every project is <strong>quoted individually</strong>. The <a href="/pricing/">Packages</a> page describes what each package includes. Starting prices or calculator estimates shared earlier are indicative only.</li>}
     <li>After reviewing your brief and files, I send a <strong>fixed written quote</strong> (usually within 24–48 hours) describing the scope, deliverables, number of revision rounds and estimated timeline.</li>
     <li>A project starts when you approve the quote in writing (email or WhatsApp is fine). Quotes are valid for 30 days.</li>
     <li>Work outside the approved scope — for example extra shots, longer duration, new formats or a changed concept — is quoted separately before I start it.</li>
@@ -66,8 +69,8 @@ const mail = site.contact.email;
 
   <h2 id="revisions">6. Revisions</h2>
   <p>
-    Each package includes a set number of revision rounds, stated on the <a href="/pricing/">Pricing</a> page and in your quote.
-    A revision round is one consolidated list of changes to the current version. Additional rounds cost $100 each, unless agreed otherwise.
+    Each package includes a set number of revision rounds, stated on the <a href="/pricing/">{showPrices ? 'Pricing' : 'Packages'}</a> page and in your quote.
+    A revision round is one consolidated list of changes to the current version. {showPrices ? 'Additional rounds cost $100 each, unless agreed otherwise.' : 'Additional rounds are priced in your quote or agreed before I start them.'}
     Changes that alter the agreed concept, storyboard or product design after approval are treated as new scope.
   </p>
 
